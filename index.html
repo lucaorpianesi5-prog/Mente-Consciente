@@ -1315,6 +1315,54 @@ button.bq-pl.off{cursor:pointer} button.bq-pl.off .ab{color:var(--pd-verde)}
    Vista de pantalla completa para Fuerza y Mapeo. Clases con prefijo pv- para no
    chocar con .chip/.tab/.sem de otras pantallas. */
 #plan-vista{position:fixed;inset:0;z-index:350;background:var(--pd-bg);color:var(--pd-text);display:none;justify-content:center}
+/* 03/12 · Etapa 1 (lectura rápida en el gimnasio): grises más firmes en el visor (≥ 7:1 sobre la tarjeta) */
+html[data-tema="nocturno"] #plan-vista,#plan-vista{--pd-text2:#C4D3CA;--pd-text3:#A5B8AC}
+html[data-tema="calma"] #plan-vista{--pd-text2:#2F3E36;--pd-text3:#46564D}
+.pv-ayuda-bt{width:34px;height:34px;border-radius:50%;border:1px solid var(--pd-border2);background:var(--pd-card);color:var(--pd-text2);font-family:inherit;font-weight:800;font-size:0.9rem;cursor:pointer;flex-shrink:0}
+.pv-ctl{display:flex;align-items:center;gap:10px;font-size:0.8rem;color:var(--pd-text2);padding:2px 2px 0;flex-shrink:0}
+.pv-ctl .pv-sheets-l{color:var(--pd-verde);font-weight:700;text-decoration:none;font-size:0.76rem}
+.pv-sw{margin-left:auto;width:42px;height:24px;border-radius:13px;background:var(--pd-card2);border:1px solid var(--pd-border2);position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.pv-sw::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--pd-text3);transition:left .2s}
+.pv-sw.on{background:var(--pd-verde);border-color:var(--pd-verde)} .pv-sw.on::after{left:21px;background:var(--pd-sobre-acento)}
+.pv-bt2{display:flex;justify-content:space-between;align-items:baseline;margin:0.55rem 2px 0;font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--pd-text2);flex-shrink:0}
+.pv-bt2 small{letter-spacing:0;text-transform:none;font-weight:600;font-size:0.76rem;color:var(--pd-text3)}
+.pv-bt2.ok small{color:var(--pd-ok)}
+.pv-e.fil{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+button.pv-e.fil{cursor:pointer;min-height:0}
+.pv-e.fil .chk{margin-top:1px}
+.pv-e-c{flex:1;min-width:0}
+.pv-e-c .nm{font-size:0.88rem;font-weight:500;line-height:1.3;color:var(--pd-text2);overflow-wrap:anywhere}
+.pv-nums{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:2px;margin-top:4px}
+.pv-nums span{white-space:nowrap;font-size:0.8rem;font-weight:600;color:var(--pd-text2)}
+.pv-nums b{font-size:1.55rem;font-weight:800;color:var(--pd-text);margin-right:3px;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.pv-nums .pv-mio{font-size:0.74rem;font-weight:700;color:var(--pd-verde);background:var(--pd-verde-dim);border-radius:8px;padding:3px 8px;align-self:center}
+.pv-nota2{margin-top:7px;font-size:0.76rem;color:var(--pd-text2);background:var(--pd-card2);border-radius:8px;padding:6px 9px;line-height:1.4}
+.pv-nota2.cr{color:var(--pd-crema);background:var(--pd-crema-dim)}
+.pv-e.fil.hecho{background:transparent}
+.pv-e.fil.hecho .pv-e-c{opacity:0.72}
+.pv-fijos{border:1px dashed var(--pd-border2);border-radius:14px;padding:6px 0;flex-shrink:0}
+.pv-fijos .fx{display:flex;justify-content:space-between;gap:12px;width:100%;padding:6px 14px;background:none;border:none;font-family:inherit;color:var(--pd-text);text-align:left;font-size:0.86rem;font-weight:600}
+button.fx{cursor:pointer}
+.pv-fijos .fx span{color:var(--pd-text2);white-space:nowrap;font-weight:500}
+.pv-rirb{margin-top:10px;width:100%;height:44px;border-radius:11px;border:1.5px solid var(--pd-verde);color:var(--pd-verde);background:none;font-family:inherit;font-weight:700;font-size:0.84rem;cursor:pointer}
+.pv-rirok{margin-top:10px;width:100%;height:42px;border-radius:11px;background:var(--pd-verde-dim);color:var(--pd-verde);border:none;font-family:inherit;font-weight:700;font-size:0.84rem;display:flex;align-items:center;justify-content:space-between;padding:0 12px;cursor:pointer}
+.pv-rirok u{font-weight:600;color:var(--pd-text2)}
+.pv-velo{position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:40}
+.pv-hoja2{position:absolute;left:0;right:0;bottom:0;z-index:41;background:var(--pd-card);border-radius:22px 22px 0 0;border-top:1px solid var(--pd-border2);padding:20px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-height:88%;overflow-y:auto}
+.pv-hoja2 h3{font-size:1.15rem;line-height:1.25;margin:0} .pv-hoja2 .sub{font-size:0.84rem;color:var(--pd-text2)}
+.pv-hoja2 p{font-size:0.9rem;color:var(--pd-text2);line-height:1.5;margin:0} .pv-hoja2 p b{color:var(--pd-text)}
+.pv-esc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pv-esc div{text-align:center;background:var(--pd-card2);border-radius:10px;padding:8px 2px;font-size:0.66rem;color:var(--pd-text2);font-weight:600;line-height:1.35}
+.pv-esc b{display:block;font-size:1.1rem;color:var(--pd-text)}
+.pv-rsel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pv-rsel button{height:64px;border-radius:14px;border:1.5px solid var(--pd-border2);background:var(--pd-card2);color:var(--pd-text);font-family:inherit;font-size:1.4rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pv-rsel button small{font-size:0.58rem;font-weight:700;color:var(--pd-text3)}
+.pv-rsel button.on{background:var(--pd-verde);border-color:var(--pd-verde);color:var(--pd-sobre-acento)} .pv-rsel button.on small{color:inherit}
+.pv-rsel button:disabled{opacity:0.5}
+.pv-hbtn{height:52px;border-radius:14px;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;border:none}
+.pv-hbtn.pri{background:var(--pd-verde);color:var(--pd-sobre-acento)} .pv-hbtn.sec{background:var(--pd-card2);color:var(--pd-text);border:1px solid var(--pd-border2)}
+/* Tarjeta abierta (vista de Luca): referencia en una línea */
+.pv-ref2 .q small.r1{display:inline;font-size:0.8rem;text-transform:none;letter-spacing:0;font-weight:500;color:var(--pd-text2)}
 body.sesion-bar-on #plan-vista{top:34px}
 /* ── Nutrición (seguimiento semanal, 27/11): misma cáscara que el visor de planes ── */
 #nutri-vista{position:fixed;inset:0;z-index:360;background:var(--pd-bg);color:var(--pd-text);display:none;justify-content:center}
@@ -2378,7 +2426,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP='1.11 · 27/11/2026';
+const VERSION_APP='1.12 · 03/12/2026';
 function versionHTML(proxy){
   const px=proxy===undefined?'':proxy?` · Proxy <b>${escaparHTML(proxy)}</b>`:' · Proxy anterior al 25/11';
   return `<p class="version">App <b>${VERSION_APP}</b>${px}</p>`;
@@ -6992,8 +7040,16 @@ function _pvConfirmar(titulo,texto,si,no){
 async function _portalTerminarDia(btn,deshacer){
   const e=planEntrada(PORTAL_ID,'fuerza'); if(!e||e.estado!=='ok') return;
   const sel=_planSelDe(_portalComoAlumno(),e.datos), det=_planDetalle(e.datos.mes,sel.dia,sel.sem);
+  // 03/12: si puede marcar RIR y le faltan, un recordatorio (no lo frena: "Terminar igual")
+  let faltan=0;
+  if(!deshacer && _pvPuedeRir(e.datos,sel)){
+    const dia=e.datos.dias.find(x=>x.n===sel.dia), si=Math.max(0,e.datos.semanas.findIndex(s=>s.n===sel.sem));
+    faltan=dia?dia.ejercicios.filter(ej=>!ej.fija&&ej.celdas[si].rir.text==='').length:0;
+  }
   const ok=deshacer
     ? await _pvConfirmar('¿Deshacer el día?',`Día ${sel.dia} · Semana ${sel.sem} vuelve a quedar sin terminar.`,'Sí, deshacer','No')
+    : faltan
+    ? await _pvConfirmar(`Te falta${faltan===1?'':'n'} ${faltan} RIR por marcar`,`Luca los usa para armar tu próxima semana. Podés marcarlos ahora o terminar igual.`,'Terminar igual','Marcar ahora')
     : await _pvConfirmar(`¿Terminaste el Día ${sel.dia}?`,`Semana ${sel.sem} · ${e.datos.mes}. Le avisamos a Luca que completaste la sesión y se suma a tu constancia.`,'Sí, terminé','Todavía no');
   if(!ok) return;
   btn.disabled=true;
@@ -7032,6 +7088,7 @@ const _gridDeFilas=filas=>(filas||[]).map(f=>f.map(t=>({t:String(t??''),f:false}
 async function _planPortalFuerza(){
   const d=await _planPortalPedir('fuerza');
   planListos[PORTAL_ID]=d.listos||null;   // tildes que marcó el entrenador (pestaña Listos)
+  _portalRirHoy=new Set((d.rirHoy||[]).map(x=>x[0]+','+x[1]));   // RIR que el alumno marcó hoy (03/12)
   return {hoja:d.hoja||'', grid:_gridDeFilas(d.filas)};
 }
 async function _planPortalMapeo(){
@@ -7233,6 +7290,7 @@ function abrirPlan(alumnoId,tipo){
   document.getElementById('plan-vista').style.display='flex';
   planRenderTodo();
   _planCargarVista(a);
+  if(tipo==='fuerza' && alumnoId!==PORTAL_ID && alumnoId!==MI_ID && accessToken) _pvCargarRirLog();
 }
 // Pide lo que hace falta para el alumno que se está viendo (y deja listos a sus vecinos de hoy)
 function _planCargarVista(a){
@@ -7286,7 +7344,7 @@ function planRenderTodo(){
     const diaOk=(dn,sn)=>hechosA.some(h=>h.dia===dn&&h.sem===sn);
     const semOk=sn=>e.datos.dias.every(d=>diaOk(d.n,sn));
     const nHechosSem=e.datos.dias.filter(d=>diaOk(d.n,sel.sem)).length;
-    meta=`Fuerza · ${e.datos.mes} · Semana ${sel.sem}: ${nHechosSem}/${e.datos.dias.length} días`;
+    meta=_pvRO()?`Semana ${sel.sem} de ${e.datos.semanas.length} · ${nHechosSem} de ${e.datos.dias.length} días hechos`:`Fuerza · ${e.datos.mes} · Semana ${sel.sem} de ${e.datos.semanas.length} · ${nHechosSem}/${e.datos.dias.length} días`;
     const ws=e.datos.semanas, wi=ws.findIndex(w=>w.n===sel.sem), prevW=ws[wi-1], sigW=ws[wi+1];
     const nextW=sigW&&sigW.n<=planSemanaActiva(e.datos)?sigW:null;   // las semanas sin cargar no se abren
     const pr=_pvProgresoDia(a,e.datos,sel), pct=pr.total?Math.round(pr.hechos/pr.total*100):0;
@@ -7294,7 +7352,7 @@ function planRenderTodo(){
         <div class="pv-dias">${e.datos.dias.map(d=>{ const on=d.n===sel.dia, ok=diaOk(d.n,sel.sem); return `<button type="button" class="${on?'on':''}${ok?' ok':''}" data-pv="dia" data-n="${d.n}">${ok&&!on?'✓ ':''}${on||e.datos.dias.length<=3?'Día '+d.n:'D'+d.n}</button>`; }).join('')}</div>
         <div class="pv-semst"><button type="button" data-pv="sem" data-n="${prevW?prevW.n:''}"${prevW?'':' disabled'} aria-label="Semana anterior">‹</button><div><b>${semOk(sel.sem)?'✓ ':''}Sem ${sel.sem}</b><small>de ${ws.length}</small></div><button type="button" data-pv="sem" data-n="${nextW?nextW.n:''}"${nextW?'':' disabled'} aria-label="Semana siguiente">›</button></div>
       </div>
-      ${pr.total?`<div class="pv-prog"><span>${pr.hechos} de ${pr.total} ejercicios</span><div class="pb"><i style="width:${pct}%"></i></div><span>${pct}%</span></div>`:''}`;
+      ${pr.total&&!_pvRO()?`<div class="pv-prog"><span>${pr.hechos} de ${pr.total} ejercicios</span><div class="pb"><i style="width:${pct}%"></i></div>${url?`<a class="pv-sheets" href="${escaparHTML(url)}" target="_blank" rel="noopener">Sheets ↗</a>`:`<span>${pct}%</span>`}</div>`:''}`;
   } else if(ok){
     const tab=e.tabs&&e.tabs[e.sel];
     const barra=(e.tabs&&e.tabs.length>1)?`<div class="pv-hojas" id="pv-hojas">${e.tabs.map((t,i)=>`<button type="button" class="pv-hoja${i===e.sel?' on':''}" data-pv="hoja" data-i="${i}">${escaparHTML(t.title)}</button>`).join('')}</div>`:'';
@@ -7318,8 +7376,8 @@ function planRenderTodo(){
     <div class="pv-top">
       <div class="pv-fila1">
         <button type="button" class="pv-cerrar" data-pv="cerrar" aria-label="Cerrar">✕</button>
-        <div class="pv-tit"><div class="pv-nombre">${escaparHTML(a.nombre)}</div><div class="pv-meta">${escaparHTML(meta)}</div></div>
-        ${urlVista?`<a class="pv-sheets" href="${escaparHTML(urlVista)}" target="_blank" rel="noopener">Abrir en Sheets ↗</a>`:''}
+        <div class="pv-tit"><div class="pv-nombre">${ok&&esFuerza&&_pvRO()?'Fuerza · '+escaparHTML(e.datos.mes):escaparHTML(a.nombre)}</div><div class="pv-meta">${escaparHTML(meta)}</div></div>
+        ${ok&&esFuerza?'<button type="button" class="pv-ayuda-bt" data-pv="ayuda" aria-label="Cómo leer el plan">?</button>':urlVista?`<a class="pv-sheets" href="${escaparHTML(urlVista)}" target="_blank" rel="noopener">Abrir en Sheets ↗</a>`:''}
       </div>${extra}
     </div>
     <div class="pv-body" id="pv-body"></div>
@@ -7330,6 +7388,7 @@ function planRenderTodo(){
       ${v.next?`<button type="button" class="pv-ba sig" data-pv="ir" data-id="${escaparHTML(v.next.a.id)}"><span class="pv-ba-lbl">${finde?'Siguiente · lunes':'Siguiente de hoy'} ›</span><span class="pv-ba-nombre">${corto(v.next)}</span></button>`:'<span class="pv-ba vacio"></span>'}
     </div>`}
     <div id="pv-sheet"></div>
+    <div id="pv-capa">${ok&&esFuerza?_pvCapaHTML(a,e):''}</div>
   </div>`;
   _pvRenderSheet();
   // La pestaña elegida queda a la vista en la barra
@@ -7475,7 +7534,6 @@ function _pvBodyFuerza(a,e){
     const refKg=ref&&_pvNum(ref.c.kg.text), refR=ref&&parseInt(ref.c.r.text,10);
     const mp=_planMapeoDe(a.id,ej.nombre);
     const otras=[];
-    if(ref){ const r2=_pvRef(ej,ref.j,d.semanas); if(r2) otras.push(`Sem ${r2.sem}: ${escaparHTML(_pvRefTxt(r2.c))}`); }
     if(mp && (mp.reps.text||mp.kg.text)) otras.push(`<button type="button" class="pv-reflink" data-pv="ref-mapeo" data-ei="${ei}">Mapeo: ${escaparHTML([mp.reps.text&&mp.reps.text+' reps',mp.kg.text&&mp.kg.text+' kg'].filter(Boolean).join(' · '))} ›</button>`);
     const sugs=refKg!=null&&!c.kg.formula?[0,2.5,5].map(s=>{ const v=_pvFmtKg(d,refKg+s); return `<button type="button" class="${c.kg.text===v?'on':''}" data-pv="kgset" data-v="${escaparHTML(v)}">${s?'+'+_pvFmtKg(d,s):'='} ${s?'kg':v+' kg'}</button>`; }).join(''):'';
     const rpe=_pvRpe(c.rir.text);
@@ -7483,20 +7541,9 @@ function _pvBodyFuerza(a,e){
     const puedeRepetir=ref&&!c.r.formula&&!c.kg.formula;
     const ultimo=!dia.ejercicios.some((x,i)=>i!==ei&&!x.fija&&!_pvHecho(L,i));
     const listo=_pvHecho(L,ei);
-    if(_pvRO()){
-      const v=(t,u)=>t?`<b>${escaparHTML(t)}</b>${u?`<u>${u}</u>`:''}`:'<b class="vacio">—</b>';
-      return `<div class="pv-e act ro" data-pvcard="${ei}">
-      <div class="pv-e-h"><span class="chk${listo?' on':''}">${listo?'✓':''}</span><button type="button" class="n" data-pv="${ej.fija?'cerrar-fija':'cerrar-ej'}" data-ei="${ei}">${escaparHTML(ej.nombre)}<small>${escaparHTML((ej.letra||'')+(pos||''))}${ej.nombre&&ej.bloque?' · '+escaparHTML(ej.bloque):''}</small></button><button type="button" class="pv-min" data-pv="${ej.fija?'cerrar-fija':'cerrar-ej'}" data-ei="${ei}" aria-label="Minimizar">${ic('chev')}</button></div>
-      <div class="pv-ro"><div class="pv-ro-tit">Semana ${sel.sem}</div>
-        <div class="pv-ro-g"><div><small>Reps</small>${v(c.r.text)}</div><div><small>KG</small>${v(c.kg.text,c.kg.text?'kg':'')}</div><div><small>RIR</small>${v(c.rir.text)}</div></div></div>
-      ${ref?`<div class="pv-ref2"><div class="q"><small>${ref.j===si-1?'La semana pasada':'Semana '+ref.sem}</small><b>${escaparHTML(_pvRefTxt(ref.c))}</b>${otras.length?`<div class="otras">${otras.join(' · ').replace(/<button[^>]*>/g,'<span class="pv-reflink">').replace(/ ›<\/button>/g,'</span>').replace(/<\/button>/g,'</span>')}</div>`:''}</div></div>`:''}
-      <div class="pv-rir-tit"><span>RIR</span><button type="button" class="pv-i" data-pv="info" data-k="rir" aria-label="Qué es el RIR">i</button><span class="pv-rpe">${rpe?`RPE ${rpe}`:'RPE —'}</span><button type="button" class="pv-i" data-pv="info" data-k="rpe" aria-label="Qué es el RPE">i</button></div>
-      <p class="pv-info" data-info="rir" hidden>${PV_INFO.rir}</p><p class="pv-info" data-info="rpe" hidden>${PV_INFO.rpe}</p>
-    </div>`;
-    }
     return `<div class="pv-e act${planVista.guardados.has('f'+ej.fila)?' guardado':''}" data-pvcard="${ei}">
-      <div class="pv-e-h">${ej.fija?'<span class="chk"></span>':`<button type="button" class="chk${listo?' on':''}" data-pv="toggle-listo" data-ei="${ei}" aria-label="${listo?'Desmarcar':'Marcar como listo'}">${listo?'✓':''}</button>`}<button type="button" class="n" data-pv="${ej.fija?'cerrar-fija':'cerrar-ej'}" data-ei="${ei}">${escaparHTML(ej.nombre)}<small>${escaparHTML((ej.letra||'')+(pos||''))}${ej.nombre&&ej.bloque?' · '+escaparHTML(ej.bloque):''}</small></button><span class="pv-ej-estado">✓ Guardado</span><button type="button" class="pv-min" data-pv="${ej.fija?'cerrar-fija':'cerrar-ej'}" data-ei="${ei}" aria-label="Minimizar">${ic('chev')}</button></div>
-      ${ref?`<div class="pv-ref2"><div class="q"><small>${ref.j===si-1?'La semana pasada':'Semana '+ref.sem}</small><b>${escaparHTML(_pvRefTxt(ref.c))}</b>${otras.length?`<div class="otras">${otras.join(' · ')}</div>`:''}</div>${puedeRepetir?`<button type="button" class="pv-rep" data-pv="repetir" data-ei="${ei}">Repetir</button>`:''}</div>`
+      <div class="pv-e-h">${ej.fija?'<span class="chk"></span>':`<button type="button" class="chk${listo?' on':''}" data-pv="toggle-listo" data-ei="${ei}" aria-label="${listo?'Desmarcar':'Marcar como listo'}">${listo?'✓':''}</button>`}<button type="button" class="n" data-pv="${ej.fija?'cerrar-fija':'cerrar-ej'}" data-ei="${ei}">${escaparHTML(ej.nombre)}</button><span class="pv-ej-estado">✓ Guardado</span><button type="button" class="pv-min" data-pv="${ej.fija?'cerrar-fija':'cerrar-ej'}" data-ei="${ei}" aria-label="Minimizar">${ic('chev')}</button></div>
+      ${ref?`<div class="pv-ref2"><div class="q"><small class="r1">Semana ${ref.sem} · </small><b>${escaparHTML(_pvRefTxt(ref.c))}</b>${otras.length?`<div class="otras">${otras.join(' · ')}</div>`:''}</div>${puedeRepetir?`<button type="button" class="pv-rep" data-pv="repetir" data-ei="${ei}">Repetir</button>`:''}</div>`
            :(otras.length?`<div class="pv-ref2"><div class="q"><div class="otras">${otras.join(' · ')}</div></div></div>`:'')}
       <div class="pv-campos2">
         <div class="cp"><label>Reps</label>${_pvStep(c.r,'r','numeric',refR?String(refR):'—')}</div>
@@ -7504,10 +7551,9 @@ function _pvBodyFuerza(a,e){
       </div>
       ${sugs?`<div class="pv-sug">${sugs}</div>`:''}
       <div class="pv-rir">
-        <div class="pv-rir-tit"><span>¿Cuántas te quedaban? <b>RIR</b></span><button type="button" class="pv-i" data-pv="info" data-k="rir" aria-label="Qué es el RIR">i</button>
-          <span class="pv-rpe">${rpe?`RPE ${rpe}`:'RPE —'}</span><button type="button" class="pv-i" data-pv="info" data-k="rpe" aria-label="Qué es el RPE">i</button></div>
-        <p class="pv-info" data-info="rir" hidden>${PV_INFO.rir}</p><p class="pv-info" data-info="rpe" hidden>${PV_INFO.rpe}</p>
+        <div class="pv-rir-tit"><span><b>RIR</b> · ¿cuántas te quedaban?</span><span class="pv-rpe" style="margin-left:auto">${rpe?`RPE ${rpe}`:'RPE —'}</span></div>
         <div class="pv-rir-chips">${rirChips}</div>
+        ${c.rir.text&&_pvRirDelAlumno(a,e,c.rir)?`<div class="pv-nums" style="margin:0"><span class="pv-mio">RIR marcado por ${escaparHTML(String(a.nombre||'').trim().split(/\s+/)[0])} desde su portal</span></div>`:''}
         <input type="hidden" class="pv-rir-in" data-fila="${c.rir.fila}" data-col="${c.rir.col}" data-orig="${escaparHTML(c.rir.text)}" value="${escaparHTML(c.rir.text)}">
       </div>
       <div class="pv-ej-err"><span>No se guardó · </span><button type="button" data-pv="reintentar">reintentar</button></div>
@@ -7515,28 +7561,53 @@ function _pvBodyFuerza(a,e){
     </div>`;
   };
 
-  let html='';
+  // 03/12 · Etapa 1: cada ejercicio = nombre + números grandes (reps · kg; el RIR solo si ya está marcado).
+  // Activación y Movilidad (filas fijas) van juntas en una tarjeta punteada. En el portal no hay círculos
+  // para tildar (el alumno no marca ejercicios) y nunca se abre la tarjeta de carga.
+  const ro=_pvRO(), pasada=_pvPasadaOn(), nom1=String(a.nombre||'').trim().split(/\s+/)[0];
+  const puedeRir=ro&&_pvPuedeRir(d,sel);
+  const valores=(ej,c,conRir)=>{
+    const sp=[]; if(c.r.text) sp.push(`<span><b>${escaparHTML(c.r.text)}</b>reps</span>`); if(c.kg.text) sp.push(`<span><b>${escaparHTML(c.kg.text)}</b>kg</span>`);
+    if(conRir&&c.rir.text) sp.push(`<span><b>${escaparHTML(c.rir.text)}</b>RIR</span>`);
+    return sp;
+  };
+  const fila=(ej,ei)=>{
+    const c=ej.celdas[si], ref=_pvRef(ej,si,d.semanas), hecho=_pvHecho(L,ei);
+    let sp=valores(ej,c,!ro), nota='';
+    if(!sp.length && ref){ sp=valores(ej,ref.c,false); nota=`<div class="pv-nota2 cr">Esta semana todavía no está cargada: es lo de la semana ${ref.sem}</div>`; }
+    else if(pasada && ref) nota=`<div class="pv-nota2">Semana ${ref.sem} · ${escaparHTML(_pvRefTxt(ref.c))}</div>`;
+    if(!ro && c.rir.text && _pvRirDelAlumno(a,e,c.rir)) sp.push(`<span class="pv-mio">marcado por ${escaparHTML(nom1)}</span>`);
+    let rirHtml='';
+    if(ro){
+      const tiene=c.rir.text!=='';
+      if(puedeRir && !c.rir.formula && (!tiene || _pvRirEsMio(c.rir))) rirHtml=tiene?`<button type="button" class="pv-rirok" data-pv="rir-portal" data-ei="${ei}">✓ Marcaste RIR ${escaparHTML(c.rir.text)} <u>cambiar</u></button>`:`<button type="button" class="pv-rirb" data-pv="rir-portal" data-ei="${ei}">Terminé · marcar mi RIR</button>`;
+      else if(tiene) sp.push(`<span class="pv-mio">Tu RIR ${escaparHTML(c.rir.text)}</span>`);
+    }
+    const cuerpo=`<div class="pv-e-c"><div class="nm">${escaparHTML(ej.nombre)}</div><div class="pv-nums">${sp.join('')||'<span>—</span>'}</div>${nota}${rirHtml}</div>`;
+    if(ro) return `<div class="pv-e fil${hecho?' hecho':''}">${hecho?'<span class="chk">✓</span>':''}${cuerpo}</div>`;
+    return `<button type="button" class="pv-e fil ${hecho?'hecho':'pend'}" data-pv="ej" data-ei="${ei}"><span class="chk">${hecho?'✓':''}</span>${cuerpo}</button>`;
+  };
+  let html=`<div class="pv-ctl"><span>Ver la semana pasada</span>${ro&&planUrlDe(a,'fuerza')?`<a class="pv-sheets-l" href="${escaparHTML(planUrlDe(a,'fuerza'))}" target="_blank" rel="noopener">Sheets ↗</a>`:''}<button type="button" class="pv-sw${pasada?' on':''}" data-pv="pasada" aria-label="Ver la semana pasada" aria-pressed="${pasada}"></button></div>`;
   bloques.forEach(b=>{
-    const ed=b.items.filter(x=>!x.ej.fija), h=ed.filter(x=>_pvHecho(L,x.ei)).length;
-    const completo=ed.length>0&&h===ed.length;
-    html+=`<div class="pv-bt${completo?' ok':''}"><span class="l">${escaparHTML(b.letra||'•')}</span>${escaparHTML(b.nombre||'Ejercicios')}<small>${!ed.length?'':completo?'✓ listo':`${h} de ${ed.length}`}</small></div>`;
-    let pos=0;
-    b.items.forEach(({ej,ei})=>{
-      pos++;
+    const ed=b.items.filter(x=>!x.ej.fija), hh=ed.filter(x=>_pvHecho(L,x.ei)).length;
+    const completo=ed.length>0&&hh===ed.length;
+    const rirN=ro&&puedeRir?ed.filter(x=>x.ej.celdas[si].rir.text!=='').length:-1;
+    const der=!ed.length?'':ro?(rirN>=0?`RIR marcado: ${rirN} de ${ed.length}`:`${ed.length} ejercicio${ed.length===1?'':'s'}`):completo?'✓ listo':`${hh} de ${ed.length}`;
+    html+=`<div class="pv-bt2${completo&&!ro?' ok':''}"><span>${escaparHTML(b.nombre||'Ejercicios')}</span><small>${der}</small></div>`;
+    let fijos=[];
+    const cerrarFijos=()=>{ if(fijos.length){ html+=`<div class="pv-fijos">${fijos.join('')}</div>`; fijos=[]; } };
+    b.items.forEach(({ej,ei},k)=>{
       const c=ej.celdas[si];
-      if(ej.fija && !planVista.expandidas.has(`${dia.n}-${ei}`)){
-        const todas=ej.celdas.every(x=>x.r.text===ej.celdas[0].r.text);
-        html+=`<button type="button" class="pv-e fija" data-pv="expandir" data-ei="${ei}"><span class="n">${escaparHTML(ej.nombre)}</span><span class="res">${escaparHTML(c.r.text||'—')} · ${todas?'todas las semanas':'semana '+sel.sem}</span></button>`;
+      if(ej.fija && (ro || !planVista.expandidas.has(`${dia.n}-${ei}`))){
+        const v=c.r.text||(_pvRef(ej,si,d.semanas)||{c:{r:{text:'—'}}}).c.r.text||'—';
+        fijos.push(ro?`<div class="fx">${escaparHTML(ej.nombre)}<span>${escaparHTML(v)}</span></div>`:`<button type="button" class="fx" data-pv="expandir" data-ei="${ei}">${escaparHTML(ej.nombre)}<span>${escaparHTML(v)}</span></button>`);
         return;
       }
-      if(ei===act || ej.fija){ html+=tarjeta(ej,ei,pos); return; }
-      if(_pvHecho(L,ei)){
-        html+=`<button type="button" class="pv-e hecho" data-pv="ej" data-ei="${ei}"><span class="chk">✓</span><span class="n">${escaparHTML(ej.nombre)}</span><span class="res">${escaparHTML([c.r.text,c.kg.text&&c.kg.text+' kg'].filter(Boolean).join(' · ')||'listo')}</span></button>`;
-      } else {
-        const ref=_pvRef(ej,si,d.semanas), plan=[c.r.text,c.kg.text&&c.kg.text+' kg'].filter(Boolean).join(' · ');
-        html+=`<button type="button" class="pv-e pend" data-pv="ej" data-ei="${ei}"><span class="chk"></span><span class="n">${escaparHTML(ej.nombre)}</span><span class="res">${plan?escaparHTML(plan):ref?`Sem ${ref.sem}: ${escaparHTML([ref.c.r.text,ref.c.kg.text&&ref.c.kg.text+' kg'].filter(Boolean).join(' · '))}`:''}</span></button>`;
-      }
+      cerrarFijos();
+      if(!ro && (ei===act || ej.fija)){ html+=tarjeta(ej,ei,k+1); return; }
+      html+=fila(ej,ei);
     });
+    cerrarFijos();
   });
 
   // Día ya terminado: tarjeta con "Ver siguiente" y "Deshacer" (el botón principal vive en la barra de abajo)
@@ -7550,6 +7621,77 @@ function _pvBodyFuerza(a,e){
     </div>`;
   }
   return html;
+}
+// ── 03/12 · Etapa 1: "Ver la semana pasada" (recordado en el celu), ayuda "?" y RIR del alumno online ──
+function _pvPasadaOn(){ try{ return localStorage.getItem('mc_pv_pasada')==='1'; }catch(e){ return false; } }
+function _pvPasadaSet(on){ try{ localStorage.setItem('mc_pv_pasada',on?'1':'0'); }catch(e){} }
+let _portalRirHoy=new Set();   // celdas "fila,col" que el alumno marcó hoy (las puede cambiar)
+const _pvRirEsMio=cel=>_portalRirHoy.has(cel.fila+','+cel.col);
+// El alumno online marca su RIR solo en la semana activa y en un día que no terminó otro día
+function _pvPuedeRir(d,sel){
+  if(!_portalDatosActual||!_portalDatosActual.rirPortal||!_portalPuedeTerminar()) return false;
+  if(sel.sem!==planSemanaActiva(d)) return false;
+  const h=_planHecho(PORTAL_ID,d.mes,sel.dia,sel.sem);
+  return !h || h.fecha===_fechaHoyAR();
+}
+// Vista de Luca: ¿esa celda RIR la marcó el alumno desde el portal? (pestaña RirPortal)
+let _pvRirLog=null;
+function _pvRirDelAlumno(a,e,cel){
+  if(!_pvRirLog||!e||!e.spreadsheetId) return false;
+  return _pvRirLog.some(r=>String(r[0])===String(a.id)&&r[2]===e.spreadsheetId&&+r[3]===cel.fila&&+r[4]===cel.col);
+}
+async function _pvCargarRirLog(){
+  if(_pvRirLog!==null) return;
+  _pvRirLog=[];
+  try{ _pvRirLog=await sheetsGet('RirPortal!A2:F'); }catch(e){ _pvRirLog=[]; }   // la pestaña puede no existir todavía
+  if(planVista&&planVista.tipo==='fuerza') planRenderBody();
+}
+function _pvCapaHTML(a,e){
+  if(!planVista||!planVista.capa) return '';
+  if(planVista.capa==='ayuda') return `<div class="pv-velo" data-pv="capa-cerrar"></div><div class="pv-hoja2" role="dialog" aria-label="Cómo leer el plan">
+    <h3>Cómo leer ${_pvRO()?'tu':'el'} plan</h3>
+    <p><b>Reps</b>: repeticiones de cada serie · <b>kg</b>: el peso · <b>c/l</b>: por lado · <b>c/u</b>: cada una.</p>
+    <p><b>RIR · repeticiones en reserva.</b> Cuántas más podrías haber hecho con buena técnica al terminar la serie. <b>RIR 2</b> = terminás la serie sintiendo que te quedaban 2. Lo mismo, contado al revés, es el <b>RPE</b> (esfuerzo de 1 a 10).</p>
+    <div class="pv-esc"><div><b>4+</b>RPE 6<br>fácil</div><div><b>3</b>RPE 7<br>moderado</div><div><b>2</b>RPE 8<br>duro</div><div><b>1</b>RPE 9<br>muy duro</div><div><b>0</b>RPE 10<br>máximo</div></div>
+    <button type="button" class="pv-hbtn pri" data-pv="capa-cerrar">Entendido</button></div>`;
+  if(planVista.capa==='rir'){
+    const d=e.datos, sel=_planSelDe(a,d), dia=d.dias.find(x=>x.n===sel.dia), ej=dia&&dia.ejercicios[planVista.rirEi];
+    if(!ej) return '';
+    const si=Math.max(0,d.semanas.findIndex(s=>s.n===sel.sem)), c=ej.celdas[si];
+    const plan=[c.r.text&&c.r.text+' reps',c.kg.text&&c.kg.text+' kg'].filter(Boolean).join(' · ');
+    const g=planVista.rirGuardando, act=c.rir.text;
+    return `<div class="pv-velo" data-pv="capa-cerrar"></div><div class="pv-hoja2" role="dialog" aria-label="Marcar mi RIR">
+      <div><div class="sub">${escaparHTML(ej.nombre)}${plan?' · '+escaparHTML(plan):''}</div><h3 style="margin-top:4px">En la última serie, ¿cuántas te quedaban?</h3></div>
+      <div class="pv-rsel">${['0','1','2','3','4+'].map(v=>`<button type="button" class="${act===v?'on':''}" data-pv="rir-elegir" data-v="${v}"${g?' disabled':''}>${v}${v==='0'?'<small>ninguna</small>':''}</button>`).join('')}</div>
+      <p>Marcá lo que sentiste en la <b>última serie</b>. Le llega a Luca para armar tu próxima semana.</p>
+      <button type="button" class="pv-hbtn sec" data-pv="capa-cerrar">${g?'Guardando…':'Ahora no'}</button></div>`;
+  }
+  return '';
+}
+function _pvCapaPintar(){
+  const c=document.getElementById('pv-capa'); if(!c||!planVista) return;
+  const a=_planAlumno(planVista.alumnoId), e=a&&planEntrada(a.id,'fuerza');
+  c.innerHTML=e&&e.estado==='ok'?_pvCapaHTML(a,e):'';
+}
+async function _pvGuardarRirPortal(v){
+  const a=_planAlumno(PORTAL_ID), e=a&&planEntrada(PORTAL_ID,'fuerza'); if(!e||e.estado!=='ok'||planVista.rirGuardando) return;
+  const d=e.datos, sel=_planSelDe(a,d), dia=d.dias.find(x=>x.n===sel.dia), ej=dia&&dia.ejercicios[planVista.rirEi];
+  if(!ej) return;
+  const si=Math.max(0,d.semanas.findIndex(s=>s.n===sel.sem)), cel=ej.celdas[si].rir;
+  planVista.rirGuardando=true; _pvCapaPintar();
+  try{
+    const r=await fetch(PORTAL_API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'rir',token:_portalToken,mes:d.mes,dia:sel.dia,sem:sel.sem,fila:cel.fila,col:cel.col,rir:v})});
+    const j=await r.json();
+    if(!j||!j.ok) throw new Error((j&&j.error)||'sin_ok');
+    cel.text=v; _portalRirHoy.add(cel.fila+','+cel.col);
+    try{ localStorage.removeItem('mc_portal_cache'); }catch(x){}
+    planVista.capa=null; toast(`✓ RIR ${v} guardado`);
+  }catch(err){
+    const m={ya_marcado:'Ese RIR ya estaba cargado: si hay que cambiarlo, avisale a Luca',semana:'Esa semana ya no se puede marcar',plan:'Tu plan cambió: cerrá y volvé a abrir la Fuerza',no_online:'Esta opción es para alumnos online.',celda:'Tu plan cambió: cerrá y volvé a abrir la Fuerza'}[err&&err.message];
+    toast(m||(navigator.onLine===false?'Sin conexión: probá de nuevo cuando tengas señal':'No se pudo guardar. Probá de nuevo en un momento'));
+  }
+  planVista.rirGuardando=false;
+  planRenderTodo();
 }
 // Barra fija de abajo en Fuerza: descanso + Terminé el día
 function _pvPieFuerza(a,e){
@@ -7855,6 +7997,11 @@ function planGuardarInput(inp){
         break;
       }
       case 'timer': _pvDescanso(!(_pvDesc.fin>Date.now())); break;
+      case 'pasada': { _pvPasadaSet(!_pvPasadaOn()); planRenderBody(); break; }
+      case 'ayuda': { planVista.capa='ayuda'; _pvCapaPintar(); break; }
+      case 'capa-cerrar': { if(!planVista.rirGuardando){ planVista.capa=null; _pvCapaPintar(); } break; }
+      case 'rir-portal': { if(!_pvRO()) break; planVista.capa='rir'; planVista.rirEi=+el.dataset.ei; _pvCapaPintar(); break; }
+      case 'rir-elegir': { if(_pvRO()) _pvGuardarRirPortal(el.dataset.v); break; }
       case 'cerrar-ej': { if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); planVista.activo.set(_pvClaveDia(planSel[a.id]),-1); planRenderBody(); break; }
       case 'cerrar-fija': { planVista.expandidas.delete(`${planSel[a.id].dia}-${el.dataset.ei}`); planRenderBody(); break; }
       case 'toggle-listo': {

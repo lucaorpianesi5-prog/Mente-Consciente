@@ -18,8 +18,8 @@ App de gestión para **Luca**, entrenador personal (único desarrollador y quien
 - **Un solo archivo**: `index.html` (~7.400 líneas: CSS, HTML y JS juntos). Sin build, sin dependencias, sin backend propio. `sw.js` + `manifest.webmanifest` = app instalable (PWA).
 - **Datos**: un Google Sheet (`SHEET_ID`) leído/escrito con la API de Sheets usando el **OAuth del entrenador** (solo `ALLOWED_EMAILS`). Google Calendar para los turnos.
 - **Portal del alumno**: misma `index.html` en modo portal. Los datos vienen de un **Apps Script** (`apps-script/portal-proxy.gs`, `PORTAL_API_URL`) que corre con la cuenta de Luca y filtra por el token del alumno. Ese archivo **no se despliega solo**: Luca lo pega en Planilla → Extensiones → Apps Script y publica con *Implementar → Administrar implementaciones → lápiz → Nueva versión* (**nunca** "Nueva implementación": cambia la URL). Si lo modificás, mandale el archivo completo.
-- El portal detecta lo que soporta el proxy publicado: `perfilEditable` (entrevista inicial), `planPortal` (Fuerza/Mapeo en la app), `entrevista2` (entrevista ampliada, columna X), `terminarDia` ("Terminé el día" para online), `nutri` (seguimiento de Nutrición en la app), `favoritas` (comidas favoritas del alumno) y `version`. Si no vienen, cae al comportamiento anterior.
-- **Versiones publicadas (27/11):** App **1.11** · Proxy **1.3** publicado (el **1.4**, con favoritas, falta que Luca lo publique). El portal muestra ambas al pie; Mi perfil y la barra lateral, la de la app.
+- El portal detecta lo que soporta el proxy publicado: `perfilEditable` (entrevista inicial), `planPortal` (Fuerza/Mapeo en la app), `entrevista2` (entrevista ampliada, columna X), `terminarDia` ("Terminé el día" para online), `nutri` (seguimiento de Nutrición en la app), `favoritas` (comidas favoritas del alumno), `rirPortal` (RIR que marca el alumno online) y `version`. Si no vienen, cae al comportamiento anterior.
+- **Versiones publicadas (27/11):** App **1.12** · Proxy **1.3** publicado (el **1.5** — favoritas + RIR del alumno online — falta que Luca lo publique). El portal muestra ambas al pie; Mi perfil y la barra lateral, la de la app.
 - Las planillas de **Fuerza** y **Mapeo** de cada alumno son archivos aparte de Luca (links en Alumnos Q y U).
 
 ## Mapa de `index.html` (buscá los marcadores con grep)
@@ -41,6 +41,7 @@ Navegación: `showPage(id)`; barra inferior Resumen · Agenda · **Yo** (brote, 
 | Perfil | clave/valor de Mi perfil (se crea sola) |
 | Listos A:D | **una fila por alumno**: id · ciclo (`mes n\|id planilla`) · marcas JSON `{"día-semana":[índices]}` · fecha. Cambia el ciclo → se reemplaza (se crea sola) |
 | Frases | frases del portal |
+| RirPortal A:F | RIR que marcó el alumno online desde el portal: alumnoId · fecha · id planilla Fuerza · fila · columna (0-based) · RIR (la crea el proxy; la app la lee para "marcado por…") |
 | Biblioteca / Progresion_* / Config | ya no se leen (desde 24/11); Luca las puede borrar |
 
 Ids especiales en el visor: `MI_ID='__yo'` (mi propio plan), `PORTAL_ID='__portal'` (plan del alumno, solo lectura).
@@ -56,7 +57,7 @@ Ids especiales en el visor: `MI_ID='__yo'` (mi propio plan), `PORTAL_ID='__porta
 - Lecturas en `RANGO` sin fila final (`'Asistencias!A2:D'`), así no hay tope. Los `_WRITE` de `sheetsReplaceRange` sí la llevan: no achicar la grilla de esas pestañas.
 - Escribir **por fila**, no reescribir rangos enteros. `guardarFilaAlumno()` hace fusión de 3 vías contra `_alumnoBase` (el alumno también escribe su fila desde el portal).
 - Pestañas nuevas del Sheet: crearlas solas con `_crearPestana()` y tolerar que no existan al leer (no marcar fallo de sincronización).
-- Proxy: `doGet` solo lee y filtra por token; la única escritura es `accion:'perfil'` (campos K/L/M/N + ítems `origen:"entrevista"` de G/H + columna X con la entrevista ampliada, validada contra `ENT_VALIDAS`, que tiene que coincidir con `ENT_OP` de index.html). Además, solo para alumnos online (W), `terminarDia`/`deshacerDia` (`terminarDia_`): valida Mes/día/semana contra SU planilla de Fuerza (semana cargada), escribe solo filas de ese alumno en Asistencias con E=`portal`, y deshacer solo lo suyo del mismo día. Nunca devolver datos de otro alumno ni pestañas ajenas.
+- Proxy: `doGet` solo lee y filtra por token; la única escritura es `accion:'perfil'` (campos K/L/M/N + ítems `origen:"entrevista"` de G/H + columna X con la entrevista ampliada, validada contra `ENT_VALIDAS`, que tiene que coincidir con `ENT_OP` de index.html). Además, solo para alumnos online (W), `terminarDia`/`deshacerDia` (`terminarDia_`): valida Mes/día/semana contra SU planilla de Fuerza (semana cargada), escribe solo filas de ese alumno en Asistencias con E=`portal`, y deshacer solo lo suyo del mismo día; y `rir` (`guardarRir_`): solo la celda RIR de un ejercicio de la semana activa en SU Fuerza; cambiar solo lo que marcó él ese día (pestaña RirPortal). Nutrición: `comida`, `favorita`, `quitarFavorita` (ver Planilla de Nutri). Nunca devolver datos de otro alumno ni pestañas ajenas.
 - Cambios de esquema retrocompatibles (líneas viejas en texto plano, columnas que faltan, proxy viejo).
 - Lo que Luca decidió no tocar (estado global, `onclick` inline, re-render por `innerHTML`): ver `PENDIENTES.md`.
 

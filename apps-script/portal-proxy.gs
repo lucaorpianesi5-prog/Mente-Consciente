@@ -35,11 +35,15 @@
 //      saca ("quitarFavorita"). Al cargar una comida puede elegir favoritas: el proxy suma los macros (el
 //      alumno nunca manda números) y la comida queda "⭐ …" completa; puede corregirla mientras tenga la ⭐
 //      (Luca la saca al revisarla desde la app). doGet avisa con favoritas:true.
+//  10. [03/12, v1.5] RIR del alumno ONLINE: acción "rir" (guardarRir_): escribe solo la celda RIR de un
+//      ejercicio de la semana activa en SU planilla de Fuerza; lo que ya estaba cargado solo lo puede
+//      cambiar si lo marcó él mismo ese día (pestaña RirPortal). plan=fuerza devuelve también rirHoy
+//      (las celdas que marcó hoy). doGet avisa con rirPortal:true.
 // ═══════════════════════════════════════════════════════════════════════
 
 // Versión del proxy: el portal la muestra al pie ("Proxy 1.0 · 25/11/2026") para saber si ya se publicó.
 // SUBIRLA CADA VEZ QUE SE CAMBIA ESTE ARCHIVO.
-const VERSION_PROXY = '1.4 · 27/11/2026';
+const VERSION_PROXY = '1.5 · 03/12/2026';
 
 const SHEET_ID_PORTAL = '1mHE-llV4vVZqwS-_mKjOmse_sOGJJaeO81jT6wOsUSY';
 
@@ -149,7 +153,7 @@ function doGet(e) {
 
     // [24/11] perfilEditable: avisa al portal que este proxy ya acepta la
     // entrevista inicial (acción "perfil" de doPost).
-    const resultado = { alumno, asistencias, frases, pagos, perfilEditable: true, planPortal: true, entrevista2: true, terminarDia: true, nutri: true, favoritas: true, version: VERSION_PROXY };
+    const resultado = { alumno, asistencias, frases, pagos, perfilEditable: true, planPortal: true, entrevista2: true, terminarDia: true, nutri: true, favoritas: true, rirPortal: true, version: VERSION_PROXY };
     const resultadoStr = JSON.stringify(resultado);
     try {
       cache.put(cacheKey, resultadoStr, CACHE_TTL_SEGUNDOS);
@@ -188,6 +192,7 @@ function doPost(e) {
     if (body.accion === 'terminarDia' || body.accion === 'deshacerDia') return terminarDia_(body);   // [26/11]
     if (body.accion === 'comida') return guardarComida_(body);   // [27/11]
     if (body.accion === 'favorita') return favorita_(body);   // [favoritas 27/11]
+    if (body.accion === 'rir') return guardarRir_(body);   // [03/12] RIR del alumno online
     if (body.accion === 'quitarFavorita') return quitarFavorita_(body);
 
     const idToken = body.id_token;
@@ -409,6 +414,7 @@ function planPortal_(token, tipo) {
         || hojas.find(x => norm(x.getName()) !== 'notas');
       if (!h) return _jsonOut({ error: 'formato' });
       res = { hoja: h.getName(), filas: leer(h, 120, 22) };
+      res.rirHoy = _rirHoy_(ss, fila[0], m[1], Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy'));   // [03/12]
       // Ejercicios que el entrenador marcó como listos (pestaña Listos, fila de este alumno)
       res.listos = null;
       const ls = ss.getSheetByName('Listos');
@@ -766,4 +772,82 @@ function quitarFavorita_(cuerpo) {
     else n.favs.deleteRow(ya.fila);
     return { ok: true };
   });
+}
+
+// ── [03/12] RIR que marca el alumno ONLINE al terminar un ejercicio (Fuerza) ────
+// { accion:'rir', token, mes:'Mes 5', dia, sem, fila, col, rir:'0'|'1'|'2'|'3'|'4+' }
+// Escribe SOLO la celda RIR de ese ejercicio en esa semana, en SU planilla de Fuerza. Reglas:
+// alumno online y no inactivo · mismo "Mes N" · la semana es la ACTIVA (la última cargada) · la fila
+// es un ejercicio de ese día que no es de Activación/Movilidad · la columna es la de RIR de esa semana
+// · si la celda ya tenía algo, solo se puede cambiar si lo marcó ESTE alumno HOY (pestaña RirPortal
+// de la planilla principal: Alumno · Fecha · Planilla · Fila · Columna · RIR, la crea el proxy).
+const RIR_VALIDOS_ = ['0', '1', '2', '3', '4+'];
+function _rirLog_(ss) {
+  let h = ss.getSheetByName('RirPortal');
+  if (!h) { h = ss.insertSheet('RirPortal'); h.getRange(1, 1, 1, 6).setValues([['Alumno', 'Fecha', 'Planilla', 'Fila', 'Columna', 'RIR']]); }
+  return h;
+}
+// Celdas [fila, col] que este alumno marcó hoy en esa planilla (para dejarle cambiarlas)
+function _rirHoy_(ss, id, planillaId, hoy) {
+  const h = ss.getSheetByName('RirPortal');
+  if (!h || h.getLastRow() < 2) return [];
+  return h.getRange(2, 1, h.getLastRow() - 1, 5).getDisplayValues()
+    .filter(r => String(r[0]) === String(id) && r[1] === hoy && r[2] === planillaId)
+    .map(r => [+r[3], +r[4]]);
+}
+function guardarRir_(cuerpo) {
+  try {
+    const token = String((cuerpo && cuerpo.token) || '').trim();
+    if (token.length < 20 || token.length > 100) return _jsonOut({ ok: false, error: 'token' });
+    const dia = parseInt(cuerpo.dia, 10), sem = parseInt(cuerpo.sem, 10), fila = parseInt(cuerpo.fila, 10), col = parseInt(cuerpo.col, 10);
+    const mesN = (String(cuerpo.mes || '').match(/(\d{1,3})/) || [])[1];
+    const rir = String(cuerpo.rir == null ? '' : cuerpo.rir).trim();
+    if (!(dia >= 1 && dia <= 7) || !(sem >= 1 && sem <= 12) || !(fila >= 2 && fila <= 120) || !(col >= 4 && col <= 39) || !mesN || RIR_VALIDOS_.indexOf(rir) < 0) return _jsonOut({ ok: false, error: 'datos' });
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const ss = SpreadsheetApp.openById(SHEET_ID_PORTAL);
+      const al = _alumnoPorToken_(ss, token);
+      if (!al || String(al[8]).trim() === 'inactivo') return _jsonOut({ ok: false, error: 'not_found' });
+      if (!/online/i.test(String(al[22] || ''))) return _jsonOut({ ok: false, error: 'no_online' });
+      const h = _hojaFuerza_(al);
+      if (!h) return _jsonOut({ ok: false, error: 'sin_planilla' });
+      const planillaId = (String(al[16]).match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]{20,})/) || [])[1];
+      const nf = Math.min(h.getLastRow(), 120), nc = Math.min(h.getLastColumn(), 40);
+      const g = h.getRange(1, 1, nf, nc).getDisplayValues();
+      const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      const mesPl = (String(g[0][0]).match(/(\d+)/) || [])[1];
+      if (!/^mes/.test(norm(g[0][0])) || +mesPl !== +mesN) return _jsonOut({ ok: false, error: 'plan' });
+      // Semanas (columna de "Semana N"; RIR = la columna siguiente) y semana activa (última con reps cargadas)
+      const semanas = [];
+      for (let c = 4; c < g[0].length; c++) { const mm = norm(g[0][c]).match(/^semana (\d+)$/); if (mm) semanas.push({ n: +mm[1], col: c }); }
+      let activa = 0, bloque = '', diaAct = 0, filaOk = false;
+      for (let r = 1; r < g.length; r++) {
+        const md = norm(g[r][0]).match(/^dia (\d+)$/);
+        if (norm(g[r][1]) === 'ejercicios' && md) { diaAct = +md[1]; bloque = ''; continue; }
+        if (g[r][1]) bloque = norm(g[r][1]);
+        if (!g[r][3] || /activacion|movilidad/.test(bloque)) continue;
+        semanas.forEach(s => { if (String(g[r][s.col] || '').trim() && s.n > activa) activa = s.n; });
+        if (diaAct === dia && r + 1 === fila) filaOk = true;
+      }
+      const s = semanas.find(x => x.n === sem);
+      if (!s || sem !== activa) return _jsonOut({ ok: false, error: 'semana' });
+      if (!filaOk || col !== s.col + 1) return _jsonOut({ ok: false, error: 'celda' });
+      const hoy = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy');
+      const actual = String(g[fila - 1][col] || '').trim();
+      const marcadas = _rirHoy_(ss, al[0], planillaId, hoy);
+      const suya = marcadas.some(x => x[0] === fila && x[1] === col);
+      if (actual && !suya) return _jsonOut({ ok: false, error: 'ya_marcado' });
+      h.getRange(fila, col + 1).setValue(rir);
+      if (!suya) _rirLog_(ss).appendRow([String(al[0]), hoy, planillaId, fila, col, rir]);
+    } finally {
+      lock.releaseLock();
+    }
+    try { const c = CacheService.getScriptCache(); c.remove('plan_fuerza_' + token); c.remove('portal_' + token); } catch (e) {}
+    return _jsonOut({ ok: true });
+  } catch (err) {
+    Logger.log(err);
+    return _jsonOut({ ok: false, error: 'server_error' });
+  }
 }
