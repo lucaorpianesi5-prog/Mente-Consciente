@@ -2429,7 +2429,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP='1.14 · 08/12/2026';
+const VERSION_APP='1.15 · 08/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -8594,14 +8594,46 @@ function _nvFoto(clave){
   // 08/12: al volver de la cámara NO se abre "Compartir" solo: los celulares lo bloquean si no hay un toque
   // en ese momento (y caía en el respaldo: WhatsApp solo con el texto, sin la foto). Se muestra la foto
   // con un botón "Compartir en WhatsApp": ese toque es el que habilita mandar la foto.
-  inp.onchange=()=>{
+  inp.onchange=async()=>{
     let f=inp.files&&inp.files[0]; inp.remove(); if(!f) return;
     if(!f.type || !f.name) f=new File([f],'comida.jpg',{type:f.type||'image/jpeg'});
+    // 08/12 (Android + Chrome): WhatsApp descarta la foto si llega junto con texto. Se manda SOLO la foto,
+    // con el día y la comida escritos encima (franja abajo); el texto además queda copiado.
+    try{ f=await _nvFotoConTexto(f,texto); }catch(e){ console.warn('Foto:',e); }
     _nvFotoCerrar();
     nutriVista.foto={file:f, url:URL.createObjectURL(f), texto, puede:!!(navigator.canShare&&navigator.canShare({files:[f]}))};
     nutriRender();
   };
   document.body.appendChild(inp); inp.click();
+}
+// Escribe el día y la comida sobre la foto (franja oscura abajo) y la achica a 1600 px como máximo
+function _nvFotoConTexto(f,texto){
+  return new Promise((ok,mal)=>{
+    const u=URL.createObjectURL(f), img=new Image();
+    img.onload=()=>{
+      try{
+        const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+        const w=Math.round(img.naturalWidth*k), hh=Math.round(img.naturalHeight*k);
+        const cv=document.createElement('canvas'); cv.width=w; cv.height=hh;
+        const g=cv.getContext('2d'); g.drawImage(img,0,0,w,hh);
+        const fs=Math.max(18,Math.round(w/24)), pad=Math.round(fs*0.7);
+        g.font=`700 ${fs}px Sora, system-ui, sans-serif`;
+        // Partir en renglones que entren en el ancho (máximo 3)
+        const lineas=[];
+        texto.split('\n').forEach((par,pi)=>{
+          let act='';
+          par.split(' ').forEach(p=>{ const t=act?act+' '+p:p; if(g.measureText(t).width>w-pad*2&&act){ lineas.push([act,pi]); act=p; } else act=t; });
+          if(act) lineas.push([act,pi]);
+        });
+        const L=lineas.slice(0,3), alto=L.length*fs*1.3+pad*1.4;
+        g.fillStyle='rgba(0,0,0,0.62)'; g.fillRect(0,hh-alto,w,alto);
+        L.forEach(([t,pi],i)=>{ g.font=`${pi?500:700} ${pi?Math.round(fs*0.9):fs}px Sora, system-ui, sans-serif`; g.fillStyle='#fff'; g.fillText(t,pad,hh-alto+pad*0.7+fs*(i+0.95)*1.3-fs*0.25); });
+        cv.toBlob(b=>{ URL.revokeObjectURL(u); b?ok(new File([b],'comida.jpg',{type:'image/jpeg'})):mal(new Error('toBlob')); },'image/jpeg',0.86);
+      }catch(e){ URL.revokeObjectURL(u); mal(e); }
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(u); mal(new Error('img')); };
+    img.src=u;
+  });
 }
 function _nvFotoCerrar(){ if(nutriVista&&nutriVista.foto){ try{ URL.revokeObjectURL(nutriVista.foto.url); }catch(e){} nutriVista.foto=null; } }
 function _nvHojaFoto(){
@@ -8610,7 +8642,7 @@ function _nvHojaFoto(){
   return `<div class="nv-velo" data-nv="foto-cerrar"></div><div class="nv-hoja" role="dialog" aria-label="Mandar la foto">
     <div class="nv-hd"><b>Mandar la foto a Luca</b></div>
     <div class="nv-foto"><img src="${escaparHTML(f.url)}" alt="Foto de la comida"><div><b>${escaparHTML(lineas[0])}</b>${lineas[1]?`<small>${escaparHTML(lineas[1])}</small>`:''}</div></div>
-    ${f.puede?`<p class="nv-ayuda" style="margin:0">Se abre Compartir con la foto y el texto: elegí <b>WhatsApp</b> y el grupo con Luca.</p>
+    ${f.puede?`<p class="nv-ayuda" style="margin:0">La foto ya lleva escrito el día y la comida. Se abre Compartir: elegí <b>WhatsApp</b> y el grupo con Luca. El texto también queda copiado, por si lo querés pegar.</p>
       <button type="button" class="nv-bt pri" data-nv="foto-compartir">Compartir en WhatsApp</button>`
     :`<p class="nv-ayuda" style="margin:0">Este celular no deja mandar fotos desde la app. Guardá la foto, abrí WhatsApp con el texto y adjuntala con el clip 📎.</p>
       <a class="nv-bt sec" style="text-align:center;text-decoration:none" href="${escaparHTML(f.url)}" download="comida.jpg">Guardar la foto</a>
@@ -8619,8 +8651,10 @@ function _nvHojaFoto(){
 }
 function _nvFotoCompartir(){
   const f=nutriVista&&nutriVista.foto; if(!f) return;
-  // Llamado directo desde el toque (sin esperas antes): así el celular lo permite
-  navigator.share({files:[f.file],text:f.texto}).then(()=>{ _nvFotoCerrar(); nutriRender(); toast('📷 Foto enviada'); })
+  // Llamado directo desde el toque (sin esperas antes): así el celular lo permite.
+  // Solo la foto (WhatsApp en Android descarta la foto si va con texto); el texto queda copiado.
+  try{ navigator.clipboard&&navigator.clipboard.writeText(f.texto).catch(()=>{}); }catch(e){}
+  navigator.share({files:[f.file]}).then(()=>{ _nvFotoCerrar(); nutriRender(); toast('📷 Foto enviada'); })
     .catch(err=>{ if(err&&err.name==='AbortError') return; f.puede=false; nutriRender(); toast('No se pudo compartir la foto desde acá'); });
 }
 // Luca: escribe los macros de UNA comida en la planilla del alumno (columnas por título, números RAW)
