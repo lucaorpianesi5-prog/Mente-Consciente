@@ -2426,7 +2426,25 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP='1.12 · 03/12/2026';
+const VERSION_APP='1.13 · 08/12/2026';
+// 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
+// acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
+let _proxyVersion=null, _proxyVersionPedida=false;
+try{ _proxyVersion=localStorage.getItem('mc_proxy_version'); }catch(e){}
+function _versionEntrenador(){ return versionHTML(_proxyVersion==null?undefined:_proxyVersion); }
+async function _proxyVersionConsultar(){
+  if(_proxyVersionPedida) return;
+  const al=(alumnos||[]).find(a=>a.estado!=='inactivo'&&a.portalToken);
+  if(!al) return;
+  _proxyVersionPedida=true;
+  try{
+    const r=await fetch(`${PORTAL_API_URL}?alumno=${encodeURIComponent(al.portalToken)}`);
+    const d=await r.json();
+    if(d&&!d.error){ _proxyVersion=d.version||''; try{ localStorage.setItem('mc_proxy_version',_proxyVersion); }catch(e){} }
+  }catch(e){ _proxyVersionPedida=false; return; }
+  const v=document.getElementById('sb-version'); if(v) v.outerHTML=_versionEntrenador().replace('class="version"','class="version" id="sb-version"');
+  if(document.getElementById('page-yo')?.classList.contains('active')) renderMiPerfil();
+}
 function versionHTML(proxy){
   const px=proxy===undefined?'':proxy?` · Proxy <b>${escaparHTML(proxy)}</b>`:' · Proxy anterior al 25/11';
   return `<p class="version">App <b>${VERSION_APP}</b>${px}</p>`;
@@ -2602,7 +2620,7 @@ function _modoPortalCSS(){
 // depende de la URL, así que la app instalada de un alumno abre su portal.
 function _registrarPWA(){
   _pintarInstalar();
-  const v=document.getElementById('sb-version'); if(v) v.outerHTML=versionHTML().replace('class="version"','class="version" id="sb-version"');
+  const v=document.getElementById('sb-version'); if(v) v.outerHTML=(document.getElementById('app')?_versionEntrenador():versionHTML()).replace('class="version"','class="version" id="sb-version"');
   try{
     const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest';
     document.head.appendChild(l);
@@ -3820,6 +3838,7 @@ async function cargarDatos(opts){
       _cacheGuardar();
       if(!silencioso) toast('Datos sincronizados ✓');
       planPrecargarHoy();   // Fuerza de los alumnos de hoy, en segundo plano
+      _proxyVersionConsultar();   // versión del proxy publicado, para verla en la compu (08/12)
     }
     _actualizando=false;
     actualizarBarraSesion();
@@ -6751,7 +6770,7 @@ function renderMiPerfil(){
       <button type="button" class="yo-dato" onclick="alternarTema();renderMiPerfil()">${ic(temaCalma?'luna':'sol')}<span>Tema: ${temaCalma?'Calma':'Nocturno'}</span><small>cambiar</small></button>
       <button type="button" class="yo-dato peligro" onclick="cerrarSesion()">${ic('logout')}<span>Cerrar sesión</span></button>
     </div>
-    ${versionHTML()}
+    ${_versionEntrenador()}
   `;
   _sincronizarTemaUI();
   // Mi Fuerza se precarga para que el atajo "Hoy toca…" aparezca igual que en la ficha
