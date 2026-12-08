@@ -1465,6 +1465,9 @@ body.sesion-bar-on #nutri-vista{top:34px}
 .nv-velo{position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:2}
 .nv-hoja{position:absolute;left:0;right:0;bottom:0;max-height:82%;z-index:3;background:var(--pd-card);border-radius:20px 20px 0 0;border-top:1px solid var(--pd-border2);padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .nv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nv-foto{display:flex;gap:12px;align-items:center;background:var(--pd-card2);border-radius:14px;padding:10px}
+.nv-foto img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.nv-foto b{display:block;font-size:0.9rem} .nv-foto small{display:block;font-size:0.78rem;color:var(--pd-text2);margin-top:2px;overflow-wrap:anywhere}
 .nv-hd b{font-size:1.05rem;flex:1}
 .nv-volver{width:32px;height:32px;border-radius:50%;border:1px solid var(--pd-border2);background:var(--pd-bg3);color:var(--pd-text2);font:inherit;font-size:1.1rem;cursor:pointer}
 .nv-link{background:none;border:none;color:var(--pd-verde);font:inherit;font-size:0.74rem;font-weight:600;cursor:pointer;padding:4px}
@@ -2426,7 +2429,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP='1.13 · 08/12/2026';
+const VERSION_APP='1.14 · 08/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -8325,6 +8328,7 @@ function abrirNutri(alumnoId){
   nutriAsegurar(a,true);
 }
 function _nvOcultar(){
+  _nvFotoCerrar();
   _nvAbierta=false; nutriVista=null;
   const c=document.getElementById('nutri-vista'); c.style.display='none'; c.innerHTML='';
   if(document.getElementById('page-nutricion')?.classList.contains('active')) renderNutri();
@@ -8377,6 +8381,7 @@ function nutriRender(){
     </div>
     <div class="nv-body">${cuerpo}</div>
     ${ok&&nutriVista.hojaFav?_nvHojaFav(e.datos):''}
+    ${nutriVista.foto?_nvHojaFoto():''}
   </div>`;
   // Lo que se estaba escribiendo vuelve a su lugar
   Object.keys(borrador).forEach(k=>{ const x=cont.querySelector(`[data-nv-campo="${k}"]`); if(!x) return; if(x.type==='checkbox') x.checked=borrador[k]; else x.value=borrador[k]; });
@@ -8586,16 +8591,37 @@ function _nvFoto(clave){
   const texto=`${_nvDiaTxt(x.fecha)} · ${x.c.etapa}${desc?'\n'+desc:''}`;
   const inp=document.createElement('input');
   inp.type='file'; inp.accept='image/*'; inp.setAttribute('capture','environment'); inp.style.display='none';
-  inp.onchange=async()=>{
-    const f=inp.files&&inp.files[0]; inp.remove(); if(!f) return;
-    try{
-      if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:texto}); return; }
-    }catch(err){ if(err&&err.name==='AbortError') return; }
-    // Sin "Compartir" con archivos (p. ej. en la compu): WhatsApp con el texto, la foto se adjunta allá
-    window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank','noopener');
-    toast('Adjuntá la foto en WhatsApp');
+  // 08/12: al volver de la cámara NO se abre "Compartir" solo: los celulares lo bloquean si no hay un toque
+  // en ese momento (y caía en el respaldo: WhatsApp solo con el texto, sin la foto). Se muestra la foto
+  // con un botón "Compartir en WhatsApp": ese toque es el que habilita mandar la foto.
+  inp.onchange=()=>{
+    let f=inp.files&&inp.files[0]; inp.remove(); if(!f) return;
+    if(!f.type || !f.name) f=new File([f],'comida.jpg',{type:f.type||'image/jpeg'});
+    _nvFotoCerrar();
+    nutriVista.foto={file:f, url:URL.createObjectURL(f), texto, puede:!!(navigator.canShare&&navigator.canShare({files:[f]}))};
+    nutriRender();
   };
   document.body.appendChild(inp); inp.click();
+}
+function _nvFotoCerrar(){ if(nutriVista&&nutriVista.foto){ try{ URL.revokeObjectURL(nutriVista.foto.url); }catch(e){} nutriVista.foto=null; } }
+function _nvHojaFoto(){
+  const f=nutriVista.foto; if(!f) return '';
+  const lineas=f.texto.split('\n');
+  return `<div class="nv-velo" data-nv="foto-cerrar"></div><div class="nv-hoja" role="dialog" aria-label="Mandar la foto">
+    <div class="nv-hd"><b>Mandar la foto a Luca</b></div>
+    <div class="nv-foto"><img src="${escaparHTML(f.url)}" alt="Foto de la comida"><div><b>${escaparHTML(lineas[0])}</b>${lineas[1]?`<small>${escaparHTML(lineas[1])}</small>`:''}</div></div>
+    ${f.puede?`<p class="nv-ayuda" style="margin:0">Se abre Compartir con la foto y el texto: elegí <b>WhatsApp</b> y el grupo con Luca.</p>
+      <button type="button" class="nv-bt pri" data-nv="foto-compartir">Compartir en WhatsApp</button>`
+    :`<p class="nv-ayuda" style="margin:0">Este celular no deja mandar fotos desde la app. Guardá la foto, abrí WhatsApp con el texto y adjuntala con el clip 📎.</p>
+      <a class="nv-bt sec" style="text-align:center;text-decoration:none" href="${escaparHTML(f.url)}" download="comida.jpg">Guardar la foto</a>
+      <button type="button" class="nv-bt pri" data-nv="foto-wa">Abrir WhatsApp con el texto</button>`}
+    <button type="button" class="nv-bt sec" data-nv="foto-cerrar">Cancelar</button></div>`;
+}
+function _nvFotoCompartir(){
+  const f=nutriVista&&nutriVista.foto; if(!f) return;
+  // Llamado directo desde el toque (sin esperas antes): así el celular lo permite
+  navigator.share({files:[f.file],text:f.texto}).then(()=>{ _nvFotoCerrar(); nutriRender(); toast('📷 Foto enviada'); })
+    .catch(err=>{ if(err&&err.name==='AbortError') return; f.puede=false; nutriRender(); toast('No se pudo compartir la foto desde acá'); });
 }
 // Luca: escribe los macros de UNA comida en la planilla del alumno (columnas por título, números RAW)
 async function _nvGuardarMacros(fila){
@@ -8662,6 +8688,9 @@ async function _nvGuardarMacros(fila){
     }
     if(k==='guardar-comida') return _nvGuardarComida(b.dataset.k);
     if(k==='foto') return _nvFoto(b.dataset.k);
+    if(k==='foto-compartir') return _nvFotoCompartir();
+    if(k==='foto-wa'){ const f=nutriVista.foto; if(f) window.open('https://wa.me/?text='+encodeURIComponent(f.texto),'_blank','noopener'); return; }
+    if(k==='foto-cerrar'){ _nvFotoCerrar(); nutriRender(); return; }
     if(k==='editar'){ nutriVista.editando=+b.dataset.fila; nutriRender(); const t=cont().querySelector('[data-nv-campo="m-kcal"]'); if(t) t.focus(); return; }
     if(k==='cancelar'){ nutriVista.editando=null; nutriRender(); return; }
     if(k==='guardar-macros') return _nvGuardarMacros(+b.dataset.fila);
