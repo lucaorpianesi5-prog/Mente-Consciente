@@ -283,7 +283,7 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .rc-item .rc-btn{margin-left:auto}
 .rc-acc{display:flex;gap:0.35rem;margin-left:auto;flex-shrink:0}
 .rc-acc .rc-btn{margin-left:0}
-.rc-btn.ok{border-color:var(--verde);color:var(--verde)}
+.rc-btn.ok{border-color:var(--verde);color:var(--verde);font-weight:800;min-width:2.4rem}
 .rc-plan.listo .rc-btn{opacity:1}
 .ef-nada{font-size:0.8rem;color:var(--pd-text3);padding:0 0.2rem 0.8rem}
 .ef .ef-fecha{font-weight:500;color:var(--pd-text3);font-size:0.8em}
@@ -2433,7 +2433,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP='1.16 · 12/12/2026';
+const VERSION_APP='1.17 · 12/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3823,7 +3823,7 @@ async function cargarDatos(opts){
 
       // Revisados del Resumen (pestaña opcional, se crea al primer "Revisado"/"Visto")
       (async()=>{
-        try{ revisados=(await sheetsGet(RANGO.REVISADOS_READ)).filter(r=>r[0]&&r[1]); }
+        try{ revisados=(await sheetsGet(RANGO.REVISADOS_READ)).filter(r=>r[0]&&r[1]); _ocultarRevisados(); }
         catch(e){ revisados=[]; }
       })(),
 
@@ -4164,6 +4164,20 @@ function _rcSheets(aid){ const a=alumnos.find(x=>x.id===aid); if(a&&a.carpetaDri
 // ── Revisado / Visto (12/12): Luca confirma que ya miró un plan o una entrevista y deja de aparecer ──
 // Se guarda en la pestaña "Revisados" (alumno · tipo · clave · fecha) para que valga en el celu y en la compu.
 // La clave cambia sola cuando hay algo nuevo (otra semana cargada, otra entrevista) y el aviso vuelve.
+// La pestaña Revisados queda oculta en la planilla (Luca no la necesita ver; la app la lee igual)
+async function _ocultarRevisados(){
+  try{ if(localStorage.getItem('mc_rev_oculta')) return; }catch(e){}
+  try{
+    const m=await fetchConRenovacion(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=sheets.properties(sheetId,title,hidden)`,{headers:{Authorization:'Bearer '+accessToken}});
+    if(!m.ok) return;
+    const s=((await m.json()).sheets||[]).map(x=>x.properties).find(x=>x.title==='Revisados');
+    if(s && !s.hidden){
+      const r=await fetchConRenovacion(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`,{method:'POST',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({requests:[{updateSheetProperties:{properties:{sheetId:s.sheetId,hidden:true},fields:'hidden'}}]})});
+      if(!r.ok) return;
+    }
+    if(s) try{ localStorage.setItem('mc_rev_oculta','1'); }catch(e){}
+  }catch(e){}
+}
 const _rcEsRevisado=(aid,tipo,clave)=>revisados.some(r=>r[0]===aid&&r[1]===tipo&&r[2]===clave);
 const _rcLunes=()=>{ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'}); };
 const _rcClavePlan=f=>`${_rcLunes()}|${_normTxt(f.d.mes)}|s${f.act}`;
@@ -4176,7 +4190,7 @@ async function _rcRevisado(aid,tipo,clave,deshacer){
   try{
     let filas;
     try{ filas=await sheetsGet(RANGO.REVISADOS_READ); }
-    catch(e){ await _crearPestana('Revisados',['Alumno','Tipo','Clave','Fecha']); filas=[]; }
+    catch(e){ await _crearPestana('Revisados',['Alumno','Tipo','Clave','Fecha'],true); filas=[]; }
     if(deshacer){
       const i=filas.findIndex(r=>r[0]===aid&&r[1]===tipo&&r[2]===clave);
       if(i>=0) await sheetsUpdate(`Revisados!A${i+2}:D${i+2}`,[['','','','']]);
@@ -4212,7 +4226,7 @@ function _rcAtender(activos, fz, finde){
     activos.filter(a=>fz.info[a.id] && fz.info[a.id].act===fz.info[a.id].ult).forEach(a=>{
       const clave=`${_normTxt(fz.info[a.id].d.mes)}|ultima`;
       if(_rcEsRevisado(a.id,'plan',clave)) return;
-      items.push(`<div class="rc-item"><span class="dot" style="background:var(--verde)"></span><div><b>${escaparHTML(a.nombre)} · en su última semana</b><small>Plan nuevo para la semana que viene</small></div><button class="rc-btn ok" onclick="_rcRevisado('${a.id}','plan','${escaparHTML(clave)}')">✓ Revisado</button></div>`);
+      items.push(`<div class="rc-item"><span class="dot" style="background:var(--verde)"></span><div><b>${escaparHTML(a.nombre)} · en su última semana</b><small>Plan nuevo para la semana que viene</small></div><button class="rc-btn ok" onclick="_rcRevisado('${a.id}','plan','${escaparHTML(clave)}')" title="Revisado" aria-label="Marcar como revisado">✓</button></div>`);
     });
   }
   // Entrevista (26/11): completada en los últimos 7 días, o respuesta de modalidad distinta a la cargada
@@ -4222,7 +4236,7 @@ function _rcAtender(activos, fz, finde){
     const figura=a.modalidad==='online'?'online':'presencial';
     if(dias<=7 && !_rcEsRevisado(a.id,'entrevista',String(e.fecha||''))){
       const s=Array.isArray(e.salud)&&e.salud.length?` · salud: ${e.salud.join(', ').toLowerCase()}`:'';
-      items.push(`<div class="rc-item"><span class="dot" style="background:var(--${s?'amarillo':'verde'})"></span><div><b>${escaparHTML(a.nombre)} · completó su entrevista</b><small>${escaparHTML((e.fecha||'')+s)}</small></div><span class="rc-acc"><button class="rc-btn" onclick="verAlumno('${a.id}')">Ver</button><button class="rc-btn ok" onclick="_rcRevisado('${a.id}','entrevista','${escaparHTML(String(e.fecha||''))}')">✓ Visto</button></span></div>`);
+      items.push(`<div class="rc-item"><span class="dot" style="background:var(--${s?'amarillo':'verde'})"></span><div><b>${escaparHTML(a.nombre)} · completó su entrevista</b><small>${escaparHTML((e.fecha||'')+s)}</small></div><span class="rc-acc"><button class="rc-btn" onclick="verAlumno('${a.id}')">Ver</button><button class="rc-btn ok" onclick="_rcRevisado('${a.id}','entrevista','${escaparHTML(String(e.fecha||''))}')" title="Visto" aria-label="Marcar como vista">✓</button></span></div>`);
     }
     if(e.modalidad && e.modalidad!==figura) items.push(`<div class="rc-item"><span class="dot" style="background:var(--amarillo)"></span><div><b>${escaparHTML(a.nombre)} · respondió ${e.modalidad} pero figura ${figura}</b><small>Revisá la modalidad en su ficha</small></div><button class="rc-btn" onclick="abrirModalAlumno('${a.id}')">Editar</button></div>`);
   });
@@ -4308,7 +4322,7 @@ function _rcPlanes(activos, fz){
   const g={nuevo:[],cargar:[],revisar:[],listo:[]};
   const rev=[];   // los que Luca marcó como revisados (van con Listos, con "Deshacer")
   const prog=f=>`<span class="rc-prog">${f.d.semanas.map(w=>`<i class="${w.n<=f.act?'on':''}"></i>`).join('')}</span>`;
-  const fila=(a,f,txt,boton=true)=>`<div class="rc-plan"><div><b>${escaparHTML(a.nombre)}</b><small>${escaparHTML(txt)}</small></div>${prog(f)}${boton?`<span class="rc-acc"><button class="rc-btn" onclick="_rcSheets('${a.id}')">Sheets ↗</button><button class="rc-btn ok" onclick="_rcRevisado('${a.id}','plan','${escaparHTML(_rcClavePlan(f))}')">✓ Revisado</button></span>`:'<span></span>'}</div>`;
+  const fila=(a,f,txt,boton=true)=>`<div class="rc-plan"><div><b>${escaparHTML(a.nombre)}</b><small>${escaparHTML(txt)}</small></div>${prog(f)}${boton?`<span class="rc-acc"><button class="rc-btn" onclick="_rcSheets('${a.id}')">Sheets ↗</button><button class="rc-btn ok" onclick="_rcRevisado('${a.id}','plan','${escaparHTML(_rcClavePlan(f))}')" title="Revisado" aria-label="Marcar como revisado">✓</button></span>`:'<span></span>'}</div>`;
   activos.forEach(a=>{
     const f=fz.info[a.id]; if(!f) return;
     const H=_rcHechosSemana(a.id,lunes), ult=H[H.length-1];
@@ -6735,12 +6749,12 @@ function _miIniciales(){
 function _actualizarIniYo(){}   // la barra muestra el brote; las iniciales quedan en Mi perfil
 
 // Crea una pestaña nueva en el Sheet con su fila de títulos
-async function _crearPestana(nombre,titulos){
+async function _crearPestana(nombre,titulos,oculta){
   if(!_escrituraPermitida()) throw new Error('Datos sin actualizar: escritura bloqueada');
   const r=await fetchConRenovacion(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`,{
     method:'POST',
     headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},
-    body:JSON.stringify({requests:[{addSheet:{properties:{title:nombre}}}]})
+    body:JSON.stringify({requests:[{addSheet:{properties:oculta?{title:nombre,hidden:true}:{title:nombre}}}]})
   });
   if(!r.ok) throw new Error('No se pudo crear la pestaña '+nombre);
   const fin=String.fromCharCode(64+titulos.length);

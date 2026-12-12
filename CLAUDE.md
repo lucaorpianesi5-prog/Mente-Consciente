@@ -5,6 +5,7 @@ App de gestión para **Luca**, entrenador personal (único desarrollador y quien
 **Leé al empezar:** este archivo y `PENDIENTES.md` (lo abierto: bugs, features, decisiones). **No leas `HISTORIAL.md` entero** (85 KB de changelog): buscá ahí con grep solo cuando necesites el porqué de algo ya hecho.
 
 ## Cómo trabajar con Luca
+- **Antes de modificar la app, proponé el cambio y esperá que Luca lo confirme** (pedido de Luca, 12/12). Preguntas o análisis sí; tocar `index.html`/proxy, solo con su OK.
 - Escribile en **español rioplatense**, claro y sin jerga técnica; decile qué cambia para él y qué tiene que hacer.
 - Usa mucho el **celu** y a veces no tiene compu: las instrucciones (Apps Script, Sheets, instalar) tienen que servir en el teléfono, o avisale que conviene la compu.
 - Cuando dice **"mostrame cómo quedaría"**: maqueta (HTML suelto → captura con Playwright) **antes** de tocar `index.html`. Aplicá cuando lo confirma.
@@ -19,7 +20,7 @@ App de gestión para **Luca**, entrenador personal (único desarrollador y quien
 - **Datos**: un Google Sheet (`SHEET_ID`) leído/escrito con la API de Sheets usando el **OAuth del entrenador** (solo `ALLOWED_EMAILS`). Google Calendar para los turnos.
 - **Portal del alumno**: misma `index.html` en modo portal. Los datos vienen de un **Apps Script** (`apps-script/portal-proxy.gs`, `PORTAL_API_URL`) que corre con la cuenta de Luca y filtra por el token del alumno. Ese archivo **no se despliega solo**: Luca lo pega en Planilla → Extensiones → Apps Script y publica con *Implementar → Administrar implementaciones → lápiz → Nueva versión* (**nunca** "Nueva implementación": cambia la URL). Si lo modificás, mandale el archivo completo.
 - El portal detecta lo que soporta el proxy publicado: `perfilEditable` (entrevista inicial), `planPortal` (Fuerza/Mapeo en la app), `entrevista2` (entrevista ampliada, columna X), `terminarDia` ("Terminé el día" para online), `nutri` (seguimiento de Nutrición en la app), `favoritas` (comidas favoritas del alumno), `rirPortal` (RIR que marca el alumno online) y `version`. Si no vienen, cae al comportamiento anterior.
-- **Versiones publicadas (08/12):** App **1.16** · Proxy **1.5** (Luca ya lo publicó: Nutrición con favoritas + RIR del alumno online). El portal, Mi perfil y la barra lateral muestran las dos (la app del entrenador consulta la del proxy al sincronizar, `_proxyVersionConsultar`).
+- **Versiones publicadas (08/12):** App **1.17** · Proxy **1.5** (Luca ya lo publicó: Nutrición con favoritas + RIR del alumno online). El portal, Mi perfil y la barra lateral muestran las dos (la app del entrenador consulta la del proxy al sincronizar, `_proxyVersionConsultar`).
 - Las planillas de **Fuerza** y **Mapeo** de cada alumno son archivos aparte de Luca (links en Alumnos Q y U).
 
 ## Mapa de `index.html` (buscá los marcadores con grep)
@@ -41,7 +42,7 @@ Navegación: `showPage(id)`; barra inferior Resumen · Agenda · **Yo** (brote, 
 | Perfil | clave/valor de Mi perfil (se crea sola) |
 | Listos A:D | **una fila por alumno**: id · ciclo (`mes n\|id planilla`) · marcas JSON `{"día-semana":[índices]}` · fecha. Cambia el ciclo → se reemplaza (se crea sola) |
 | Frases | frases del portal |
-| Revisados A:D | lo que Luca marcó en el Resumen: alumnoId · tipo (`plan`/`entrevista`) · clave (plan: `lunes\|mes\|sN` o `mes\|ultima`; entrevista: su fecha) · fecha (se crea sola) |
+| Revisados A:D | **oculta**; lo que Luca tildó (✓) en el Resumen: alumnoId · tipo (`plan`/`entrevista`) · clave (plan: `lunes\|mes\|sN` o `mes\|ultima`; entrevista: su fecha) · fecha (se crea sola) |
 | RirPortal A:F | RIR que marcó el alumno online desde el portal: alumnoId · fecha · id planilla Fuerza · fila · columna (0-based) · RIR (la crea el proxy; la app la lee para "marcado por…") |
 | Biblioteca / Progresion_* / Config | ya no se leen (desde 24/11); Luca las puede borrar |
 
