@@ -12,7 +12,7 @@ Escritas para planillas en configuración regional de Argentina: separador `;` y
 ## Reglas
 - TMB: Mifflin-St Jeor (10·peso + 6,25·altura − 5·edad + 5 hombre / −161 mujer).
 - TDEE: TMB × 1,2 / 1,375 / 1,55 / 1,725 / 1,9 (vacío o fuera de la lista → objetivos en blanco).
-- Déficit: según actual − deseado, máximo 1,5 kg/mes (385 kcal/día, 7700 kcal/kg), proporcional si falta menos. Recomposición: al menos −10 % del TDEE. Piso: nunca más de 20 % del TDEE ni por debajo de la TMB. Sin superávit.
+- Déficit: según actual − deseado, máximo 1,5 kg/mes (385 kcal/día, 7700 kcal/kg), proporcional si falta menos. Recomposición: al menos −10 % del TDEE. Piso: nunca más de 20 % del TDEE, ni por debajo de la TMB, ni por debajo de **1200 kcal (mujeres) / 1500 (hombres)** (13/12); si el TDEE ya es menor que ese piso, sin déficit (come lo que gasta). Sin superávit.
 - Proteína (g/kg de peso actual) por % de grasa — hombres <15 / 15–24 / ≥25, mujeres <23 / 23–31 / ≥32 → 2,2 / 2,0 / 1,8; sin % cargado → 2,0. Hipertrofia o Recomposición: +0,2 (tope 2,4).
 - Grasas: 28 % de las kcal (25 % con recomposición), mínimo 0,7 g/kg.
 - Carbohidratos: lo que sobra. Fibra: 35 fija.
@@ -22,7 +22,7 @@ Escritas para planillas en configuración regional de Argentina: separador `;` y
 |---|---|
 | B21 (TMB) | `=IF(OR(B1="";B5="";B6="";AND(B7<>"Hombre";B7<>"Mujer"));"";ROUND(10*B1+625/100*B6-5*B5+IF(B7="Mujer";-161;5)))` |
 | B22 (TDEE) | `=IF(B21="";"";LET(fact;SWITCH(B9;"Sedentario";1200;"Ligero";1375;"Moderado";1550;"Intenso";1725;"Muy intenso";1900;0);IF(fact=0;"";ROUND(B21*fact/1000))))` |
-| B23 (Déficit) | `=IF(B22="";"";LET(dperd;IF(B3="";0;MIN(385;MAX(0;B1-B3)*7700/30));dtot;IF(LEFT(LOWER(B11))="s";MAX(dperd;B22/10);dperd);ROUND(MAX(0;MIN(dtot;B22/5;B22-B21)))))` |
+| B23 (Déficit) | `=IF(B22="";"";LET(dperd;IF(B3="";0;MIN(385;MAX(0;B1-B3)*7700/30));dtot;IF(LEFT(LOWER(B11))="s";MAX(dperd;B22/10);dperd);piso;MAX(B21;IF(B7="Mujer";1200;1500));ROUND(MAX(0;MIN(dtot;B22/5;B22-piso)))))` |
 | B24 (Calorías objetivo) | `=IF(B22="";"";B22-B23)` |
 | C2 (Kcal óptimas) | `=B24` |
 | D2 (Proteínas) | `=IF(C2="";"";LET(mujer;B7="Mujer";grasa;IF(B8>1;B8/100;B8);pbase;IF(B8="";200;IF(grasa<IF(mujer;23;15)/100;220;IF(grasa<IF(mujer;32;25)/100;200;180)));pextra;IF(OR(LEFT(LOWER(B10))="s";LEFT(LOWER(B11))="s");20;0);ROUND(B1*MIN(240;pbase+pextra)/100)))` |
