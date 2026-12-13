@@ -13,7 +13,7 @@ Escritas para planillas en configuración regional de Argentina: separador `;` y
 - TMB: Mifflin-St Jeor (10·peso + 6,25·altura − 5·edad + 5 hombre / −161 mujer).
 - TDEE: TMB × 1,2 / 1,375 / 1,55 / 1,725 / 1,9 (vacío o fuera de la lista → objetivos en blanco).
 - Déficit: según actual − deseado, máximo 1,5 kg/mes (385 kcal/día, 7700 kcal/kg), proporcional si falta menos. Recomposición: al menos −10 % del TDEE. Piso: nunca más de 20 % del TDEE, ni por debajo de la TMB, ni por debajo de **1200 kcal (mujeres) / 1500 (hombres)** (13/12); si el TDEE ya es menor que ese piso, sin déficit (come lo que gasta). Sin superávit.
-- Proteína (g/kg de peso actual) por % de grasa — hombres <15 / 15–24 / ≥25, mujeres <23 / 23–31 / ≥32 → 2,2 / 2,0 / 1,8; sin % cargado → 2,0. Hipertrofia o Recomposición: +0,2 (tope 2,4).
+- Proteína (g/kg de peso actual) por % de grasa — hombres <15 / 15–24 / ≥25, mujeres <23 / 23–31 / ≥32 → 2,2 / 2,0 / 1,8; sin % cargado → 2,0. Hipertrofia o Recomposición: +0,2 (tope 2,4). En el rango alto de grasa, si el deseado es menor que el actual, la proteína y el mínimo de grasas se calculan sobre el **peso deseado** (13/12).
 - Grasas: 28 % de las kcal (25 % con recomposición), mínimo 0,7 g/kg.
 - Carbohidratos: lo que sobra. Fibra: 35 fija.
 
@@ -25,8 +25,8 @@ Escritas para planillas en configuración regional de Argentina: separador `;` y
 | B23 (Déficit) | `=IF(B22="";"";LET(dperd;IF(B3="";0;MIN(385;MAX(0;B1-B3)*7700/30));dtot;IF(LEFT(LOWER(B11))="s";MAX(dperd;B22/10);dperd);piso;MAX(B21;IF(B7="Mujer";1200;1500));ROUND(MAX(0;MIN(dtot;B22/5;B22-piso)))))` |
 | B24 (Calorías objetivo) | `=IF(B22="";"";B22-B23)` |
 | C2 (Kcal óptimas) | `=B24` |
-| D2 (Proteínas) | `=IF(C2="";"";LET(mujer;B7="Mujer";grasa;IF(B8>1;B8/100;B8);pbase;IF(B8="";200;IF(grasa<IF(mujer;23;15)/100;220;IF(grasa<IF(mujer;32;25)/100;200;180)));pextra;IF(OR(LEFT(LOWER(B10))="s";LEFT(LOWER(B11))="s");20;0);ROUND(B1*MIN(240;pbase+pextra)/100)))` |
-| F2 (Grasas) | `=IF(C2="";"";MAX(ROUND(C2*IF(LEFT(LOWER(B11))="s";25;28)/900);ROUND(B1*7/10)))` |
+| D2 (Proteínas) | `=IF(C2="";"";LET(mujer;B7="Mujer";grasa;IF(B8>1;B8/100;B8);alto;AND(B8<>"";grasa>=IF(mujer;32;25)/100);pref;IF(AND(alto;B3<>"";B3<B1);B3;B1);pbase;IF(B8="";200;IF(grasa<IF(mujer;23;15)/100;220;IF(alto;180;200)));pextra;IF(OR(LEFT(LOWER(B10))="s";LEFT(LOWER(B11))="s");20;0);ROUND(pref*MIN(240;pbase+pextra)/100)))` |
+| F2 (Grasas) | `=IF(C2="";"";LET(mujer;B7="Mujer";grasa;IF(B8>1;B8/100;B8);pref;IF(AND(B8<>"";grasa>=IF(mujer;32;25)/100;B3<>"";B3<B1);B3;B1);MAX(ROUND(C2*IF(LEFT(LOWER(B11))="s";25;28)/900);ROUND(pref*7/10))))` |
 | E2 (Carbohidratos) | `=IF(C2="";"";MAX(0;ROUND((C2-D2*4-F2*9)/4)))` |
 | G2 (Fibras) | `35` |
 | E25 (notas) | `="• Proteína "&D2&" g: Repartir en 3-5 comidas (40-60 g por comida). Incluí proteína en el desayuno y post-entreno"&CHAR(10)&"• CH "&E2&" g: Mayor parte alrededor del entrenamiento (60-80 g pre + 40-60 g post, resto en comidas)"&CHAR(10)&"• Grasas "&F2&" g: Repartir, evitar comidas muy altas en grasas justo antes de entrenar."` |
