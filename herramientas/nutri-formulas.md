@@ -1,0 +1,39 @@
+# Fórmulas de la pestaña Datos (planillas de Nutri)
+
+Acordadas con Luca el 13/12/2026. Van en "Template - Nutri" y en cada planilla de alumno. La app y el proxy leen los objetivos **por el título** ("Kcal óptimas"… con el valor debajo), así que no dependen de la fila.
+
+Escritas para planillas en configuración regional de Argentina: separador `;` y **sin números con coma decimal** (1,55 se escribe 1550/1000), así sirven en cualquier configuración.
+
+## Cambios de estructura (una sola vez por planilla)
+1. Insertar **una fila debajo de la 10** (Hipertrofia). En la nueva: A11 `Recomposición`, B11 `No` (o `Sí`). Todo lo de abajo baja una fila (las fórmulas existentes se corren solas).
+2. B9 (Deportes): lista desplegable `Sedentario, Ligero, Moderado, Intenso, Muy intenso`. B10 y B11: `Sí, No`.
+3. A24 pasa a decir `Calorías objetivo` (antes "… para pérdida").
+
+## Reglas
+- TMB: Mifflin-St Jeor (10·peso + 6,25·altura − 5·edad + 5 hombre / −161 mujer).
+- TDEE: TMB × 1,2 / 1,375 / 1,55 / 1,725 / 1,9 (vacío o desconocido → 1,55).
+- Déficit: según actual − deseado, máximo 1,5 kg/mes (385 kcal/día, 7700 kcal/kg), proporcional si falta menos. Recomposición: al menos −10 % del TDEE. Piso: nunca más de 20 % del TDEE ni por debajo de la TMB. Sin superávit.
+- Proteína (g/kg de peso actual) por % de grasa — hombres <15 / 15–24 / ≥25, mujeres <23 / 23–31 / ≥32 → 2,2 / 2,0 / 1,8; sin % cargado → 2,0. Hipertrofia o Recomposición: +0,2 (tope 2,4).
+- Grasas: 28 % de las kcal (25 % con recomposición), mínimo 0,7 g/kg.
+- Carbohidratos: lo que sobra. Fibra: 35 fija.
+
+## Celdas (después de insertar la fila 11)
+| Celda | Fórmula |
+|---|---|
+| B21 (TMB) | `=IF(OR(B1="";B5="";B6="");"";ROUND(10*B1+625/100*B6-5*B5+IF(LEFT(LOWER(B7))="m";-161;5)))` |
+| B22 (TDEE) | `=IF(B21="";"";ROUND(B21*SWITCH(B9;"Sedentario";1200;"Ligero";1375;"Moderado";1550;"Intenso";1725;"Muy intenso";1900;1550)/1000))` |
+| B23 (Déficit) | `=IF(B22="";"";LET(dperd;MIN(385;MAX(0;B1-B3)*7700/30);dtot;IF(LEFT(LOWER(B11))="s";MAX(dperd;B22/10);dperd);ROUND(MAX(0;MIN(dtot;B22/5;B22-B21)))))` |
+| B24 (Calorías objetivo) | `=IF(B22="";"";B22-B23)` |
+| C2 (Kcal óptimas) | `=B24` |
+| D2 (Proteínas) | `=IF(B1="";"";LET(mujer;LEFT(LOWER(B7))="m";grasa;IF(B8>1;B8/100;B8);pbase;IF(B8="";200;IF(grasa<IF(mujer;23;15)/100;220;IF(grasa<IF(mujer;32;25)/100;200;180)));pextra;IF(OR(LEFT(LOWER(B10))="s";LEFT(LOWER(B11))="s");20;0);ROUND(B1*MIN(240;pbase+pextra)/100)))` |
+| F2 (Grasas) | `=IF(C2="";"";MAX(ROUND(C2*IF(LEFT(LOWER(B11))="s";25;28)/900);ROUND(B1*7/10)))` |
+| E2 (Carbohidratos) | `=IF(C2="";"";MAX(0;ROUND((C2-D2*4-F2*9)/4)))` |
+| G2 (Fibras) | `35` |
+| E25 (notas) | `="• Proteína "&D2&" g: Repartir en 3-5 comidas (40-60 g por comida). Incluí proteína en el desayuno y post-entreno"&CHAR(10)&"• CH "&E2&" g: Mayor parte alrededor del entrenamiento (60-80 g pre + 40-60 g post, resto en comidas)"&CHAR(10)&"• Grasas "&F2&" g: Repartir, evitar comidas muy altas en grasas justo antes de entrenar."` |
+
+## Resultados esperados (para chequear)
+| Caso | TMB | TDEE | Déficit | Kcal | Prot | CH | Grasas |
+|---|---|---|---|---|---|---|---|
+| Ivan (82/82 kg, 30 a, 178 cm, H, 32 %, Moderado, Hipertrofia Sí, Recomp No) | 1788 | 2771 | 0 | 2771 | 164 | 335 | 86 |
+| Ivan con Recomposición Sí | 1788 | 2771 | 277 | 2494 | 164 | 304 | 69 |
+| Mujer 70→62 kg, 35 a, 163 cm, 30 %, Ligero | 1383 | 1902 | 380 | 1522 | 140 | 130 | 49 |
