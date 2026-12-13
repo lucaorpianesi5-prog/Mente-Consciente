@@ -4,9 +4,11 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 ---
 
-## Estado al 27/11 (fin de la sesión larga del 24–27/11)
-- Publicado: **App 1.12 · Proxy 1.5** (08/12: favoritas de Nutrición + RIR del alumno online). Luca está probando con sus alumnos: el portal (entrar con Google, entrevista ampliada) y, con los **online** (Ampi, Cinde, Noe), "Terminé el día" desde el portal. Bruno ya completó la entrevista nueva.
-- Próximo paso acordado: preguntarle al alumno online que pidió leer mejor la Fuerza si la **etapa 1** (03/12) le alcanza. Si no, etapa 2 = **modo gimnasio** simple (solo portal: un ejercicio por pantalla, series que se tildan en el celu, descanso automático, saltar entre ejercicios tocando los puntitos; maqueta en la sesión del 03/12). En pausa por decisión de Luca: cuestionario sueño/estrés/energía, versión liviana (mitad de peso) y armado de circuitos por el alumno; si vuelven, desde la planilla de Luca. Descansos personalizados (hoy 1:30 fijo): a pensar. Ver si el alumno usa el botón de descanso del portal.
+## Estado al 13/12 (fin de la sesión larga del 27/11–12/12)
+- Publicado: **App 1.17 · Proxy 1.5**. En esa sesión: Nutrición (seguimiento semanal, favoritas, foto a WhatsApp), Fuerza etapa 1 (lectura rápida + RIR del alumno online), versión del proxy en la app de Luca, ✓ en el Resumen (planes revisados / entrevistas vistas, pestaña Revisados oculta). Detalle en HISTORIAL (27/11 a 12/12).
+- **Regla nueva (12/12): antes de modificar la app, proponer y esperar el OK de Luca.**
+- Online: Ampi, Cinde, Noe (portal con "Terminé el día" y RIR). Nutrición: Ivan (también entrena con Luca).
+- Próximo paso acordado: preguntarle al alumno online que pidió leer mejor la Fuerza si la **etapa 1** (03/12) le alcanza. Si no, etapa 2 = **modo gimnasio** simple (solo portal; la maqueta del 03/12 quedó en el scratchpad de esa sesión y se perdió, este es el diseño acordado): al tocar "▶ Modo gimnasio" abre directo el día que se está mirando (sin pantalla previa); un ejercicio por pantalla con el nombre grande y cuadros enormes de reps y kg (el RIR **no** es meta: se marca al final con el mismo selector 0–4+ de la etapa 1); 3 botones grandes Serie 1·2·3 (sale de "R x 3S") que se tildan solo en el celu y arrancan el descanso de 1:30 solo; "‹" / "Siguiente ejercicio ›" y puntitos arriba para saltar a cualquier ejercicio (cada alumno elige con qué sigue, según los elementos libres: no avanzar solo al de abajo); Activación al entrar y Movilidad al final; al terminar, "Terminé el Día N". Se analizó y descartó por ahora: cuestionario sueño/estrés/energía, versión liviana y armado de circuitos por el alumno. En pausa por decisión de Luca: cuestionario sueño/estrés/energía, versión liviana (mitad de peso) y armado de circuitos por el alumno; si vuelven, desde la planilla de Luca. Descansos personalizados (hoy 1:30 fijo): a pensar. Ver si el alumno usa el botón de descanso del portal.
 - Opcional para Luca: cargar sus datos en Mi perfil (solo los ve él).
 
 ## Bugs activos
@@ -26,8 +28,8 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 ## Features planificadas
 
-- [ ] **Resistencia** (cronómetro con récord personal y últimos 3 registros) — mockup: `mockup_resistencia_real.html` — estado: mockup construido, todavía no integrado al `index.html`
-- [ ] **Bienestar** (Movimiento, Alimentación, Descanso, Estrés) — mockup: `mockup_bienestar.html` — estado: mockup construido, todavía no integrado al `index.html`
+- [ ] **Resistencia** (cronómetro con récord personal y últimos 3 registros) — mockup: `mockup_resistencia_real.html` (**no está en el repo**: pedírselo a Luca si se retoma) — estado: mockup construido, todavía no integrado al `index.html`
+- [ ] **Bienestar** (Movimiento, Alimentación, Descanso, Estrés) — mockup: `mockup_bienestar.html` (**no está en el repo**) — estado: mockup construido, todavía no integrado al `index.html`
 
 ---
 
@@ -36,6 +38,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - **Nutrición: probar con Ivan** (proxy 1.5 publicado): cargar comidas, camarita (✓ confirmada por Luca 08/12 con la v1.15), ⭐ favoritas, Mi semana. Después decidir si suma un botón "Empezar semana nueva" (bajar el PDF antes; correr fechas y borrar comidas/macros con confirmación). Nota: las comidas ⭐ completas que Luca no abre quedan editables por el alumno hasta que se borra la semana.
 
 - **"Terminé el día" en el portal: probar con los online** (desde 26/11) y después decidir si se suma a los presenciales.
+- **Descansos personalizados** (hoy 1:30 fijo en la Fuerza): Luca quiere ir pensando una forma; nada definido.
 - **Portal online, después del RIR** (el RIR por ejercicio ya está, 03/12): falta el **RPE de la sesión** y un **comentario** para Luca al terminar el día (definir dónde se guardan: Seguimiento o una columna nueva de Asistencias).
 
 - **Marcar "Terminé el día" siempre** — Luca empieza a hacerlo: con eso el Resumen del fin de semana sabe qué semana hizo cada alumno y qué falta cargar (sin marcas solo puede decir "cargada hasta la Semana N").

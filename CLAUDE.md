@@ -16,11 +16,11 @@ App de gestión para **Luca**, entrenador personal (único desarrollador y quien
 - Protocolo de roles (Diseño, Programación, Auditoría…): `protocolo-trabajo-mente-consciente.md`. Si Auditoría no está disponible, Luca puede pedirte que hagas ese rol: informe con hallazgos por severidad, archivo/función, y corregí.
 
 ## Arquitectura
-- **Un solo archivo**: `index.html` (~7.400 líneas: CSS, HTML y JS juntos). Sin build, sin dependencias, sin backend propio. `sw.js` + `manifest.webmanifest` = app instalable (PWA).
+- **Un solo archivo**: `index.html` (~8.800 líneas: CSS, HTML y JS juntos). Sin build, sin dependencias, sin backend propio. `sw.js` + `manifest.webmanifest` = app instalable (PWA).
 - **Datos**: un Google Sheet (`SHEET_ID`) leído/escrito con la API de Sheets usando el **OAuth del entrenador** (solo `ALLOWED_EMAILS`). Google Calendar para los turnos.
 - **Portal del alumno**: misma `index.html` en modo portal. Los datos vienen de un **Apps Script** (`apps-script/portal-proxy.gs`, `PORTAL_API_URL`) que corre con la cuenta de Luca y filtra por el token del alumno. Ese archivo **no se despliega solo**: Luca lo pega en Planilla → Extensiones → Apps Script y publica con *Implementar → Administrar implementaciones → lápiz → Nueva versión* (**nunca** "Nueva implementación": cambia la URL). Si lo modificás, mandale el archivo completo.
 - El portal detecta lo que soporta el proxy publicado: `perfilEditable` (entrevista inicial), `planPortal` (Fuerza/Mapeo en la app), `entrevista2` (entrevista ampliada, columna X), `terminarDia` ("Terminé el día" para online), `nutri` (seguimiento de Nutrición en la app), `favoritas` (comidas favoritas del alumno), `rirPortal` (RIR que marca el alumno online) y `version`. Si no vienen, cae al comportamiento anterior.
-- **Versiones publicadas (08/12):** App **1.17** · Proxy **1.5** (Luca ya lo publicó: Nutrición con favoritas + RIR del alumno online). El portal, Mi perfil y la barra lateral muestran las dos (la app del entrenador consulta la del proxy al sincronizar, `_proxyVersionConsultar`).
+- **Versiones publicadas (13/12):** App **1.17** · Proxy **1.5** (Luca ya lo publicó: Nutrición con favoritas + RIR del alumno online). El portal, Mi perfil y la barra lateral muestran las dos (la app del entrenador consulta la del proxy al sincronizar, `_proxyVersionConsultar`).
 - Las planillas de **Fuerza** y **Mapeo** de cada alumno son archivos aparte de Luca (links en Alumnos Q y U).
 
 ## Mapa de `index.html` (buscá los marcadores con grep)
@@ -71,3 +71,5 @@ Ids especiales en el visor: `MI_ID='__yo'` (mi propio plan), `PORTAL_ID='__porta
 - Scripts largos (Python/JS) escribilos con la herramienta de archivos en el scratchpad y ejecutalos; los heredocs complejos en bash los frena el chequeo de seguridad.
 - Capturas para Luca: viewport 390×844 (celu), `deviceScaleFactor: 2`; probá los dos temas cuando toques colores.
 - Verificá también en 1366 px (compu) si tocás layout.
+- Los scripts de prueba de cada sesión viven en el scratchpad y **se pierden**: reconstruirlos con este patrón. Planilla real → xlsx (Drive) → JSON con openpyxl → `simularSheets`/`abrirPortal` (para Nutri, `planes.nutri = {track:{hoja,filas}, datos, favoritas, hoy}`; el arnés ya responde `plan=nutri`). Proxy → `vm.runInContext(portal-proxy.gs)` con stubs mínimos: `SpreadsheetApp.openById` (libros con `getSheets/getSheetByName/insertSheet`), hojas con `getRange(r,c,nr,nc).getDisplayValues/setValue(s)/setNumberFormat`, `getLastRow/Column`, `deleteRow`, `appendRow`; `CacheService`, `LockService`, `Utilities.formatDate` (fijar "hoy"), `Session`, `ContentService`. Fecha simulada en Playwright: `addInitScript` que reemplaza `Date`.
+- Para compartir la foto (Nutrición): en Android + WhatsApp, Compartir con foto **y** texto pierde la foto → se manda solo la foto con el texto escrito encima (canvas). `navigator.share` necesita un toque del usuario en ese momento (no llamarlo en el `onchange` de la cámara).
