@@ -2473,7 +2473,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.21 · 14/12/2026';
+const VERSION_APP = '1.23 · 14/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -4007,9 +4007,10 @@ async function eliminarAlumno(id){
     asistencias=asistencias.filter(r=>r[0]!==id);
     delete seguimiento[id]; delete planListos[id]; delete planDia[id]; delete _alumnoBase[id];
     _cacheGuardar();
+    let calOk=true;
     try{ await eliminarEventosAlumno(id); }
-    catch(e){ console.warn('Calendar al eliminar:',e); toast('Alumno eliminado. No se pudieron borrar sus turnos de Calendar'); }
-    toast(`${a.nombre} eliminado`);
+    catch(e){ console.warn('Calendar al eliminar:',e); calOk=false; }
+    toast(calOk?`${a.nombre} eliminado`:`${a.nombre} eliminado. No se pudieron borrar sus turnos de Calendar: borralos a mano`);
     showPage('alumnos',null);
     renderTablaAlumnos();renderDashboard();
   }catch(e){
@@ -4651,6 +4652,7 @@ async function guardarAlumno(){
   // con Google. Lo genera la app acá (no el proxy: la app reescribe la fila
   // entera y pisaría un token escrito por afuera).
   if(email && !alumno.portalToken) alumno.portalToken=crypto.randomUUID();
+  const calAntes=editandoId?_calClave(alumnos.find(x=>x.id===editandoId)):null;
   const btn=document.getElementById('btn-guardar-alumno');
   btn.innerHTML='<span class="loading"></span>Guardando...';
   btn.disabled=true;
@@ -4662,9 +4664,13 @@ async function guardarAlumno(){
     } else {
       alumnos.push(alumno);
       await sheetsAppend(RANGO.ALUMNOS_START, [_alumnoAFila(alumno)]);
+      // Base de la fusión de 3 vías: si el alumno completa la entrevista antes de la próxima
+      // sincronización, editarlo no le pisa lo que cargó (auditoría 14/12)
+      _alumnoBase[alumno.id]=_alumnoAFila(alumno).map(x=>String(x??''));
     }
-    await sincronizarAlumnoCalendar(alumno);
-    toast('Alumno guardado y sincronizado ✓');
+    const tocaCal=calAntes===null || _calClave(alumno)!==calAntes;
+    const calOk=tocaCal ? await sincronizarAlumnoCalendar(alumno) : true;
+    toast(!calOk?MSG_CAL_FALLO:tocaCal?'Alumno guardado y sincronizado ✓':'Alumno guardado ✓');
     cerrarModal('modal-alumno');
     renderTablaAlumnos();renderDashboard();
     // B7: si el perfil de este alumno está abierto en pantalla, refrescarlo
@@ -5459,10 +5465,8 @@ async function sincronizarTodosCalendar(){
   toast('Sincronizando con Calendar...');
   let ok=0;let err=0;
   for(const a of activos){
-    try{
-      await sincronizarAlumnoCalendar(a);
-      ok++;
-    }catch(e){err++;console.error('Error con',a.nombre,e);}
+    if(await sincronizarAlumnoCalendar(a)) ok++;
+    else { err++; console.error('Error con Calendar:',a.nombre); }
   }
   toast(`${ok} alumno${ok!==1?'s':''} sincronizado${ok!==1?'s':''} en Calendar${err?` (${err} error${err!==1?'s':''})`:' ✓'}`);
 }
@@ -5980,43 +5984,52 @@ async function eliminarEventosAlumno(alumnoId){
   const eventos=[];
   let pageToken='';
   do{
-    const url=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?privateExtendedProperty=agendaLucaId%3D${alumnoId}&maxResults=250${pageToken?`&pageToken=${pageToken}`:''}`;
+    const url=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?privateExtendedProperty=${encodeURIComponent('agendaLucaId='+alumnoId)}&maxResults=250${pageToken?`&pageToken=${encodeURIComponent(pageToken)}`:''}`;
     const r=await fetchConRenovacion(url,{headers:{Authorization:'Bearer '+accessToken}});
-    if(!r.ok) break;
+    // Sin la lista completa no se sabe qué borrar: cortar (antes seguía y se creaban turnos duplicados)
+    if(!r.ok) throw new Error('No se pudieron leer los turnos de Calendar ('+r.status+')');
     const data=await r.json();
     eventos.push(...(data.items||[]));
     pageToken=data.nextPageToken||'';
   }while(pageToken);
   // La lectura de arriba no se bloquea; borrar sí (es una escritura)
   if(eventos.length && !_escrituraPermitida()) throw new Error('Datos sin actualizar: escritura bloqueada');
-  await Promise.all(eventos.map(async ev=>{
-    await fetchConRenovacion(
-      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events/${ev.id}`,
-      {method:'DELETE',headers:{Authorization:'Bearer '+accessToken}}
-    );
+  const borrados=await Promise.all(eventos.map(async ev=>{
+    try{
+      const r=await fetchConRenovacion(
+        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events/${encodeURIComponent(ev.id)}`,
+        {method:'DELETE',headers:{Authorization:'Bearer '+accessToken}}
+      );
+      return r.ok||r.status===404||r.status===410;   // 404/410: ya no estaba
+    }catch(e){ return false; }
   }));
+  if(borrados.some(ok=>!ok)) throw new Error('No se pudieron borrar todos los turnos de Calendar');
 }
 
+// Auditoría 14/12: devuelve true si Calendar quedó bien y false si no (nunca lanza: el alumno ya
+// está guardado en Sheets; quien llama elige el aviso). Si el borrado falla NO se crean turnos
+// nuevos, para no duplicarlos. Pausado/inactivo: solo se borran sus turnos.
 async function sincronizarAlumnoCalendar(alumno){
-  // Si el alumno no está activo (pausado/inactivo), solo se eliminan sus
-  // eventos recurrentes — no se recrean. Antes esto solo pasaba al eliminar
-  // al alumno definitivamente, dejando recordatorios semanales corriendo
-  // indefinidamente mientras estaba pausado.
-  if(alumno.estado!=='activo'){
-    try{ await eliminarEventosAlumno(alumno.id); }
-    catch(e){ console.error('Error eliminando eventos de Calendar:',e); toast('Guardado en Sheets. Error al limpiar Calendar.'); }
-    return;
-  }
-  // Eliminar eventos existentes y recrear
   try{
     await eliminarEventosAlumno(alumno.id);
+    if(alumno.estado!=='activo') return true;
     const hpd=stringToHorariosPorDia(alumno.horario);
     await Promise.all(alumno.dias.map(dia=>crearEventoCalendar(alumno,dia,hpd[dia]||'')));
+    return true;
   }catch(e){
     console.error('Error sincronizando Calendar:',e);
-    toast('Guardado en Sheets. Error al sincronizar Calendar.');
+    return false;
   }
 }
+// Lo que se ve en los turnos de Calendar: estado, días y horarios, nombre (título) y frecuencia (descripción).
+// Si nada de eso cambió, guardar el alumno no toca Calendar (antes borraba y recreaba la serie siempre:
+// se perdían los turnos pasados y los cambios hechos a mano en Calendar).
+function _calClave(a){
+  if(!a) return '';
+  const hpd=stringToHorariosPorDia(a.horario||'');
+  return JSON.stringify([a.estado, a.nombre, String(a.frecuencia), [...(a.dias||[])].sort(), Object.keys(hpd).sort().map(d=>d+'='+hpd[d])]);
+}
+const MSG_CAL_FALLO='Guardado en la planilla, pero no se pudo actualizar Calendar. Probá "Exportar a Calendar" en Mi perfil';
 
 // ── DATOS PERSONALES ──
 function calcularEdad(fechaNac){
@@ -6247,8 +6260,8 @@ async function guardarQuickAgenda(){
   alumnos[i].horario=horariosPorDiaToString(hpd);
   try{
     await guardarFilaAlumno(alumnos[i]);
-    await sincronizarAlumnoCalendar(alumnos[i]);
-    toast('Guardado y sincronizado ✓');
+    const calOk=await sincronizarAlumnoCalendar(alumnos[i]);
+    toast(calOk?'Guardado y sincronizado ✓':MSG_CAL_FALLO);
     cerrarModal('modal-agenda-quick');
     renderAgenda();
     renderDashboard();
@@ -6304,8 +6317,8 @@ async function drop(e, diaDestino){
   }
   try{
     await guardarFilaAlumno(alumnos[i]);
-    await sincronizarAlumnoCalendar(alumnos[i]);
-    toast(`${alumnos[i].nombre} movido a ${diaDestino} ✓`);
+    const calOk=await sincronizarAlumnoCalendar(alumnos[i]);
+    toast(calOk?`${alumnos[i].nombre} movido a ${diaDestino} ✓`:MSG_CAL_FALLO);
     renderAgenda();
     renderDashboard();
   }catch(err){toast('Error al guardar');}
@@ -6364,9 +6377,14 @@ function renderCobrosPage(){
 // Parseo compartido de fecha de pago 'd/m/yyyy' — usado por _pagosDeAlumno()
 // (app) y por el portal (handoff vencimiento-cuota-portal-y-ficha), que recibe
 // las mismas fechas del proxy pero sin el `cobros` global para leerlas.
+// 'd/m/aaaa' o 'dd/mm/aaaa' → fecha a medianoche LOCAL. Se arma a mano: con new Date('2026-12-05')
+// el navegador la toma en UTC (en Argentina queda el día anterior a las 21 h) y con '2026-12-5'
+// Safari (iPhone) da fecha inválida y el pago se ignoraba (auditoría 14/12).
 function _parseFechaPago(s){
-  const f=new Date(String(s).split('/').reverse().join('-'));
-  return isNaN(f) ? null : f;
+  const m=String(s||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  const f=new Date(+m[3], +m[2]-1, +m[1]);
+  return (f.getDate()===+m[1] && f.getMonth()===+m[2]-1) ? f : null;
 }
 
 // Todas las fechas 'pagado' de un alumno, recorriendo TODOS los meses (no
