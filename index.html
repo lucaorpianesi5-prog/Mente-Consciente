@@ -2473,7 +2473,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.19 · 14/12/2026';
+const VERSION_APP = '1.20 · 14/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -7544,14 +7544,26 @@ function _pvMapeoGestos(){
     fade(); c.addEventListener('scroll',fade,{passive:true});
   });
   if(!top||!body||!top.querySelector('.pv-filtros')) return;
-  let ult=0;
+  // 1.20: al plegar/desplegar cambia el alto de la lista mientras dura la animación y el navegador
+  // corre el scroll solo (sobre todo cerca del final): eso se leía como "subió" y el menú vibraba.
+  // Ahora: se ignora el scroll durante la animación, se acumula el recorrido (hace falta bajar 30 px
+  // o subir 60 px de verdad) y cerca del final de la lista no se despliega.
+  let ult=body.scrollTop, acum=0, quieto=0;
+  const cambiar=pl=>{
+    if(top.classList.contains('plegado')===pl) return;
+    top.classList.toggle('plegado',pl);
+    quieto=Date.now()+350; acum=0;
+  };
   body.addEventListener('scroll',()=>{
-    const y=body.scrollTop, d=y-ult;
-    if(document.activeElement&&document.activeElement.id==='pv-buscar'){ ult=y; return; }
-    if(y<20) top.classList.remove('plegado');
-    else if(d>6&&y>80) top.classList.add('plegado');
-    else if(d<-10) top.classList.remove('plegado');
-    ult=y;
+    const y=body.scrollTop;
+    if(Date.now()<quieto || (document.activeElement&&document.activeElement.id==='pv-buscar')){ ult=y; acum=0; return; }
+    const d=y-ult; ult=y;
+    if(y<20){ cambiar(false); return; }
+    if((d>0)!==(acum>0)) acum=0;   // cambió de sentido: se empieza a contar de nuevo
+    acum+=d;
+    const alFinal=y+body.clientHeight>=body.scrollHeight-8;
+    if(acum>30&&y>80) cambiar(true);
+    else if(acum<-60&&!alFinal) cambiar(false);
   },{passive:true});
 }
 
