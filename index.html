@@ -2473,7 +2473,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.20 · 14/12/2026';
+const VERSION_APP = '1.21 · 14/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3894,7 +3894,7 @@ async function cargarDatos(opts){
         try{
           const rowsP=await sheetsGet(RANGO.PLANDIA_READ);
           planDia={};
-          rowsP.forEach(r=>{ if(!r[0]) return; let it=[]; try{ it=JSON.parse(r[2]||'[]'); }catch(e){} if(Array.isArray(it)) planDia[r[0]]={fecha:r[1]||'',items:it.filter(x=>x&&x.n)}; });
+          rowsP.forEach(r=>{ if(!r[0]||planDia[r[0]]) return; let it=[]; try{ it=JSON.parse(r[2]||'[]'); }catch(e){} if(Array.isArray(it)) planDia[r[0]]={fecha:r[1]||'',items:it.filter(x=>x&&x.n)}; });
         }catch(e){ console.warn('Sin pestaña PlanDia (se crea al armar el primero):',e); }
       })(),
 
@@ -7441,6 +7441,7 @@ function _planOcultar(){
   _planAbierto=false; planVista=null;
   const c=document.getElementById('plan-vista');
   c.style.display='none'; c.innerHTML='';
+  _pdEscribirPendientes();
   _armarDiaRefrescar();
   const pg=document.getElementById('page-perfil');
   if(pg&&pg.classList.contains('active')&&pg.dataset.alumnoId){ const al=alumnos.find(x=>x.id===pg.dataset.alumnoId); if(al) _fichaHoy(al); }
@@ -7620,27 +7621,48 @@ function _pvBarraElegir(){
   const n=planVista.elegidos.length;
   return `<div class="pv-elegir-bar" id="pv-elegir-bar"><div class="cuenta">${n?`<b>${n}</b> elegido${n!==1?'s':''} · 3 series c/u`:'Tocá los ejercicios en el orden en que se van a hacer'}</div><button type="button" data-pv="elegir-listo"${n?'':' disabled'}>${_pdHoy(planVista.alumnoId)?'Volver al plan':'Armar plan'} →</button></div>`;
 }
-// Guarda la lista de hoy (memoria + caché + fila de PlanDia, con un respiro entre toques)
+// Guarda la lista de hoy (memoria + caché + fila de PlanDia, con un respiro entre toques).
+// 1.21: las escrituras van EN FILA (una termina antes de que empiece la otra). Antes, si un segundo
+// guardado arrancaba mientras el primero todavía creaba la pestaña, los dos agregaban fila: quedaban
+// dos filas de la misma persona, la app actualizaba una y al abrir leía la otra (los cambios "no se
+// guardaban"). Ahora se actualiza la primera fila y las repetidas se vacían solas.
+const _pdTimers={}, _pdPend={};
+let _pdCola=Promise.resolve();
 function _pdGuardar(id,items){
   planDia[id]={fecha:_fechaHoyAR(),items:items.map(x=>({n:x.n,h:x.h,f:x.f,ok:x.ok?1:0}))};
   _cacheGuardar();
-  clearTimeout(_pdGuardar.t);
-  _pdGuardar.t=setTimeout(async()=>{
+  _pdPend[id]=true;
+  clearTimeout(_pdTimers[id]);
+  _pdTimers[id]=setTimeout(()=>_pdEscribir(id),800);
+}
+// Escribe ya lo pendiente (al cerrar el plan o si la app pasa a segundo plano no se espera el respiro)
+function _pdEscribirPendientes(){ Object.keys(_pdPend).forEach(id=>{ if(_pdPend[id]) _pdEscribir(id); }); }
+function _pdEscribir(id){
+  clearTimeout(_pdTimers[id]);
+  _pdCola=_pdCola.then(async()=>{
+    if(!_pdPend[id]) return;   // ya se escribió lo último
     const p=planDia[id]; if(!p) return;
+    _pdPend[id]=false;
     const fila=[id,p.fecha,JSON.stringify(p.items),_hoyISOLocal()];
     try{
       let keys;
       try{ keys=await sheetsGet(RANGO.PLANDIA_KEYS); }
       catch(e){ await _crearPestana('PlanDia',['Alumno','Fecha','Ejercicios','Actualizado']); keys=[]; }
-      const idx=keys.findIndex(x=>x[0]===id);
-      if(idx===-1) await sheetsAppend(RANGO.PLANDIA_START,[fila]);
-      else await sheetsUpdate(`PlanDia!A${idx+2}:D${idx+2}`,[fila]);
+      const idxs=[]; keys.forEach((x,i)=>{ if(x[0]===id) idxs.push(i); });
+      if(!idxs.length) await sheetsAppend(RANGO.PLANDIA_START,[fila]);
+      else {
+        await sheetsUpdate(`PlanDia!A${idxs[0]+2}:D${idxs[0]+2}`,[fila]);
+        for(const i of idxs.slice(1)) await sheetsUpdate(`PlanDia!A${i+2}:D${i+2}`,[['','','','']]);   // repetidas de antes
+      }
     }catch(e){
+      _pdPend[id]=true;   // queda para el próximo toque o al cerrar
       console.warn('PlanDia:',e);
       toast('No se pudo guardar el plan del día en el Sheet');
     }
-  },800);
+  });
+  return _pdCola;
 }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') _pdEscribirPendientes(); });
 function _pvBodyDia(a,e){
   const L=planVista.elegidos, ord=planVista.ordenar, fin=_pdTerminado(a.id);
   const h=L.filter(x=>x.ok).length;
@@ -8275,6 +8297,7 @@ function planGuardarInput(inp){
         const hj=e.tabs[e.sel], f=hj&&e.datos.filas.find(x=>x.fila===+el.dataset.fila); if(!f) break;
         const L=planVista.elegidos, k=L.findIndex(x=>x.h===hj.title&&x.f===f.fila);
         if(k>=0) L.splice(k,1); else L.push({n:f.ejercicio,h:hj.title,f:f.fila,ok:false});
+        if(_pdHoy(a.id)) _pdGuardar(a.id,L);
         const b=document.getElementById('pv-body'), y=b.scrollTop; planRenderBody(); b.scrollTop=y;
         const bar=document.getElementById('pv-elegir-bar'); if(bar) bar.outerHTML=_pvBarraElegir();
         break;
@@ -8289,7 +8312,7 @@ function planGuardarInput(inp){
       case 'dia-hecho': { const x=planVista.elegidos[+el.dataset.i]; if(!x) break; x.ok=!x.ok; _pdGuardar(a.id,planVista.elegidos); planRenderBody(); break; }
       case 'dia-orden': planVista.ordenar=!planVista.ordenar; planRenderBody(); break;
       case 'dia-mover': { const L=planVista.elegidos, i=+el.dataset.i, j=i+(+el.dataset.d); if(j<0||j>=L.length) break; [L[i],L[j]]=[L[j],L[i]]; _pdGuardar(a.id,L); planRenderBody(); break; }
-      case 'dia-quitar': { const L=planVista.elegidos; L.splice(+el.dataset.i,1); if(L.length) _pdGuardar(a.id,L); else { planVista.modo='elegir'; planVista.ordenar=false; planRenderTodo(); break; } planRenderBody(); break; }
+      case 'dia-quitar': { const L=planVista.elegidos; L.splice(+el.dataset.i,1); _pdGuardar(a.id,L); if(!L.length){ planVista.modo='elegir'; planVista.ordenar=false; planRenderTodo(); break; } planRenderBody(); break; }
       case 'dia-agregar': planVista.modo='elegir'; planVista.ordenar=false; planRenderTodo(); break;
       case 'dia-terminar': _pdTerminar(el,a); break;
       case 'dia-deshacer': _pdDeshacer(el,a); break;
