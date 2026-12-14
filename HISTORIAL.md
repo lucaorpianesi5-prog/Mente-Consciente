@@ -224,4 +224,4 @@ Registro de lo ya hecho (changelog), en orden cronológico. Lo abierto (bugs, fe
   - `eliminarEventosAlumno` falla si no pudo leer la lista o borrar algún turno (404/410 = ya no estaba). `sincronizarAlumnoCalendar` devuelve true/false y, si el borrado falla, no crea turnos nuevos (antes podían quedar duplicados).
   - Los avisos ya no se tapan: guardar, agenda rápida y arrastrar en la Agenda dicen "Guardado en la planilla, pero no se pudo actualizar Calendar…" cuando falla (antes salía igual "sincronizado ✓"); "Exportar a Calendar" cuenta los errores (antes siempre ✓); eliminar alumno avisa si quedaron turnos.
   - Probado con Calendar simulado (6 casos; con la 1.21 fallan 5).
-
+- 2026-12-14 — Decisión de Luca: al cambiar días u horario, Calendar sigue borrando la serie entera (también los turnos pasados). No usa Calendar para mirar hacia atrás; las asistencias están en la planilla.

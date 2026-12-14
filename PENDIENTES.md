@@ -27,7 +27,6 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - [ ] **Dispositivo del entrenador** — auditoría del 24/11 (BAJO, riesgo aceptado) — `mc_cache` (todos los datos) y el permiso de Google (todas las planillas y el calendario, 1 h) quedan en el dispositivo hasta "Cerrar sesión". Mitigación: bloqueo de pantalla.
 
 ### Auditoría del 14/12 (fechas de pago y alumno nuevo: arreglado en la app 1.21; pestañas de Fuerza y RIR: proxy 1.6 publicado; Calendar: app 1.22)
-- [ ] **Calendar: turnos pasados al cambiar días u horario** (propuesta, BAJA) — desde la 1.22 Calendar solo se toca si cambian estado, nombre, frecuencia, días u horario; pero en ese caso se sigue borrando la serie entera (también los turnos ya pasados). Alternativa: cortar la serie vieja el día anterior (UNTIL) y crear la nueva desde hoy, así queda el historial. Esperando decisión de Luca.
 - [ ] **Nutrición: macros sobre una comida ⭐ que el alumno acaba de cambiar** (BAJA-MEDIA) — `_nvGuardarMacros` reescribe Comida (sin ⭐) con el texto que tenía la app: si el alumno la cambió en el medio, vuelve la versión vieja. Arreglo: releer la fila antes.
 - [ ] **Vencimientos usa solo el último pago** (decisión de Luca) — `calcularVencimiento`: dos meses pagados juntos o un mes salteado no se reflejan.
 - [ ] **Eliminar alumno deja filas sueltas** (BAJA) — `eliminarAlumno` no borra PlanDia, Revisados ni RirPortal, y si falla no relee la planilla (no pasa por `_escribirSheets`).
