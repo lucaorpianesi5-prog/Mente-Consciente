@@ -26,6 +26,17 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - [ ] **Caché de 5 min del proxy** — auditoría del 24/11 (BAJO) — tras cambiar el token o pasar a inactivo, la respuesta vieja puede servirse hasta 5 min.
 - [ ] **Dispositivo del entrenador** — auditoría del 24/11 (BAJO, riesgo aceptado) — `mc_cache` (todos los datos) y el permiso de Google (todas las planillas y el calendario, 1 h) quedan en el dispositivo hasta "Cerrar sesión". Mitigación: bloqueo de pantalla.
 
+### Auditoría del 14/12 (lo de las fechas de pago y el alumno nuevo ya se arregló en la 1.21)
+- [ ] **Proxy: Fuerza sin #gid muestra la primera pestaña** (ALTA, privacidad) — `planPortal_` y `_hojaFuerza_` (portal-proxy.gs): si el link de Fuerza no trae `#gid` (o no coincide), el alumno ve la primera pestaña del archivo y, si es online, puede escribirle el RIR. 10 de 17 links de Fuerza no tienen #gid (2 de alumnos online). Arreglo: misma regla que el Mapeo (sin #gid, solo si el archivo tiene una única pestaña). Requiere publicar el proxy (1.6).
+- [ ] **Proxy: RirPortal guarda la fecha como fecha** (MEDIA) — `guardarRir_` → `_rirLog_().appendRow`: la planilla la convierte (confirmado: celda fecha con formato d/m/aaaa) y `_rirHoy_` compara "5/1/2027" con "05/01/2027". Del 1 al 9 de cada mes y de enero a septiembre el alumno online no puede corregir el RIR que marcó ese día ("ya estaba cargado"). Arreglo: escribir como texto ('@') y comparar normalizando. Junto con el anterior (proxy 1.6).
+- [ ] **Calendar se borra y recrea en cada guardado del alumno** (MEDIA) — `guardarAlumno` → `sincronizarAlumnoCalendar`: aunque solo cambie el monto, se pierden los turnos pasados de la serie y los cambios hechos a mano en Calendar; si el borrado falla (`eliminarEventosAlumno` no mira la respuesta) se crean duplicados; `sincronizarTodosCalendar` dice ✓ aunque falle (los errores se tragan adentro). Arreglo propuesto: tocar Calendar solo si cambian días/horario/estado y cortar si el borrado falla.
+- [ ] **Nutrición: macros sobre una comida ⭐ que el alumno acaba de cambiar** (BAJA-MEDIA) — `_nvGuardarMacros` reescribe Comida (sin ⭐) con el texto que tenía la app: si el alumno la cambió en el medio, vuelve la versión vieja. Arreglo: releer la fila antes.
+- [ ] **Vencimientos usa solo el último pago** (decisión de Luca) — `calcularVencimiento`: dos meses pagados juntos o un mes salteado no se reflejan.
+- [ ] **Eliminar alumno deja filas sueltas** (BAJA) — `eliminarAlumno` no borra PlanDia, Revisados ni RirPortal, y si falla no relee la planilla (no pasa por `_escribirSheets`).
+- [ ] **La app no se refresca sola** (BAJA) — lo que marcan los online (Terminé el día, RIR) aparece recién al Sincronizar o reabrir.
+- [ ] **Nutri: fechas sin año en el Track** (BAJA) — `_nutriFecha` (app y proxy) les pone el año actual: una semana 29/12–04/01 sin año se ordenaría mal en enero.
+- [ ] **Repo público** (BAJA) — HISTORIAL/PENDIENTES/CLAUDE.md nombran alumnos (y quién hace Nutrición); "Referencia fondo.png" (1,2 MB) no se usa.
+
 - [ ] **Fuerza de Agus no se ve en la app** — 25/11 — su planilla ("Road To:", pestaña "Agus") no tiene el formato Mes N / Semana N (A1 dice "Verticales"), así que el visor solo ofrece "Abrir en Sheets". Decisión de Luca: dejarlo así por ahora.
 - [ ] **Andrés sin link de Fuerza** — 25/11 — dato a cargar por Luca cuando tenga planilla.
 

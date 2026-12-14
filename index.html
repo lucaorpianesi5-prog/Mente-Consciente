@@ -2473,7 +2473,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.20 · 14/12/2026';
+const VERSION_APP = '1.21 · 14/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -4662,6 +4662,9 @@ async function guardarAlumno(){
     } else {
       alumnos.push(alumno);
       await sheetsAppend(RANGO.ALUMNOS_START, [_alumnoAFila(alumno)]);
+      // Base de la fusión de 3 vías: si el alumno completa la entrevista antes de la próxima
+      // sincronización, editarlo no le pisa lo que cargó (auditoría 14/12)
+      _alumnoBase[alumno.id]=_alumnoAFila(alumno).map(x=>String(x??''));
     }
     await sincronizarAlumnoCalendar(alumno);
     toast('Alumno guardado y sincronizado ✓');
@@ -6364,9 +6367,14 @@ function renderCobrosPage(){
 // Parseo compartido de fecha de pago 'd/m/yyyy' — usado por _pagosDeAlumno()
 // (app) y por el portal (handoff vencimiento-cuota-portal-y-ficha), que recibe
 // las mismas fechas del proxy pero sin el `cobros` global para leerlas.
+// 'd/m/aaaa' o 'dd/mm/aaaa' → fecha a medianoche LOCAL. Se arma a mano: con new Date('2026-12-05')
+// el navegador la toma en UTC (en Argentina queda el día anterior a las 21 h) y con '2026-12-5'
+// Safari (iPhone) da fecha inválida y el pago se ignoraba (auditoría 14/12).
 function _parseFechaPago(s){
-  const f=new Date(String(s).split('/').reverse().join('-'));
-  return isNaN(f) ? null : f;
+  const m=String(s||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  const f=new Date(+m[3], +m[2]-1, +m[1]);
+  return (f.getDate()===+m[1] && f.getMonth()===+m[2]-1) ? f : null;
 }
 
 // Todas las fechas 'pagado' de un alumno, recorriendo TODOS los meses (no
