@@ -218,4 +218,10 @@ Registro de lo ya hecho (changelog), en orden cronológico. Lo abierto (bugs, fe
   - Fuerza: `_elegirHojaFuerza_` (ver plan, "Terminé el día" y RIR) ya no toma "la primera pestaña": con #gid, esa; sin #gid (o si no existe), solo si el archivo tiene UNA pestaña de plan además de "Notas". Antes, en un archivo con pestañas de varios alumnos, uno podía ver (y marcarle el RIR a) la de otro. Se revisaron las 10 Fuerzas sin #gid: todas tienen una sola pestaña de plan, así que nadie pierde su Fuerza (era preventivo).
   - RirPortal: la fila se escribe como texto ('@') en vez de `appendRow` (que convertía "05/01/2027" en fecha, mostrada "5/1/2027"); `_rirHoy_` compara con `_nutriFecha_`, así también valen las filas viejas. Antes, del 1 al 9 y de enero a septiembre el alumno online no podía corregir el RIR que marcó ese día.
   - Probado con imitación de Apps Script (16 casos; con la 1.5 fallan los de pestañas).
+- 2026-12-14 — Luca publicó el **proxy 1.6**.
+- 2026-12-14 — **v1.22: Calendar** (auditoría 14/12).
+  - Guardar un alumno solo toca Calendar si cambió algo que se ve en sus turnos (`_calClave`: estado, nombre, frecuencia, días y horarios). Antes cada guardado (aunque fuera el monto o el teléfono) borraba y recreaba la serie: se perdían los turnos pasados y los cambios hechos a mano en Calendar.
+  - `eliminarEventosAlumno` falla si no pudo leer la lista o borrar algún turno (404/410 = ya no estaba). `sincronizarAlumnoCalendar` devuelve true/false y, si el borrado falla, no crea turnos nuevos (antes podían quedar duplicados).
+  - Los avisos ya no se tapan: guardar, agenda rápida y arrastrar en la Agenda dicen "Guardado en la planilla, pero no se pudo actualizar Calendar…" cuando falla (antes salía igual "sincronizado ✓"); "Exportar a Calendar" cuenta los errores (antes siempre ✓); eliminar alumno avisa si quedaron turnos.
+  - Probado con Calendar simulado (6 casos; con la 1.21 fallan 5).
 
