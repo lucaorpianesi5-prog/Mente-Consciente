@@ -39,11 +39,17 @@
 //      ejercicio de la semana activa en SU planilla de Fuerza; lo que ya estaba cargado solo lo puede
 //      cambiar si lo marcó él mismo ese día (pestaña RirPortal). plan=fuerza devuelve también rirHoy
 //      (las celdas que marcó hoy). doGet avisa con rirPortal:true.
+//  11. [14/12, v1.6, auditoría] (a) Fuerza: nunca adivinar entre varias pestañas (podrían ser de otro
+//      alumno): con #gid, esa; sin #gid (o si ya no existe), solo si el archivo tiene UNA pestaña de plan
+//      (además de "Notas"). Vale para ver el plan, "Terminé el día" y el RIR (_elegirHojaFuerza_).
+//      (b) RirPortal guarda la fecha como TEXTO (appendRow la convertía en fecha y "5/1/2027" no era
+//      "05/01/2027": del 1 al 9 y de enero a septiembre el alumno no podía corregir su RIR del día).
+//      Las filas viejas, ya convertidas, se comparan normalizadas.
 // ═══════════════════════════════════════════════════════════════════════
 
 // Versión del proxy: el portal la muestra al pie ("Proxy 1.0 · 25/11/2026") para saber si ya se publicó.
 // SUBIRLA CADA VEZ QUE SE CAMBIA ESTE ARCHIVO.
-const VERSION_PROXY = '1.5 · 03/12/2026';
+const VERSION_PROXY = '1.6 · 14/12/2026';
 
 const SHEET_ID_PORTAL = '1mHE-llV4vVZqwS-_mKjOmse_sOGJJaeO81jT6wOsUSY';
 
@@ -410,8 +416,7 @@ function planPortal_(token, tipo) {
 
     let res;
     if (tipo === 'fuerza') {
-      const h = (gid != null && hojas.find(x => String(x.getSheetId()) === gid && norm(x.getName()) !== 'notas'))
-        || hojas.find(x => norm(x.getName()) !== 'notas');
+      const h = _elegirHojaFuerza_(hojas, gid);   // [1.6]
       if (!h) return _jsonOut({ error: 'formato' });
       res = { hoja: h.getName(), filas: leer(h, 120, 22) };
       res.rirHoy = _rirHoy_(ss, fila[0], m[1], Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy'));   // [03/12]
@@ -450,15 +455,20 @@ function planPortal_(token, tipo) {
 //   - si ya hay una asistencia de hoy sin día del plan (p. ej. la marcó Luca) → le suma el día (D) y E='portal-dia'
 //   - si no → agrega [id, hoy, asistencia|dia, "Mes N · Día d · Semana s", 'portal']
 // Deshacer: solo filas de ese alumno, de HOY, con E 'portal'/'portal-dia' (nunca lo que marcó Luca).
+// [1.6] Pestaña del plan de Fuerza: con #gid, esa (si existe y no es "Notas"); si no, solo cuando
+// queda UNA sola pestaña de plan. Con varias y sin #gid no se adivina: podrían ser de otro alumno.
+function _elegirHojaFuerza_(hojas, gid) {
+  const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const plan = hojas.filter(h => norm(h.getName()) !== 'notas');
+  if (gid != null) { const h = plan.find(x => String(x.getSheetId()) === gid); if (h) return h; }
+  return plan.length === 1 ? plan[0] : null;
+}
 function _hojaFuerza_(fila) {
   const url = String(fila[16] || '').trim();
   const m = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]{20,})/);
   if (!m) return null;
   const g = url.match(/[#?&]gid=(\d+)/), gid = g ? g[1] : null;
-  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-  const hojas = SpreadsheetApp.openById(m[1]).getSheets().filter(h => !h.isSheetHidden());
-  return (gid != null && hojas.find(x => String(x.getSheetId()) === gid && norm(x.getName()) !== 'notas'))
-    || hojas.find(x => norm(x.getName()) !== 'notas') || null;
+  return _elegirHojaFuerza_(SpreadsheetApp.openById(m[1]).getSheets().filter(h => !h.isSheetHidden()), gid);
 }
 function terminarDia_(cuerpo) {
   try {
@@ -791,8 +801,9 @@ function _rirLog_(ss) {
 function _rirHoy_(ss, id, planillaId, hoy) {
   const h = ss.getSheetByName('RirPortal');
   if (!h || h.getLastRow() < 2) return [];
+  // [1.6] _nutriFecha_ normaliza: filas viejas guardadas como fecha se ven "5/1/2027", no "05/01/2027"
   return h.getRange(2, 1, h.getLastRow() - 1, 5).getDisplayValues()
-    .filter(r => String(r[0]) === String(id) && r[1] === hoy && r[2] === planillaId)
+    .filter(r => String(r[0]) === String(id) && _nutriFecha_(r[1]) === hoy && r[2] === planillaId)
     .map(r => [+r[3], +r[4]]);
 }
 function guardarRir_(cuerpo) {
@@ -840,7 +851,11 @@ function guardarRir_(cuerpo) {
       const suya = marcadas.some(x => x[0] === fila && x[1] === col);
       if (actual && !suya) return _jsonOut({ ok: false, error: 'ya_marcado' });
       h.getRange(fila, col + 1).setValue(rir);
-      if (!suya) _rirLog_(ss).appendRow([String(al[0]), hoy, planillaId, fila, col, rir]);
+      if (!suya) {
+        // [1.6] Como texto ('@'): con appendRow la fecha se volvía fecha y dejaba de coincidir con "hoy"
+        const log = _rirLog_(ss), n = log.getLastRow() + 1;
+        log.getRange(n, 1, 1, 6).setNumberFormat('@').setValues([[String(al[0]), hoy, planillaId, String(fila), String(col), rir]]);
+      }
     } finally {
       lock.releaseLock();
     }
