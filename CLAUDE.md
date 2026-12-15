@@ -5,7 +5,7 @@ App de gestión para **Luca**, entrenador personal (único desarrollador y quien
 **Leé al empezar:** este archivo y `PENDIENTES.md` (lo abierto: bugs, features, decisiones). **No leas `HISTORIAL.md` entero** (85 KB de changelog): buscá ahí con grep solo cuando necesites el porqué de algo ya hecho.
 
 ## Cómo trabajar con Luca
-- **Antes de modificar la app, proponé el cambio y esperá que Luca lo confirme** (pedido de Luca, 12/12). Preguntas o análisis sí; tocar `index.html`/proxy, solo con su OK.
+- **Antes de modificar la app, proponé el cambio y esperá que Luca lo confirme** (pedido de Luca, 12/12). Preguntas o análisis sí; tocar `index.html`/proxy, solo con su OK. **Elegir una opción o pedir ajustes ("vamos con la A", "cambiá el botón") NO es el OK** (lo repitió el 15/12): primero mostrale el resultado final (captura) con todo lo que va a cambiar y preguntale "¿lo aplico?"; recién con su sí explícito se edita y publica.
 - Escribile en **español rioplatense**, claro y sin jerga técnica; decile qué cambia para él y qué tiene que hacer.
 - Usa mucho el **celu** y a veces no tiene compu: las instrucciones (Apps Script, Sheets, instalar) tienen que servir en el teléfono, o avisale que conviene la compu.
 - Cuando dice **"mostrame cómo quedaría"**: maqueta (HTML suelto → captura con Playwright) **antes** de tocar `index.html`. Aplicá cuando lo confirma.
