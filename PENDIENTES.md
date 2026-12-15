@@ -7,7 +7,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 ## Estado al 13/12 (fin de la sesión larga del 27/11–12/12)
 - Publicado: **App 1.17 · Proxy 1.5**. En esa sesión: Nutrición (seguimiento semanal, favoritas, foto a WhatsApp), Fuerza etapa 1 (lectura rápida + RIR del alumno online), versión del proxy en la app de Luca, ✓ en el Resumen (planes revisados / entrevistas vistas, pestaña Revisados oculta). Detalle en HISTORIAL (27/11 a 12/12).
 - **Regla nueva (12/12): antes de modificar la app, proponer y esperar el OK de Luca.**
-- Online: Ampi, Cinde, Noe (portal con "Terminé el día" y RIR). Nutrición: Ivan (también entrena con Luca).
+- Online: 3 alumnos (columna W; portal con "Terminé el día" y RIR). Nutrición: 1 alumno (también entrena con Luca).
 - Próximo paso acordado: preguntarle al alumno online que pidió leer mejor la Fuerza si la **etapa 1** (03/12) le alcanza. Si no, etapa 2 = **modo gimnasio** simple (solo portal; la maqueta del 03/12 quedó en el scratchpad de esa sesión y se perdió, este es el diseño acordado): al tocar "▶ Modo gimnasio" abre directo el día que se está mirando (sin pantalla previa); un ejercicio por pantalla con el nombre grande y cuadros enormes de reps y kg (el RIR **no** es meta: se marca al final con el mismo selector 0–4+ de la etapa 1); 3 botones grandes Serie 1·2·3 (sale de "R x 3S") que se tildan solo en el celu y arrancan el descanso de 1:30 solo; "‹" / "Siguiente ejercicio ›" y puntitos arriba para saltar a cualquier ejercicio (cada alumno elige con qué sigue, según los elementos libres: no avanzar solo al de abajo); Activación al entrar y Movilidad al final; al terminar, "Terminé el Día N". Se analizó y descartó por ahora: cuestionario sueño/estrés/energía, versión liviana y armado de circuitos por el alumno. En pausa por decisión de Luca: cuestionario sueño/estrés/energía, versión liviana (mitad de peso) y armado de circuitos por el alumno; si vuelven, desde la planilla de Luca. Descansos personalizados (hoy 1:30 fijo): a pensar. Ver si el alumno usa el botón de descanso del portal.
 - Opcional para Luca: cargar sus datos en Mi perfil (solo los ve él).
 
@@ -27,10 +27,10 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - [ ] **Dispositivo del entrenador** — auditoría del 24/11 (BAJO, riesgo aceptado) — `mc_cache` (todos los datos) y el permiso de Google (todas las planillas y el calendario, 1 h) quedan en el dispositivo hasta "Cerrar sesión". Mitigación: bloqueo de pantalla.
 
 ### Auditoría del 14/12 (fechas de pago y alumno nuevo: arreglado en la app 1.21; pestañas de Fuerza y RIR: proxy 1.6 publicado; Calendar: app 1.22; Nutrición: app 1.24; vencimientos: Correr vencimiento, app 1.25; eliminar alumno: app 1.26; se actualiza sola: app 1.27)
-- [ ] **Repo público** (BAJA) — HISTORIAL/PENDIENTES/CLAUDE.md nombran alumnos (y quién hace Nutrición); "Referencia fondo.png" (1,2 MB) no se usa.
+- [ ] **Repo público** (BAJA) — 15/12: archivos actuales sin nombres de alumnos ni datos de salud, imagen sin uso borrada. Sigue en el historial de Git (y en 1 fork). Pendiente decisión de Luca: hacerlo privado (requiere GitHub Pro para seguir publicando con Pages).
 
-- [ ] **Fuerza de Agus no se ve en la app** — 25/11 — su planilla ("Road To:", pestaña "Agus") no tiene el formato Mes N / Semana N (A1 dice "Verticales"), así que el visor solo ofrece "Abrir en Sheets". Decisión de Luca: dejarlo así por ahora.
-- [ ] **Andrés sin link de Fuerza** — 25/11 — dato a cargar por Luca cuando tenga planilla.
+- [ ] **Una Fuerza con otro formato no se ve en la app** — 25/11 — su planilla ("Road To:", pestaña con el nombre del alumno) no tiene el formato Mes N / Semana N (A1 dice "Verticales"), así que el visor solo ofrece "Abrir en Sheets". Decisión de Luca: dejarlo así por ahora.
+- [ ] **Un alumno sin link de Fuerza** — 25/11 — dato a cargar por Luca cuando tenga planilla.
 
 ---
 
@@ -43,7 +43,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 ## Decisiones pendientes
 
-- **Nutrición: probar con Ivan** (proxy 1.5 publicado): cargar comidas, camarita (✓ confirmada por Luca 08/12 con la v1.15), ⭐ favoritas, Mi semana. Después decidir si suma un botón "Empezar semana nueva" (bajar el PDF antes; correr fechas y borrar comidas/macros con confirmación). Nota: las comidas ⭐ completas que Luca no abre quedan editables por el alumno hasta que se borra la semana.
+- **Nutrición: probar con el alumno de Nutrición** (proxy 1.5 publicado): cargar comidas, camarita (✓ confirmada por Luca 08/12 con la v1.15), ⭐ favoritas, Mi semana. Después decidir si suma un botón "Empezar semana nueva" (bajar el PDF antes; correr fechas y borrar comidas/macros con confirmación). Nota: las comidas ⭐ completas que Luca no abre quedan editables por el alumno hasta que se borra la semana.
 
 - **"Terminé el día" en el portal: probar con los online** (desde 26/11) y después decidir si se suma a los presenciales.
 - **Descansos personalizados** (hoy 1:30 fijo en la Fuerza): Luca quiere ir pensando una forma; nada definido.

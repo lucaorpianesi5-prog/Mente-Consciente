@@ -39,6 +39,6 @@ Escritas para planillas en configuración regional de Argentina: separador `;` y
 ## Resultados esperados (para chequear)
 | Caso | TMB | TDEE | Déficit | Kcal | Prot | CH | Grasas |
 |---|---|---|---|---|---|---|---|
-| Ivan (82/82 kg, 30 a, 178 cm, H, 32 %, Moderado, Hipertrofia Sí, Recomp No) | 1788 | 2771 | 0 | 2771 | 164 | 335 | 86 |
-| Ivan con Recomposición Sí | 1788 | 2771 | 277 | 2494 | 164 | 304 | 69 |
+| Hombre (82/82 kg, 30 a, 178 cm, H, 32 %, Moderado, Hipertrofia Sí, Recomp No) | 1788 | 2771 | 0 | 2771 | 164 | 335 | 86 |
+| El mismo con Recomposición Sí | 1788 | 2771 | 277 | 2494 | 164 | 304 | 69 |
 | Mujer 70→62 kg, 35 a, 163 cm, 30 %, Ligero | 1383 | 1902 | 380 | 1522 | 140 | 130 | 49 |
