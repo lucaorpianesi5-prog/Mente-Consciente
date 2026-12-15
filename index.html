@@ -415,6 +415,144 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .dia-horario-row input{padding:0.4rem 0.6rem;border:1px solid var(--borde);border-radius:4px;font-size:0.85rem;background:var(--bg);color:var(--texto);outline:none;font-family:inherit}
 .dia-horario-row input:focus{border-color:var(--verde)}
 
+/* ── VENTANA DEL ALUMNO (1.30) ── dos bloques con borde verde + Planillas a lo ancho.
+   No se cierra tocando afuera (ver _OVERLAY_FORM); con cambios pregunta antes de descartar. */
+.mx{position:relative;background:var(--bg);border:1px solid var(--borde);border-radius:16px;width:min(980px,94vw);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,0.55);overflow:hidden}
+.mx-h{display:flex;align-items:center;gap:0.9rem;padding:1.05rem 1.5rem;background:var(--blanco);border-bottom:1px solid var(--borde)}
+.mx-h .al-av{width:44px;height:44px;font-size:0.95rem}
+.mx-h .ic-nuevo{width:44px;height:44px;border-radius:50%;background:var(--verde-bg);color:var(--verde);display:flex;align-items:center;justify-content:center}
+.mx-h .ic-nuevo .i{width:20px;height:20px}
+.mx-h-tx{min-width:0}
+.mx-h h3{font-size:1.15rem;font-weight:700;color:var(--texto);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-h p{font-size:0.78rem;color:var(--suave);margin:0.15rem 0 0}
+.mx-x{margin-left:auto;flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--borde);background:transparent;color:var(--suave);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.mx-x:hover{color:var(--texto);border-color:var(--suave)}
+.mx-b{flex:1 1 auto;min-height:0;overflow-y:auto;padding:1.1rem 1.4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:1rem;align-items:start}
+.mx-blq{min-width:0;background:var(--blanco);border:1px solid color-mix(in srgb,var(--verde) 38%,var(--borde));border-radius:14px;overflow:hidden}
+.mx-blq.ancho{grid-column:1/-1}
+.mx-bt{display:flex;align-items:center;gap:0.55rem;padding:0.75rem 1.1rem;background:color-mix(in srgb,var(--verde) 11%,var(--blanco));border-bottom:1px solid color-mix(in srgb,var(--verde) 25%,var(--borde))}
+.mx-bt .i{width:17px;height:17px;color:var(--verde)}
+.mx-bt b{font-size:0.88rem;color:var(--texto);font-weight:700}
+.mx-bt span{font-size:0.74rem;color:var(--suave);margin-left:auto}
+.mx-bc{padding:0.9rem 1.1rem 1rem;display:flex;flex-direction:column;gap:0.75rem}
+.mx-sub{font-size:0.64rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--suave);font-weight:700;margin:0.25rem 0 0.1rem;display:flex;align-items:center;gap:0.5rem}
+.mx-sub::after{content:'';flex:1;height:1px;background:var(--borde)}
+.mx-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.75rem}
+.mx-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem}
+#a-objetivos-wrap{display:flex;flex-direction:column;gap:0.75rem}
+.mx .field label{font-size:0.72rem;color:var(--suave);font-weight:500}
+.mx .field input,.mx .field textarea{border-radius:8px;font-size:0.88rem;padding:0.5rem 0.7rem;background:var(--bg);color:var(--texto);font-weight:500;min-width:0}
+.mx .field textarea{min-height:78px}
+.mx .field input::placeholder,.mx .field textarea::placeholder{color:var(--texto3);opacity:0.6;font-weight:400}
+.mx .email-estado{font-size:0.72rem}
+.mx-edad{font-size:0.72rem;color:var(--verde-s)}
+.mx-edad:empty{display:none}
+.mx-ayuda{font-size:0.7rem;color:var(--suave);line-height:1.4}
+.mx-ayuda:empty{display:none}
+.mx-seg{display:flex;background:var(--bg);border:1px solid var(--borde);border-radius:9px;padding:3px;gap:3px}
+.mx-seg button{flex:1;min-width:0;border:none;background:transparent;color:var(--suave);font-family:inherit;font-size:0.8rem;font-weight:600;padding:0.42rem 0.3rem;border-radius:6px;cursor:pointer;white-space:nowrap}
+.mx-seg button:hover{color:var(--texto)}
+.mx-seg button.on{background:var(--verde);color:var(--sobre-acento)}
+.mx-seg.est button.on.pausado{background:var(--amarillo);color:#1a1a1a}
+.mx-seg.est button.on.inactivo{background:var(--rojo);color:#fff}
+.mx-frec button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:0.35rem}
+.mx-frec button.on{background:color-mix(in srgb,var(--fc) var(--f-alpha),transparent);box-shadow:inset 0 0 0 1.5px var(--fc);color:var(--texto)}
+.mx-online{font-size:0.74rem;color:var(--suave);line-height:1.45;padding:0.6rem 0.75rem;border:1px dashed var(--borde);border-radius:9px}
+.mx-dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.4rem}
+.mx-dias .dia-check-label{justify-content:center;border-radius:9px;background:var(--bg);padding:0.5rem 0.2rem;font-size:0.8rem;font-weight:600;font-family:inherit}
+.mx-dias .dia-check-label.checked{background:color-mix(in srgb,var(--fc) var(--f-alpha),transparent);border-color:var(--fc);color:var(--fc);font-weight:700}
+.mx-hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.45rem;margin-top:0.6rem}
+.mx-hs:empty{display:none}
+.mx-hs .dia-horario-row{display:flex;align-items:center;gap:0.5rem;border-radius:8px;padding:0.3rem 0.3rem 0.3rem 0.65rem;border:none;border-left:3px solid var(--fc);background:color-mix(in srgb,var(--fc) var(--f-alpha),transparent)}
+.mx-hs .dia-horario-row label{font-size:0.78rem;width:4.8rem;flex-shrink:0;color:var(--fc);font-weight:700}
+.mx-hs .dia-horario-row input{flex:1;min-width:0;border-radius:6px;font-size:0.82rem;padding:0.32rem 0.45rem}
+.mx-monto{position:relative}
+.mx-monto span{position:absolute;left:0.7rem;bottom:0.55rem;color:var(--suave);font-size:0.88rem;pointer-events:none}
+.mx-monto input{padding-left:1.4rem!important;font-weight:600!important}
+.mx-lista{display:flex;align-items:center;flex-wrap:wrap;gap:0.3rem 0.5rem;font-size:0.74rem;color:var(--suave);margin-top:-0.3rem}
+.mx-lista:empty{display:none}
+.mx-lista b{color:var(--texto)}
+.mx-lista .ok{color:var(--ok);font-weight:600}
+.mx-lista button{border:none;background:none;padding:0;font-family:inherit;font-size:0.74rem;color:var(--verde);font-weight:600;text-decoration:underline;cursor:pointer}
+.mx-pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem}
+.mx-link{border:1px solid var(--borde);border-radius:10px;padding:0.65rem 0.75rem;display:flex;flex-direction:column;gap:0.45rem;background:var(--bg);min-width:0}
+.mx-link .tt{display:flex;align-items:center;gap:0.45rem;font-size:0.8rem;font-weight:600;color:var(--texto)}
+.mx-link .tt .i{width:16px;height:16px;color:var(--verde)}
+.mx-link .tt em{font-style:normal;margin-left:auto;font-size:0.68rem;font-weight:600;color:var(--ok)}
+.mx-link .tt em.no{color:var(--texto3);font-weight:500}
+.mx-link .tt em.mal{color:var(--amarillo)}
+.mx-link>input{min-width:0;border:1px solid var(--borde);border-radius:7px;background:var(--blanco);color:var(--texto);font-family:inherit;font-size:0.78rem;padding:0.4rem 0.55rem;outline:none}
+.mx-link>input:focus{border-color:var(--verde)}
+.mx-link>input::placeholder{color:var(--texto3);opacity:0.6}
+.mx-check{display:flex;align-items:center;gap:0.45rem;font-size:0.74rem;color:var(--suave);cursor:pointer}
+.mx-check input{width:auto;height:auto;margin:0}
+.mx-f{display:flex;align-items:center;gap:0.75rem;padding:0.85rem 1.5rem;border-top:1px solid var(--borde);background:var(--blanco)}
+.mx-f .nota{font-size:0.74rem;color:var(--suave);margin-right:auto}
+.mx-f .btn{border-radius:9px;padding:0.6rem 1.2rem}
+/* Diálogos chicos (descartar cambios, actualizar precios): se arman en JS sobre su propio overlay */
+.mx-dlg{width:min(460px,94vw);max-height:88vh;overflow-y:auto;background:var(--blanco);border:1px solid var(--borde);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.mx-dlg h4{margin:0;padding:1.1rem 1.2rem 0.35rem;font-size:1rem;color:var(--texto)}
+.mx-dlg p{margin:0;padding:0 1.2rem 0.85rem;font-size:0.82rem;color:var(--suave);line-height:1.45}
+.mx-dlg p b{color:var(--texto)}
+.mx-dlg ul{list-style:none;margin:0;padding:0 1.2rem;display:flex;flex-direction:column;gap:0.35rem}
+.mx-dlg li label{display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--texto);padding:0.5rem 0.65rem;border:1px solid var(--borde);border-radius:8px;background:var(--bg);cursor:pointer}
+.mx-dlg li input{width:auto;margin:0;accent-color:var(--verde)}
+.mx-dlg li small{margin-left:auto;color:var(--suave);font-size:0.76rem;white-space:nowrap}
+.mx-dlg li small b{color:var(--verde)}
+.mx-dlg li em{font-style:normal;font-size:0.7rem;color:var(--amarillo)}
+.mx-dlg .nota{font-size:0.73rem;color:var(--suave);padding:0.7rem 1.2rem 0;line-height:1.45}
+.mx-dlg .pie{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0.5rem;padding:1rem 1.2rem}
+.mx-dlg .pie .btn{border-radius:8px}
+.mx-dlg .btn-rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+
+/* ── COBROS → PRECIOS (1.30) ── precios de lista por veces por semana + online */
+.pr-res{display:grid;grid-template-columns:repeat(3,1fr);background:var(--blanco);border:1px solid var(--borde);border-radius:12px;margin-bottom:1.3rem}
+.pr-res>div{padding:1.1rem 1rem;text-align:center;border-left:1px solid var(--borde)}
+.pr-res>div:first-child{border-left:none}
+.pr-res b{display:block;font-size:1.5rem;color:var(--verde);font-weight:700}
+.pr-res span{font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--suave)}
+.pr-res b.am{color:var(--amarillo)}
+.pr-sec{display:flex;align-items:baseline;flex-wrap:wrap;gap:0.2rem 0.55rem;font-size:0.74rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--texto);margin:0.2rem 0 0.7rem}
+.pr-sec small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--suave);font-size:0.78rem}
+.pr-intro{font-size:0.82rem;color:var(--suave);margin:0.2rem 0 1rem;line-height:1.5}
+.pr-tabla{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;overflow:hidden;margin-bottom:1.4rem}
+.pr-h,.pr-f{display:grid;grid-template-columns:200px 190px minmax(0,1fr) 150px;gap:1.2rem;align-items:center;padding:0 1.2rem}
+.pr-h{height:38px;font-size:0.66rem;text-transform:uppercase;letter-spacing:0.09em;color:var(--suave);font-weight:600;border-bottom:1px solid var(--borde)}
+.pr-f{min-height:64px;padding-top:0.55rem;padding-bottom:0.55rem;border-bottom:1px solid var(--borde)}
+.pr-f:last-child{border-bottom:none}
+.pr-f.cambio{background:color-mix(in srgb,var(--verde) 7%,transparent)}
+.pr-plan{display:flex;align-items:center;gap:0.65rem}
+.pr-plan i{width:12px;height:30px;border-radius:4px;flex-shrink:0;box-sizing:border-box}
+.pr-plan i.on{border:2px dashed var(--verde)}
+.pr-plan b{font-size:0.92rem;color:var(--texto);display:block}
+.pr-plan small{font-size:0.72rem;color:var(--suave)}
+.pr-in{position:relative}
+.pr-in span{position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--suave);font-size:0.9rem;pointer-events:none}
+.pr-in input{width:100%;box-sizing:border-box;padding:0.55rem 0.75rem 0.55rem 1.5rem;border:1px solid var(--borde);border-radius:9px;background:var(--bg);color:var(--texto);font-family:inherit;font-size:0.95rem;font-weight:600;outline:none}
+.pr-in input::placeholder{color:var(--texto3);font-weight:400;opacity:0.7}
+.pr-in input:focus{border-color:var(--verde)}
+.pr-f.cambio .pr-in input{border-color:var(--verde);box-shadow:0 0 0 3px color-mix(in srgb,var(--verde) 16%,transparent)}
+.pr-antes{font-size:0.7rem;color:var(--suave);margin-top:0.25rem;padding-left:0.2rem}
+.pr-antes:empty{display:none}
+.pr-quien{display:flex;flex-wrap:wrap;gap:0.35rem}
+.pr-chip{font-size:0.74rem;padding:0.2rem 0.55rem;border-radius:20px;background:var(--bg);border:1px solid var(--borde);color:var(--texto);cursor:pointer;font-family:inherit}
+.pr-chip.esp{border-color:color-mix(in srgb,var(--amarillo) 55%,var(--borde));color:var(--amarillo)}
+.pr-chip.sin{color:var(--texto3)}
+.pr-nadie{font-size:0.78rem;color:var(--texto3)}
+.pr-tot{text-align:right;font-size:0.8rem;color:var(--suave)}
+.pr-tot b{display:block;font-size:0.92rem;color:var(--texto)}
+.pr-esp{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;overflow:hidden;margin-bottom:1rem}
+.pr-esp .r{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 130px 110px;gap:1rem;align-items:center;padding:0.75rem 1.2rem;border-bottom:1px solid var(--borde);font-size:0.86rem;color:var(--texto)}
+.pr-esp .r:last-child{border-bottom:none}
+.pr-esp .r.h{font-size:0.66rem;text-transform:uppercase;letter-spacing:0.09em;color:var(--suave);font-weight:600;padding:0.6rem 1.2rem}
+.pr-esp .r>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-esp .dif{color:var(--amarillo);font-weight:600}
+.pr-esp .r button{justify-self:end;border:none;background:none;padding:0;color:var(--verde);font-weight:600;font-size:0.78rem;cursor:pointer;font-family:inherit}
+.pr-esp .r button:disabled{color:var(--texto3);cursor:default}
+.pr-barra{position:sticky;bottom:0.8rem;z-index:5;margin-top:1.2rem;display:flex;align-items:center;flex-wrap:wrap;gap:0.8rem;padding:0.85rem 1.2rem;background:var(--blanco);border:1px solid color-mix(in srgb,var(--verde) 40%,var(--borde));border-radius:12px;box-shadow:0 -8px 30px rgba(0,0,0,0.25)}
+.pr-barra span{font-size:0.84rem;color:var(--texto);margin-right:auto}
+.pr-barra .btn{border-radius:9px}
+
 /* ── PERFIL DARK ── (estas variables también las usa el portal del alumno,
    que reutiliza las clases pd-* / dias-pilares / racha-accion / stats-*; sin
    esto los var(--pd-...) del portal resolverían a vacío y quedarían fondos y
@@ -950,6 +1088,29 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
   
   /* ── Forms ── */
   .form-grid{grid-template-columns:minmax(0,1fr)}
+  /* Ventana del alumno (1.30): pantalla completa, un bloque abajo del otro */
+  .mx{width:100vw;height:100dvh;max-height:none;border-radius:0;border:none}
+  .mx-h{padding:0.8rem 1rem;padding-top:calc(0.8rem + env(safe-area-inset-top))}
+  .mx-b{grid-template-columns:minmax(0,1fr);padding:0.8rem;gap:0.8rem}
+  .mx-pl,.mx-hs,.mx-est{grid-template-columns:minmax(0,1fr)}
+  .mx .field input,.mx .field textarea,.mx-link>input{font-size:16px}
+  .mx-f{padding:0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom))}
+  .mx-f .nota{display:none}
+  .mx-f .btn{flex:1}
+  /* Cobros → Precios */
+  .pr-res b{font-size:1.1rem}
+  .pr-res span{font-size:0.56rem;letter-spacing:0.05em}
+  .pr-res>div{padding:0.85rem 0.4rem}
+  .pr-h{display:none}
+  .pr-f{grid-template-columns:minmax(0,1fr) 140px;gap:0.6rem 0.8rem;padding:0.75rem 1rem}
+  .pr-in input{font-size:16px}
+  .pr-quien{grid-column:1/-1}
+  .pr-tot{display:none}
+  .pr-esp .r{display:flex;flex-wrap:wrap;gap:0.25rem 0.8rem;padding:0.7rem 1rem}
+  .pr-esp .r.h{display:none}
+  .pr-esp .r>span:first-child{flex:1 1 100%;font-weight:600}
+  .pr-esp .r button{margin-left:auto}
+  .pr-barra{bottom:calc(84px + env(safe-area-inset-bottom))}
   .solo-compu{display:none}
 
   /* ── Barra inferior ── */
@@ -1935,9 +2096,11 @@ div.pv-mf.ro{cursor:default}
     <div class="venc-toggle-row">
       <button class="venc-toggle-btn active" id="cobros-tab-vencimientos" onclick="cambiarVistaCobros('vencimientos')">Vencimientos</button>
       <button class="venc-toggle-btn" id="cobros-tab-pormes" onclick="cambiarVistaCobros('pormes')">Por mes (historial)</button>
+      <button class="venc-toggle-btn" id="cobros-tab-precios" onclick="cambiarVistaCobros('precios')">Precios</button>
     </div>
 
     <div id="vencimientos-lista"></div>
+    <div id="cobros-precios" style="display:none"></div>
 
     <div id="cobros-pormes-wrap" style="display:none">
       <div class="mes-selector">
@@ -2171,87 +2334,89 @@ div.pv-mf.ro{cursor:default}
 
 <!-- MODAL ALUMNO -->
 <div class="overlay" id="modal-alumno">
-  <div class="modal">
-    <div class="modal-header">
-      <h3 id="modal-titulo">Nuevo alumno</h3>
-      <button class="modal-close" onclick="cerrarModal('modal-alumno')">&times;</button>
+  <div class="mx">
+    <div class="mx-h">
+      <div id="ma-av"></div>
+      <div class="mx-h-tx"><h3 id="modal-titulo">Nuevo alumno</h3><p id="ma-sub"></p></div>
+      <button type="button" class="mx-x" onclick="cerrarModalAlumno()" aria-label="Cerrar">&times;</button>
     </div>
-    <div class="modal-body">
-      <div class="form-grid">
-        <div class="field" style="grid-column:1/-1"><label>Nombre completo</label><input type="text" id="a-nombre" placeholder="Nombre del alumno"/></div>
-        <div class="field"><label>Teléfono / WhatsApp</label><input type="tel" id="a-telefono" placeholder="ej: 3516123456"/></div>
-        <div class="field"><label>Estado</label>
-          <select id="a-estado">
-            <option value="activo">Activo</option>
-            <option value="pausado">Pausado</option>
-            <option value="inactivo">Inactivo</option>
-          </select>
-        </div>
-        <div class="field" style="grid-column:1/-1"><label>Email (para entrar al portal)</label>
-          <input type="email" id="a-email" autocomplete="off" placeholder="alumno@gmail.com" oninput="_actualizarEstadoEmail()"/>
-          <span class="email-ayuda">Con este mail entra con "Continuar con Google". Dejalo vacío si no querés darle acceso.</span>
-          <span class="email-estado" id="a-email-estado"></span>
-        </div>
-        <div class="field" style="grid-column:1/-1"><label>Modalidad</label>
-          <select id="a-modalidad" onchange="_modalidadUI()">
-            <option value="">Presencial</option>
-            <option value="online">Online</option>
-          </select>
-          <span class="email-ayuda" id="a-modalidad-ayuda" style="display:none">Online no tiene días ni horario: no aparece en la Agenda ni en Calendar.</span>
-        </div>
-        <div class="field" style="grid-column:1/-1" id="a-dias-wrap">
-          <label>Días de entrenamiento</label>
-          <div class="dias-check" id="a-dias-check">
-            <span class="dia-check-label" onclick="toggleDia(this)" data-dia="Lunes">Lunes</span>
-            <span class="dia-check-label" onclick="toggleDia(this)" data-dia="Martes">Martes</span>
-            <span class="dia-check-label" onclick="toggleDia(this)" data-dia="Miércoles">Miércoles</span>
-            <span class="dia-check-label" onclick="toggleDia(this)" data-dia="Jueves">Jueves</span>
-            <span class="dia-check-label" onclick="toggleDia(this)" data-dia="Viernes">Viernes</span>
+    <div class="mx-b">
+      <section class="mx-blq">
+        <div class="mx-bt"><svg class="i"><use href="#i-users"/></svg><b>Datos del alumno</b></div>
+        <div class="mx-bc">
+          <div class="field"><label for="a-nombre">Nombre completo *</label><input type="text" id="a-nombre" placeholder="Nombre y apellido" oninput="_maSub()"/></div>
+          <div class="mx-2">
+            <div class="field"><label for="a-telefono">Teléfono / WhatsApp</label><input type="tel" id="a-telefono" placeholder="3516123456"/></div>
+            <div class="field"><label for="a-fechaNac">Fecha de nacimiento</label><input type="text" id="a-fechaNac" placeholder="dd/mm/aaaa" inputmode="numeric"/><span class="mx-edad" id="a-fechaNac-hint"></span></div>
           </div>
-          <div class="dia-horario-lista" id="dia-horario-lista"></div>
-        </div>
-        <div class="field"><label>Frecuencia semanal</label>
-          <select id="a-frecuencia">
-            <option value="1">1 vez por semana</option>
-            <option value="2" selected>2 veces por semana</option>
-            <option value="3">3 veces por semana</option>
-            <option value="4">4 veces por semana</option>
-            <option value="5">5 veces por semana</option>
-          </select>
-        </div>
-        <div class="field"><label>Monto mensual ($)</label><input type="number" id="a-monto" placeholder="0"/></div>
-        <div class="field"><label>Día de pago (1-31)</label><input type="number" id="a-diaPago" placeholder="se completa solo con el primer pago" min="1" max="31"/></div>
-        <div class="field" style="grid-column:1/-1" id="a-objetivos-wrap">
-          <label>Objetivos</label>
-          <p style="font-size:0.75rem;color:var(--suave);margin-bottom:0.4rem">Separados por línea. Cada línea es un objetivo. Solo para carga inicial — una vez creado el alumno, los objetivos se editan desde su ficha.</p>
-          <textarea id="a-objetivos" placeholder="Mantenerse activo&#10;Reducir dolor de hombros&#10;Hacer la vertical" style="min-height:90px"></textarea>
-        </div>
-        <div class="field" style="grid-column:1/-1" id="a-notas-wrap">
-          <label>Molestias / Observaciones</label>
-          <p style="font-size:0.75rem;color:var(--suave);margin-bottom:0.4rem">Separadas por línea. Solo para carga inicial — una vez creado el alumno, las molestias se editan desde su ficha.</p>
-          <textarea id="a-notas" placeholder="Dolor lumbar crónico&#10;Rodilla derecha sensible" style="min-height:90px"></textarea>
-        </div>
-        <div style="grid-column:1/-1;border-top:1px solid var(--borde);padding-top:1rem;margin-top:0.25rem">
-          <p style="font-size:0.75rem;font-weight:600;color:var(--suave);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em">Datos personales</p>
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.75rem">
-            <div class="field" style="min-width:0"><label>Fecha de nacimiento</label><input type="text" id="a-fechaNac" placeholder="dd/mm/aaaa"/></div>
-            <div class="field" style="min-width:0"><label>Estatura (cm)</label><input type="number" id="a-estatura" placeholder="175"/></div>
-            <div class="field" style="min-width:0"><label>Peso inicial (kg)</label><input type="number" id="a-pesoInicial" placeholder="75"/></div>
-            <div class="field" style="min-width:0"><label>Peso actual (kg)</label><input type="number" id="a-pesoActual" placeholder="72"/></div>
+          <div class="field"><label for="a-email">Email para el portal</label>
+            <input type="email" id="a-email" autocomplete="off" placeholder="alumno@gmail.com" oninput="_actualizarEstadoEmail()"/>
+            <span class="email-estado" id="a-email-estado"></span>
+            <span class="mx-ayuda">Entra con "Continuar con Google". Vacío = sin acceso al portal.</span>
           </div>
-          <div class="field" style="margin-top:0.75rem"><label>Carpeta Drive (URL)</label><input type="url" id="a-carpetaDrive" placeholder="https://drive.google.com/drive/folders/..."/></div>
-          <div class="field" style="margin-top:0.75rem"><label>Sheet Nutrición (URL)</label><input type="url" id="a-nutriDrive" placeholder="https://docs.google.com/spreadsheets/..."/></div>
-          <div class="field" style="margin-top:0.75rem"><label>Sheet de Mapeo (URL)</label><input type="url" id="a-mapeoUrl" placeholder="https://docs.google.com/spreadsheets/..."/></div>
-          <div class="field" style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem">
-            <input type="checkbox" id="a-tieneNutri" style="width:auto;height:auto"/>
-            <label style="margin:0" for="a-tieneNutri">Hace seguimiento de Nutrición</label>
+          <div class="mx-sub">Medidas</div>
+          <div class="mx-3">
+            <div class="field"><label for="a-estatura">Estatura (cm)</label><input type="number" id="a-estatura" placeholder="175"/></div>
+            <div class="field"><label for="a-pesoInicial">Peso inicial (kg)</label><input type="number" id="a-pesoInicial" placeholder="75"/></div>
+            <div class="field"><label for="a-pesoActual">Peso actual (kg)</label><input type="number" id="a-pesoActual" placeholder="72"/></div>
+          </div>
+          <div id="a-objetivos-wrap">
+            <div class="mx-sub">Para empezar</div>
+            <div class="mx-2">
+              <div class="field"><label for="a-objetivos">Objetivos · uno por línea</label><textarea id="a-objetivos" placeholder="Mantenerse activo&#10;Hacer la vertical"></textarea></div>
+              <div class="field" id="a-notas-wrap"><label for="a-notas">Molestias · una por línea</label><textarea id="a-notas" placeholder="Dolor lumbar&#10;Rodilla derecha"></textarea></div>
+            </div>
+            <span class="mx-ayuda">Solo para la carga inicial: después se editan desde su ficha.</span>
           </div>
         </div>
-      </div>
+      </section>
+      <section class="mx-blq">
+        <div class="mx-bt"><svg class="i"><use href="#i-dumbbell"/></svg><b>Entrenamiento</b></div>
+        <div class="mx-bc">
+          <input type="hidden" id="a-estado" value="activo"/>
+          <input type="hidden" id="a-modalidad" value=""/>
+          <input type="hidden" id="a-frecuencia" value="2"/>
+          <div class="mx-2 mx-est">
+            <div class="field"><label>Estado</label><div class="mx-seg est" id="ma-estado"></div></div>
+            <div class="field"><label>Modalidad</label><div class="mx-seg" id="ma-modalidad"></div></div>
+          </div>
+          <div class="mx-online" id="a-modalidad-ayuda" style="display:none">Online: sin días ni horario fijos. No aparece en la Agenda ni en Calendar; marca sus días desde el portal.</div>
+          <div id="a-dias-wrap">
+            <div class="field"><label>Días · tocá para sumar o sacar</label>
+              <div class="mx-dias" id="a-dias-check">
+                <button type="button" class="dia-check-label" onclick="toggleDia(this)" data-dia="Lunes">Lun</button>
+                <button type="button" class="dia-check-label" onclick="toggleDia(this)" data-dia="Martes">Mar</button>
+                <button type="button" class="dia-check-label" onclick="toggleDia(this)" data-dia="Miércoles">Mié</button>
+                <button type="button" class="dia-check-label" onclick="toggleDia(this)" data-dia="Jueves">Jue</button>
+                <button type="button" class="dia-check-label" onclick="toggleDia(this)" data-dia="Viernes">Vie</button>
+              </div>
+            </div>
+            <div class="mx-hs" id="dia-horario-lista"></div>
+            <div class="field" style="margin-top:0.75rem"><label>Veces por semana · el color es el de la Agenda</label><div class="mx-seg mx-frec" id="ma-frec"></div>
+              <span class="mx-ayuda" id="ma-frec-ayuda"></span></div>
+          </div>
+          <div class="mx-sub">Cuota</div>
+          <div class="mx-2">
+            <div class="field mx-monto"><label for="a-monto">Monto mensual</label><span>$</span><input type="text" inputmode="numeric" id="a-monto" placeholder="0" oninput="_maMontoInput(this)"/></div>
+            <div class="field"><label for="a-diaPago">Día de pago</label><input type="number" id="a-diaPago" placeholder="Con el 1er pago" min="1" max="31"/></div>
+          </div>
+          <div class="mx-lista" id="ma-lista"></div>
+        </div>
+      </section>
+      <section class="mx-blq ancho">
+        <div class="mx-bt"><svg class="i"><use href="#i-link"/></svg><b>Planillas</b><span>opcional · se abren desde su ficha</span></div>
+        <div class="mx-bc"><div class="mx-pl">
+          <div class="mx-link"><div class="tt"><svg class="i"><use href="#i-dumbbell"/></svg>Fuerza<em id="ma-st-carpetaDrive"></em></div><input type="url" id="a-carpetaDrive" placeholder="Pegá el link de la planilla" oninput="_maPlanillas()"/></div>
+          <div class="mx-link"><div class="tt"><svg class="i"><use href="#i-map"/></svg>Mapeo<em id="ma-st-mapeoUrl"></em></div><input type="url" id="a-mapeoUrl" placeholder="Pegá el link de la planilla" oninput="_maPlanillas()"/></div>
+          <div class="mx-link"><div class="tt"><svg class="i"><use href="#i-apple"/></svg>Nutrición<em id="ma-st-nutriDrive"></em></div><input type="url" id="a-nutriDrive" placeholder="Pegá el link de la planilla" oninput="_maPlanillas()"/>
+            <label class="mx-check"><input type="checkbox" id="a-tieneNutri"/> Hace seguimiento de Nutrición</label></div>
+        </div></div>
+      </section>
     </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="cerrarModal('modal-alumno')">Cancelar</button>
-      <button class="btn btn-primary" id="btn-guardar-alumno" onclick="guardarAlumno()">Guardar alumno</button>
+    <div class="mx-f">
+      <span class="nota">Se cierra solo con Guardar, Cancelar o la ✕</span>
+      <button type="button" class="btn btn-secondary" onclick="cerrarModalAlumno()">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="btn-guardar-alumno" onclick="guardarAlumno()">Guardar alumno</button>
     </div>
   </div>
 </div>
@@ -2335,7 +2500,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.29 · 15/12/2026';
+const VERSION_APP = '1.30 · 15/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3499,6 +3664,7 @@ function _autoOcupado(){
   const act=document.activeElement;
   if(act && (/^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName) || act.isContentEditable)) return true;
   if(typeof _pdPend!=='undefined' && Object.values(_pdPend).some(Boolean)) return true;   // plan del día sin guardar
+  if(typeof _prCambios==='function' && _prCambios().length) return true;              // precios sin guardar (Cobros → Precios)
   return false;
 }
 async function _autoActualizar(minMs){
@@ -4517,9 +4683,130 @@ function _modalidadUI(){
   document.getElementById('a-dias-wrap').style.display=on?'none':'';
   document.getElementById('a-modalidad-ayuda').style.display=on?'':'none';
 }
+// ── VENTANA DEL ALUMNO (1.30) ──
+// Estado, modalidad y veces por semana son botones sobre inputs ocultos (a-estado,
+// a-modalidad, a-frecuencia), así guardarAlumno lee igual que antes. Las veces por
+// semana salen solas de los días marcados (se pueden cambiar a mano) y pintan con el
+// color de la Agenda (--fN). El monto se completa con el precio de lista de Cobros →
+// Precios mientras siga al precio de lista; si no, queda como "monto especial".
+let _maFoto='';   // el formulario al abrirse: para preguntar antes de descartar cambios
+const _MA_CAMPOS=['a-nombre','a-telefono','a-email','a-fechaNac','a-estatura','a-pesoInicial','a-pesoActual','a-objetivos','a-notas','a-estado','a-modalidad','a-frecuencia','a-monto','a-diaPago','a-carpetaDrive','a-mapeoUrl','a-nutriDrive'];
+function _maFotoActual(){
+  const v=_MA_CAMPOS.map(id=>document.getElementById(id).value.trim());
+  v.push(document.getElementById('a-tieneNutri').checked?'1':'0', JSON.stringify(getDiaHorarios()));
+  return JSON.stringify(v);
+}
+// Montos: "35.000", "35000", "35.000,50" → número (null si está vacío o no se entiende)
+function _montoNum(v){
+  let s=String(v??'').replace(/[$\s]/g,''); if(!s) return null;
+  if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  const n=parseFloat(s); return isFinite(n)?n:null;
+}
+const _fmtNum=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2});
+const _fmtPesos=n=>'$'+_fmtNum(n);
+// Puntos de miles mientras se escribe (solo números), sin mover el cursor de lugar
+function _fmtMilesInput(inp){
+  const desdeFin=inp.value.length-(inp.selectionStart??inp.value.length);
+  const dig=inp.value.replace(/\D/g,'');
+  inp.value=dig?Number(dig).toLocaleString('es-AR'):'';
+  const pos=Math.max(0,inp.value.length-desdeFin);
+  try{ inp.setSelectionRange(pos,pos); }catch(e){}
+}
+// Precios de lista (Mi perfil → pestaña Perfil): plan '1'…'5' = veces por semana, 'on' = online
+const PRECIO_CLAVES={1:'precio1',2:'precio2',3:'precio3',4:'precio4',5:'precio5',on:'precioOnline'};
+const _PR_PLANES=['1','2','3','4','5','on'];
+function _precioLista(plan){ const n=_montoNum((miPerfil||{})[PRECIO_CLAVES[plan]]); return n>0?n:null; }
+function _hayPrecios(){ return _PR_PLANES.some(k=>_precioLista(k)!=null); }
+function _planDe(a){ if(_normModalidad(a.modalidad)) return 'on'; const f=parseInt(a.frecuencia,10); return f>=1&&f<=5?String(f):null; }
+const _planEtq=p=>p==='on'?'online':p+'x';
+function _maPlanActual(){ return document.getElementById('a-modalidad').value==='online'?'on':(document.getElementById('a-frecuencia').value||'2'); }
+// Si el monto estaba vacío o seguía el precio de lista del plan anterior, pasa al del plan nuevo
+function _maAutoMonto(planAntes){
+  const nuevo=_precioLista(_maPlanActual()); if(nuevo==null) return;
+  const inp=document.getElementById('a-monto'), m=_montoNum(inp.value), viejo=_precioLista(planAntes);
+  if(m==null || (viejo!=null && m===viejo)) inp.value=_fmtNum(nuevo);
+}
+function _maSet(id,v){
+  const antes=_maPlanActual();
+  document.getElementById(id).value=v;
+  if(id!=='a-estado') _maAutoMonto(antes);
+  _maRender();
+}
+function _maRender(){
+  const est=document.getElementById('a-estado').value||'activo';
+  document.getElementById('ma-estado').innerHTML=[['activo','Activo'],['pausado','Pausado'],['inactivo','Inactivo']]
+    .map(([v,t])=>`<button type="button" class="${v===est?'on '+v:''}" onclick="_maSet('a-estado','${v}')">${t}</button>`).join('');
+  const mod=document.getElementById('a-modalidad').value;
+  document.getElementById('ma-modalidad').innerHTML=[['','Presencial'],['online','Online']]
+    .map(([v,t])=>`<button type="button" class="${v===mod?'on':''}" onclick="_maSet('a-modalidad','${v}')">${t}</button>`).join('');
+  const f=parseInt(document.getElementById('a-frecuencia').value,10)||2;
+  document.getElementById('a-dias-wrap').style.setProperty('--fc',`var(--f${f})`);
+  document.getElementById('ma-frec').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="${n===f?'on':''}" onclick="_maSet('a-frecuencia','${n}')"><i style="background:var(--f${n})"></i>${n}x</button>`).join('');
+  const nd=document.querySelectorAll('#a-dias-check .dia-check-label.checked').length;
+  document.getElementById('ma-frec-ayuda').textContent=nd&&nd!==f?`Ojo: tiene ${nd} día${nd===1?'':'s'} marcado${nd===1?'':'s'} y elegiste ${f}x`:'';
+  _modalidadUI(); _maSub(); _maLista();
+}
+function _maSub(){
+  const nom=document.getElementById('a-nombre').value.trim();
+  const av=document.getElementById('ma-av'), t=document.getElementById('modal-titulo'), sub=document.getElementById('ma-sub');
+  if(editandoId){
+    const ini=nom.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?';
+    const f=document.getElementById('a-frecuencia').value;
+    av.innerHTML=`<div class="al-av">${escaparHTML(ini)}</div>`;
+    t.textContent=nom||'Editar alumno';
+    sub.textContent='Editando sus datos · '+(document.getElementById('a-modalidad').value==='online'?'online':`presencial · ${f} ${f==='1'?'vez':'veces'} por semana`);
+  } else {
+    av.innerHTML=`<div class="ic-nuevo">${ic('users')}</div>`;
+    t.textContent='Nuevo alumno';
+    sub.textContent='Solo el nombre es obligatorio; el resto lo completás cuando quieras';
+  }
+}
+// Línea bajo el monto: precio de lista, monto especial o dónde cargar los precios
+function _maLista(){
+  const el=document.getElementById('ma-lista'), plan=_maPlanActual(), lista=_precioLista(plan), m=_montoNum(document.getElementById('a-monto').value);
+  if(!_hayPrecios()){ el.innerHTML='Cargá tus precios en <b>Cobros → Precios</b> y el monto se completa solo'; return; }
+  if(lista==null){ el.innerHTML=`Sin precio de lista para ${_planEtq(plan)} · cargalo en <b>Cobros → Precios</b>`; return; }
+  if(m===lista){ el.innerHTML=`<span class="ok">✓</span> Precio de lista ${_planEtq(plan)} · se completa solo`; return; }
+  el.innerHTML=`${m==null?'Sin monto':'Monto especial'} · lista ${_planEtq(plan)}: <b>${_fmtPesos(lista)}</b><button type="button" onclick="_maUsarLista()">usar</button>`;
+}
+function _maUsarLista(){ const l=_precioLista(_maPlanActual()); if(l!=null){ document.getElementById('a-monto').value=_fmtNum(l); _maLista(); } }
+function _maMontoInput(inp){ _fmtMilesInput(inp); _maLista(); }
+function _maPlanillas(){
+  ['carpetaDrive','mapeoUrl','nutriDrive'].forEach(k=>{
+    const v=document.getElementById('a-'+k).value.trim(), em=document.getElementById('ma-st-'+k);
+    if(!v){ em.className='no'; em.textContent='Sin link'; }
+    else if(planParseUrl(v)){ em.className=''; em.textContent='✓ Cargada'; }
+    else { em.className='mal'; em.textContent='Link no válido'; }
+  });
+}
+function _maEdad(){
+  const hint=document.getElementById('a-fechaNac-hint'); if(!hint) return;
+  const edad=calcularEdad(document.getElementById('a-fechaNac').value);
+  hint.textContent=edad!==null?edad+' años':'';
+}
+// Cerrar: con cambios sin guardar pregunta antes (tocar afuera ya no cierra, ver _OVERLAY_FORM)
+function cerrarModalAlumno(){
+  if(document.getElementById('btn-guardar-alumno').disabled) return;   // guardando
+  if(_maFotoActual()===_maFoto){ cerrarModal('modal-alumno'); return; }
+  const nom=document.getElementById('a-nombre').value.trim();
+  _mxDlg('mx-dlg-descartar',`<h4>¿Descartar los cambios?</h4>
+    <p>${editandoId?`Cambiaste datos de ${escaparHTML(nom||'este alumno')} que todavía no guardaste.`:'Lo que cargaste de este alumno nuevo todavía no se guardó.'}</p>
+    <div class="pie"><button type="button" class="btn btn-secondary" onclick="_mxDlgCerrar('mx-dlg-descartar')">Seguir editando</button>
+    <button type="button" class="btn btn-rojo" onclick="_mxDlgCerrar('mx-dlg-descartar');cerrarModal('modal-alumno')">Descartar</button></div>`);
+}
+// Diálogo chico sobre su propio overlay (cuenta para _autoOcupado como cualquier .overlay.open)
+function _mxDlg(id,html){
+  let o=document.getElementById(id);
+  if(!o){ o=document.createElement('div'); o.className='overlay'; o.id=id; o.style.zIndex='260'; document.body.appendChild(o); }
+  o.innerHTML=`<div class="mx-dlg" role="dialog" aria-modal="true">${html}</div>`;
+  o.classList.add('open');
+}
+function _mxDlgCerrar(id){ const o=document.getElementById(id); if(o) o.classList.remove('open'); }
 function abrirModalAlumno(id=null){
+  const a=id?alumnos.find(x=>x.id===id):null;
+  if(id && !a) return;
   editandoId=id;
-  document.getElementById('modal-titulo').textContent=id?'Editar alumno':'Nuevo alumno';
   ['a-nombre','a-telefono','a-monto','a-diaPago','a-objetivos','a-notas','a-fechaNac','a-estatura','a-pesoInicial','a-pesoActual','a-carpetaDrive','a-nutriDrive','a-mapeoUrl','a-email'].forEach(f=>document.getElementById(f).value='');
   document.getElementById('a-frecuencia').value='2';
   document.getElementById('a-estado').value='activo';
@@ -4527,25 +4814,21 @@ function abrirModalAlumno(id=null){
   document.getElementById('a-tieneNutri').checked=false;
   document.querySelectorAll('#a-dias-check .dia-check-label').forEach(l=>l.classList.remove('checked'));
   document.getElementById('dia-horario-lista').innerHTML='';
-  const fnHintReset=document.getElementById('a-fechaNac-hint');
-  if(fnHintReset) fnHintReset.textContent='';
   // Objetivos/Molestias: solo se cargan por texto libre al crear el alumno.
   // Una vez que existe, se editan item por item desde la ficha (estructura
   // {texto,categoria/zona,estado,fecha}) — mostrar el textarea acá permitiría
   // aplastar esa estructura por accidente al guardar desde este modal.
   document.getElementById('a-objetivos-wrap').style.display=id?'none':'';
-  document.getElementById('a-notas-wrap').style.display=id?'none':'';
-  if(id){
-    const a=alumnos.find(x=>x.id===id);
-    if(!a) return;
+  if(a){
     document.getElementById('a-nombre').value=a.nombre;
     document.getElementById('a-telefono').value=a.telefono||'';
     document.getElementById('a-email').value=a.email||'';
-    document.getElementById('a-monto').value=a.monto||'';
+    const m=_montoNum(a.monto);
+    document.getElementById('a-monto').value=m==null?'':_fmtNum(m);
     document.getElementById('a-diaPago').value=_diaPagoDia(a.diaPago);
-    document.getElementById('a-frecuencia').value=a.frecuencia||'2';
+    document.getElementById('a-frecuencia').value=String(parseInt(a.frecuencia,10)||2);
     document.getElementById('a-estado').value=a.estado||'activo';
-    document.getElementById('a-modalidad').value=a.modalidad||'';
+    document.getElementById('a-modalidad').value=_normModalidad(a.modalidad);
     document.getElementById('a-fechaNac').value=a.fechaNac||'';
     document.getElementById('a-estatura').value=a.estatura||'';
     document.getElementById('a-pesoInicial').value=a.pesoInicial||'';
@@ -4559,21 +4842,19 @@ function abrirModalAlumno(id=null){
       if(a.dias.includes(l.dataset.dia)) l.classList.add('checked');
     });
     renderDiaHorarios(hpd);
-    _modalidadUI();
+  } else {
+    const l=_precioLista('2');
+    if(l!=null) document.getElementById('a-monto').value=_fmtNum(l);
   }
   _actualizarEstadoEmail();
-  _modalidadUI();
+  _maPlanillas();
+  _maEdad();
+  _maRender();
+  document.getElementById('btn-guardar-alumno').textContent=id?'Guardar cambios':'Crear alumno';
+  document.getElementById('a-fechaNac').oninput=_maEdad;
   document.getElementById('modal-alumno').classList.add('open');
-  // Live age calculation
-  const fnInput=document.getElementById('a-fechaNac');
-  if(fnInput){
-    fnInput.oninput=()=>{
-      const edad=calcularEdad(fnInput.value);
-      let hint=document.getElementById('a-fechaNac-hint');
-      if(!hint){hint=document.createElement('p');hint.id='a-fechaNac-hint';hint.style.cssText='font-size:0.72rem;color:var(--verde-s);margin-top:0.2rem';fnInput.parentNode.appendChild(hint);}
-      hint.textContent=edad!==null?edad+' años':'';
-    };
-  }
+  document.querySelector('#modal-alumno .mx-b').scrollTop=0;
+  _maFoto=_maFotoActual();
 }
 
 async function guardarAlumno(){
@@ -4597,7 +4878,7 @@ async function guardarAlumno(){
     horario: horariosPorDiaToString(hpd),
     dias,
     frecuencia: document.getElementById('a-frecuencia').value,
-    monto: document.getElementById('a-monto').value,
+    monto: (()=>{ const n=_montoNum(document.getElementById('a-monto').value); return n==null?'':String(n); })(),
     // Si el día no cambió, se conserva el vencimiento corrido (ver _diaPagoInfo)
     diaPago: (()=>{ const v=document.getElementById('a-diaPago').value.trim(), prev=editandoId?(alumnos.find(x=>x.id===editandoId)||{}).diaPago||'':'';
       return prev && v===_diaPagoDia(prev) ? prev : v; })(),
@@ -4648,6 +4929,7 @@ async function guardarAlumno(){
     toast(!calOk?MSG_CAL_FALLO:tocaCal?'Alumno guardado y sincronizado ✓':'Alumno guardado ✓');
     cerrarModal('modal-alumno');
     renderTablaAlumnos();renderDashboard();
+    if(vistaCobros==='precios' && document.getElementById('page-cobros').classList.contains('active')) renderPrecios();
     // B7: si el perfil de este alumno está abierto en pantalla, refrescarlo
     // para que la card de stats (edad/peso/IMC/nutrición) muestre los datos
     // recién guardados sin tener que salir y volver a entrar.
@@ -4656,7 +4938,7 @@ async function guardarAlumno(){
       verAlumno(alumno.id);
     }
   } catch(e){ toast('Error al guardar'); }
-  btn.innerHTML='Guardar alumno';btn.disabled=false;
+  btn.textContent=editandoId?'Guardar cambios':'Crear alumno';btn.disabled=false;
 }
 
 
@@ -6177,6 +6459,8 @@ function _syncToggleCobrosDOM(){
   document.getElementById('cobros-tab-pormes').classList.toggle('active', vistaCobros==='pormes');
   document.getElementById('vencimientos-lista').style.display = vistaCobros==='vencimientos'?'':'none';
   document.getElementById('cobros-pormes-wrap').style.display = vistaCobros==='pormes'?'':'none';
+  document.getElementById('cobros-tab-precios').classList.toggle('active', vistaCobros==='precios');
+  document.getElementById('cobros-precios').style.display = vistaCobros==='precios'?'':'none';
 }
 function cambiarVistaCobros(vista){
   vistaCobros=vista;
@@ -6185,7 +6469,153 @@ function cambiarVistaCobros(vista){
 function renderCobrosPage(){
   _syncToggleCobrosDOM();
   if(vistaCobros==='vencimientos') renderVencimientos();
+  else if(vistaCobros==='precios') renderPrecios();
   else renderCobros();
+}
+
+// ── COBROS → PRECIOS (1.30) ──
+// Precio de lista por veces por semana (1x…5x) y uno único para online. Se guardan
+// en la pestaña Perfil (precio1…precio5, precioOnline). Al crear o editar un alumno
+// el monto se completa con estos precios. Al subir un precio, ofrece pasar al precio
+// nuevo a los que pagan exactamente el viejo; los de monto especial no se tocan.
+// Los cobros ya registrados no cambian: el monto queda congelado al pagar (Cobros G).
+let _prBorrador=null;   // {plan: texto} mientras se editan; null = sin cambios
+let _prAfect=[];        // candidatos del diálogo "¿Actualizar a los que pagan el precio viejo?"
+const _prEtq=k=>k==='on'?'Online':k+'x';
+function _prCambios(){
+  if(!_prBorrador) return [];
+  return _PR_PLANES.filter(k=>k in _prBorrador && _montoNum(_prBorrador[k])!==_precioLista(k));
+}
+function renderPrecios(){
+  const el=document.getElementById('cobros-precios'); if(!el) return;
+  const esc=escaparHTML, hay=_hayPrecios();
+  const act=alumnos.filter(a=>a.estado==='activo').sort((x,y)=>x.nombre.localeCompare(y.nombre,'es'));
+  const por={}; _PR_PLANES.forEach(k=>por[k]=[]);
+  let total=0, enLista=0; const esp=[];
+  act.forEach(a=>{
+    const p=_planDe(a), m=_montoNum(a.monto);
+    if(m) total+=m;
+    if(!p) return;
+    por[p].push(a);
+    const l=_precioLista(p);
+    if(l==null) return;
+    if(m===l) enLista++; else esp.push({a,p,m,l});
+  });
+  const cambios=_prCambios();
+  const fila=k=>{
+    const lista=_precioLista(k), cambio=cambios.includes(k);
+    const val=_prBorrador&&k in _prBorrador?_prBorrador[k]:(lista!=null?_fmtNum(lista):'');
+    const al=por[k];
+    const nL=lista==null?0:al.filter(a=>_montoNum(a.monto)===lista).length;
+    const chips=al.map(a=>{
+      const m=_montoNum(a.monto), cls=lista==null?'':m==null?'sin':m!==lista?'esp':'';
+      return `<button type="button" class="pr-chip ${cls}" onclick="verAlumno('${esc(a.id)}')">${esc(a.nombre)}${cls==='esp'?' · especial':cls==='sin'?' · sin monto':''}</button>`;
+    }).join('');
+    return `<div class="pr-f${cambio?' cambio':''}" id="pr-f-${k}">
+      <div class="pr-plan"><i class="${k==='on'?'on':''}" style="${k==='on'?'':`background:var(--f${k})`}"></i><div><b>${_prEtq(k)}</b><small>${k==='on'?'precio único':k==='1'?'1 vez por semana':k+' veces por semana'}</small></div></div>
+      <div><div class="pr-in"><span>$</span><input type="text" inputmode="numeric" value="${esc(val)}" placeholder="Sin cargar" aria-label="Precio ${_prEtq(k)}" oninput="_prInput('${k}',this)"/></div><div class="pr-antes" id="pr-antes-${k}">${cambio&&lista!=null?`antes <s>${_fmtPesos(lista)}</s>`:''}</div></div>
+      <div class="pr-quien">${chips||'<span class="pr-nadie">Nadie con este plan</span>'}</div>
+      <div class="pr-tot">${al.length?`<b>${al.length} alumno${al.length===1?'':'s'}</b>${lista!=null?`${nL} a precio de lista`:'sin precio de lista'}`:''}</div>
+    </div>`;
+  };
+  el.innerHTML=`${hay?`<div class="pr-res">
+      <div><b>${_fmtPesos(total)}</b><span>Ingreso mensual esperado</span></div>
+      <div><b>${enLista}</b><span>A precio de lista</span></div>
+      <div><b class="${esp.length?'am':''}">${esp.length}</b><span>Con monto especial</span></div>
+    </div>`:`<p class="pr-intro">Cargá cuánto cobrás según las veces por semana. Al crear o editar un alumno, el monto se completa solo con estos precios (y lo podés cambiar).</p>`}
+    <div class="pr-sec">Precios de lista <small>· se usan al crear o editar un alumno</small></div>
+    <div class="pr-tabla">
+      <div class="pr-h"><span>Plan</span><span>Precio mensual</span><span>Quiénes lo tienen</span><span style="text-align:right">Alumnos</span></div>
+      ${_PR_PLANES.map(fila).join('')}
+    </div>
+    ${esp.length?`<div class="pr-sec">Montos especiales <small>· pagan distinto al precio de lista; no se tocan al actualizar precios</small></div>
+    <div class="pr-esp">
+      <div class="r h"><span>Alumno</span><span>Plan</span><span>Paga</span><span>Precio de lista</span><span></span></div>
+      ${esp.map(({a,p,m,l})=>`<div class="r"><span>${esc(a.nombre)}</span><span>${_prEtq(p)}</span><span class="dif">${m==null?'sin cargar':_fmtPesos(m)}</span><span>${_fmtPesos(l)}</span><button type="button" onclick="_prPasarLista('${esc(a.id)}',this)">Pasar a lista</button></div>`).join('')}
+    </div>`:''}
+    <div class="pr-barra" id="pr-barra" style="display:none"></div>`;
+  _prBarra();
+}
+function _prInput(k,inp){
+  _fmtMilesInput(inp);
+  if(!_prBorrador) _prBorrador={};
+  _prBorrador[k]=inp.value;
+  const cambio=_prCambios().includes(k), l=_precioLista(k);
+  document.getElementById('pr-f-'+k).classList.toggle('cambio',cambio);
+  document.getElementById('pr-antes-'+k).innerHTML=cambio&&l!=null?`antes <s>${_fmtPesos(l)}</s>`:'';
+  _prBarra();
+}
+function _prBarra(){
+  const el=document.getElementById('pr-barra'); if(!el) return;
+  const c=_prCambios();
+  if(!c.length){ el.style.display='none'; el.innerHTML=''; return; }
+  const det=c.map(k=>{ const a=_precioLista(k), n=_montoNum(_prBorrador[k]);
+    return `${_prEtq(k)}: ${a!=null?_fmtPesos(a):'sin precio'} → ${n!=null?_fmtPesos(n):'sin precio'}`; }).join(' · ');
+  el.style.display='';
+  el.innerHTML=`<span>Cambiaste <b>${c.length} precio${c.length===1?'':'s'}</b> · ${det}</span>
+    <button type="button" class="btn btn-secondary" onclick="_prDeshacer()">Deshacer</button>
+    <button type="button" class="btn btn-primary" id="pr-guardar" onclick="_prGuardar()">Guardar precios</button>`;
+}
+function _prDeshacer(){ _prBorrador=null; renderPrecios(); }
+function _prGuardar(){
+  const c=_prCambios(); if(!c.length) return;
+  // Candidatos: activos y pausados de ese plan que pagan justo el precio viejo
+  _prAfect=[];
+  c.forEach(k=>{
+    const viejo=_precioLista(k), nuevo=_montoNum(_prBorrador[k]);
+    if(viejo==null || nuevo==null) return;
+    alumnos.filter(a=>(a.estado==='activo'||a.estado==='pausado') && _planDe(a)===k && _montoNum(a.monto)===viejo)
+      .sort((x,y)=>x.nombre.localeCompare(y.nombre,'es'))
+      .forEach(a=>_prAfect.push({id:a.id,k,viejo,nuevo}));
+  });
+  if(!_prAfect.length){ _prAplicar(false); return; }
+  const esc=escaparHTML, uno=c.length===1 && _prAfect.every(x=>x.k===c[0]);
+  const x0=_prAfect[0];
+  _mxDlg('mx-dlg-precios',`<h4>¿Actualizar a los que pagan el precio viejo?</h4>
+    <p>${uno?`${_prEtq(x0.k)} pasó de <b>${_fmtPesos(x0.viejo)}</b> a <b>${_fmtPesos(x0.nuevo)}</b>. Estos alumnos tienen ${_prEtq(x0.k)} y pagan ${_fmtPesos(x0.viejo)}.`:'Estos alumnos pagan el precio viejo de su plan.'} Destildá a los que no quieras cambiar.</p>
+    <ul>${_prAfect.map((x,i)=>{ const a=alumnos.find(y=>y.id===x.id)||{};
+      return `<li><label><input type="checkbox" checked data-i="${i}" onchange="_prDlgCuenta()"/> ${esc(a.nombre||'')}${a.estado==='pausado'?' <em>pausado</em>':''}<small>${uno?'':_prEtq(x.k)+' · '}${_fmtPesos(x.viejo)} → <b>${_fmtPesos(x.nuevo)}</b></small></label></li>`; }).join('')}</ul>
+    <div class="nota">Los que tienen un monto especial no aparecen y no se tocan. El cambio vale desde su próximo pago.</div>
+    <div class="pie"><button type="button" class="btn btn-secondary" onclick="_prAplicar(false)">Solo guardar ${c.length===1?'el precio':'los precios'}</button>
+    <button type="button" class="btn btn-primary" id="pr-dlg-ok" onclick="_prAplicar(true)"></button></div>`);
+  _prDlgCuenta();
+}
+function _prDlgSel(){ return [...document.querySelectorAll('#mx-dlg-precios input[data-i]:checked')].map(c=>_prAfect[+c.dataset.i]); }
+function _prDlgCuenta(){
+  const n=_prDlgSel().length, b=document.getElementById('pr-dlg-ok'); if(!b) return;
+  b.textContent=n?`Actualizar ${n} alumno${n===1?'':'s'}`:'Guardar sin actualizar';
+}
+async function _prAplicar(conAlumnos){
+  const sel=conAlumnos?_prDlgSel():[];
+  _mxDlgCerrar('mx-dlg-precios');
+  const nuevo={...miPerfil};
+  _PR_PLANES.forEach(k=>{ if(_prBorrador && k in _prBorrador){ const n=_montoNum(_prBorrador[k]); nuevo[PRECIO_CLAVES[k]]=n==null?'':String(n); } });
+  const btn=document.getElementById('pr-guardar'); if(btn) btn.disabled=true;
+  try{ await guardarMiPerfil(nuevo); }
+  catch(e){ console.warn('Precios:',e); toast('No se pudieron guardar los precios'); if(btn) btn.disabled=false; return; }
+  _prBorrador=null;
+  let ok=0;
+  for(const x of sel){
+    const a=alumnos.find(y=>y.id===x.id); if(!a) continue;
+    a.monto=String(x.nuevo);
+    try{ await guardarFilaAlumno(a); ok++; }
+    catch(e){ console.warn('Precio de',a.id,e); break; }   // la falla relee la planilla (_trasFalloEscritura)
+  }
+  if(sel.length && ok<sel.length) toast(`Precios guardados · se actualizaron ${ok} de ${sel.length} alumnos`);
+  else toast(ok?`Precios guardados · ${ok} alumno${ok===1?'':'s'} actualizado${ok===1?'':'s'} ✓`:'Precios guardados ✓');
+  renderPrecios();
+  if(ok){ renderTablaAlumnos(); renderDashboard(); }
+}
+async function _prPasarLista(id,btn){
+  const a=alumnos.find(x=>x.id===id); if(!a) return;
+  const p=_planDe(a), l=p?_precioLista(p):null; if(l==null) return;
+  if(!confirm(`¿${a.nombre} pasa a pagar ${_fmtPesos(l)}, el precio de lista ${_prEtq(p)}?\n\nVale desde su próximo pago.`)) return;
+  if(btn) btn.disabled=true;
+  const antes=a.monto;
+  a.monto=String(l);
+  try{ await guardarFilaAlumno(a); toast(`${a.nombre}: ahora paga ${_fmtPesos(l)} ✓`); }
+  catch(e){ a.monto=antes; toast('No se pudo guardar'); }
+  renderPrecios();
 }
 
 // ── VENCIMIENTOS (handoff-vencimientos-cobros.md) ──
@@ -6602,11 +7032,17 @@ function _nutriCobroHtml(mk,a){
 
 // ── MODAL ──
 function cerrarModal(id){document.getElementById(id).classList.remove('open')}
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+// Tocar afuera cierra solo las ventanas informativas: las de carga se cierran con sus botones (1.30)
+const _OVERLAY_FORM=['modal-alumno','modal-gasto','modal-agenda-quick','modal-mi-perfil'];
+document.querySelectorAll('.overlay').forEach(o=>{ if(!_OVERLAY_FORM.includes(o.id)) o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}); });
 function toggleDia(el){
   el.classList.toggle('checked');
   const horariosActuales=getDiaHorarios();
   renderDiaHorarios(horariosActuales);
+  // Las veces por semana salen de los días marcados (se pueden cambiar a mano)
+  const n=document.querySelectorAll('#a-dias-check .dia-check-label.checked').length;
+  if(n>=1 && n<=5){ const antes=_maPlanActual(); document.getElementById('a-frecuencia').value=String(n); _maAutoMonto(antes); }
+  _maRender();
 }
 function renderDiaHorarios(horariosPorDia={}){
   const lista=document.getElementById('dia-horario-lista');
@@ -6654,7 +7090,8 @@ function stringToHorariosPorDia(str){
 // Se guarda en la pestaña "Perfil" del Sheet como pares Clave/Valor (A=clave,
 // B=valor); si la pestaña no existe se crea sola la primera vez que se guarda.
 // No toca Alumnos/Cobros/Asistencias: mi perfil no cuenta como alumno en ningún lado.
-const PERFIL_CAMPOS=['nombre','titulo','telefono','instagram','zona','alias','bio','fechaNac','estatura','pesoInicial','pesoActual','dias','horario','fuerzaUrl','mapeoUrl','nutriUrl'];
+const PERFIL_CAMPOS=['nombre','titulo','telefono','instagram','zona','alias','bio','fechaNac','estatura','pesoInicial','pesoActual','dias','horario','fuerzaUrl','mapeoUrl','nutriUrl',
+  'precio1','precio2','precio3','precio4','precio5','precioOnline'];   // precios de lista: Cobros → Precios (1.30)
 function _perfilDesdeFilas(rows){
   const o={};
   (rows||[]).forEach(r=>{ const k=(r[0]||'').trim(); if(PERFIL_CAMPOS.includes(k)) o[k]=r[1]==null?'':String(r[1]); });
@@ -6795,7 +7232,7 @@ async function guardarModalMiPerfil(){
   const v=k=>(document.getElementById('yo-'+k).value||'').trim();
   const dias=[...document.querySelectorAll('#yo-dias-check .dia-check-label.checked')].map(l=>l.dataset.dia);
   const hora=v('horario').replace(/\|/g,'');
-  const nuevo={};
+  const nuevo={...miPerfil};   // conserva los precios de lista (Cobros → Precios)
   ['nombre','titulo','telefono','instagram','zona','alias','bio','fechaNac','estatura','pesoInicial','pesoActual','fuerzaUrl','mapeoUrl','nutriUrl'].forEach(k=>nuevo[k]=v(k));
   nuevo.dias=dias.join('|');
   nuevo.horario=hora?horariosPorDiaToString(Object.fromEntries(dias.map(d=>[d,hora]))):'';
