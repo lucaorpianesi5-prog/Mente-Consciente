@@ -588,9 +588,48 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .al-nu .i{width:17px;height:17px}
 .al-nu.si{background:var(--verde-ok-bg);border-color:transparent;color:var(--ok)}
 .al-nu b{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--amarillo);color:#1a1a1a;font-size:0.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px}
-.nu-cel{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.75rem;font-weight:600;border-radius:8px;padding:0.25rem 0.55rem;border:1px solid var(--borde);color:var(--texto3);background:transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
-.nu-cel.si{background:var(--verde-ok-bg);border-color:transparent;color:var(--ok)}
-.nu-cel .i{width:14px;height:14px}
+/* ALUMNOS en la compu (v1.29, opción A con Luca): una lista, lo urgente arriba, fila entera abre la ficha */
+#alumnos-sub b{color:var(--texto);font-weight:700}
+#alumnos-sub b.r{color:var(--rojo)} #alumnos-sub b.a{color:var(--amarillo)}
+.al-acc{display:flex;gap:0.5rem;align-items:center}
+.al-buscar{display:flex;align-items:center;gap:0.5rem;height:38px;padding:0 0.9rem;border:1px solid var(--borde);border-radius:19px;background:var(--blanco);width:240px;cursor:text;transition:border-color 0.15s,box-shadow 0.15s}
+.al-buscar:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px color-mix(in srgb,var(--verde) 16%,transparent)}
+.al-buscar .i{width:16px;height:16px;color:var(--suave);flex-shrink:0}
+.al-buscar input{flex:1;min-width:0;border:none;background:transparent;outline:none;color:var(--texto);font-family:inherit;font-size:0.85rem;padding:0}
+.al-nuevo{width:38px;height:38px;border-radius:50%;border:1px solid var(--borde);background:transparent;color:var(--verde);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background 0.15s,color 0.15s,border-color 0.15s}
+.al-nuevo:hover{background:var(--verde);color:var(--sobre-acento);border-color:var(--verde)}
+.al-nuevo .i{width:18px;height:18px}
+.alc{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.alc:empty{display:none}
+.alc-h,.alc-f{display:grid;grid-template-columns:minmax(240px,1.6fr) minmax(170px,1fr) minmax(160px,1fr) 118px;align-items:center;gap:1rem;padding:0 1.1rem}
+.alc-h{font-size:0.66rem;text-transform:uppercase;letter-spacing:0.09em;color:var(--suave);font-weight:600;height:38px;border-bottom:1px solid var(--borde)}
+.alc-f{min-height:60px;border-bottom:1px solid var(--borde);cursor:pointer;transition:background 0.15s}
+.alc-f:hover{background:color-mix(in srgb,var(--verde) 7%,transparent)}
+.alc-f.apagado>*:not(.alc-btns){opacity:0.55}
+.alc-sec{font-size:0.66rem;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;padding:0.7rem 1.1rem 0.45rem;border-bottom:1px solid var(--borde);color:var(--amarillo);background:color-mix(in srgb,var(--amarillo) 6%,transparent)}
+.alc-sec.ok{color:var(--suave);background:color-mix(in srgb,var(--texto) 3%,transparent)}
+.alc-al{display:flex;align-items:center;gap:0.7rem;min-width:0}
+.alc-al>div:last-child{min-width:0}
+.alc-tag{font-size:0.6rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--verde);border:1px solid color-mix(in srgb,var(--verde) 45%,transparent);border-radius:5px;padding:0.05rem 0.35rem;margin-left:0.4rem;vertical-align:1px}
+.alc-sub{font-size:0.74rem;color:var(--suave);margin-top:0.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alc-sub .d{letter-spacing:0.05em;font-weight:600;color:var(--texto3)}
+.alc-sub .hoy{color:var(--verde);font-weight:600}
+.alc-plan{font-size:0.82rem;color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alc-plan.falta{color:var(--suave)}
+.alc-aviso{font-size:0.72rem;color:var(--amarillo);font-weight:600;margin-top:0.15rem;white-space:nowrap}
+.alc-aviso.visto{color:var(--suave);font-weight:500}
+.alc-cuota .al-cuota{display:inline-block;font-size:0.7rem;min-width:0}
+.alc-monto{font-size:0.72rem;color:var(--suave);margin-top:0.2rem}
+.alc-btns{display:flex;gap:0.4rem;justify-content:flex-end;align-items:center}
+.alc-chev{color:var(--suave);opacity:0;transition:opacity 0.15s;display:flex}
+.alc-chev .i{width:16px;height:16px}
+.alc-f:hover .alc-chev{opacity:1}
+.alc-grupo{width:100%;font-size:0.78rem;color:var(--suave);padding:0.8rem 1.1rem;display:flex;gap:0.45rem;align-items:center;background:color-mix(in srgb,var(--texto) 3%,transparent);border:none;cursor:pointer;font-family:inherit;text-align:left}
+.alc-grupo b{color:var(--texto)}
+.alc-grupo .i{width:14px;height:14px;transition:transform 0.15s}
+.alc-grupo.abierto .i{transform:rotate(90deg)}
+.alc-grupo.abierto{border-bottom:1px solid var(--borde)}
+.alc-vacio{text-align:center;color:var(--suave);padding:2rem;font-size:0.88rem}
 /* Cobro de Nutrición en la tarjeta de Cobros → Por mes */
 .nutri-cobro{display:flex;align-items:center;gap:0.5rem;margin-top:0.65rem;padding-top:0.6rem;border-top:1px solid var(--borde);font-size:0.78rem;color:var(--texto2)}
 .nutri-cobro>.i{width:15px;height:15px;color:var(--ok);flex-shrink:0}
@@ -879,8 +918,11 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
   .stats{grid-template-columns:1fr 1fr}
 
   /* ── Alumnos: cards en lugar de tabla ── */
-  #alumnos-table-wrap{display:none}
+  #alumnos-lista{display:none}
   #alumnos-cards{display:flex}
+  .al-buscar{display:contents}
+  .al-buscar .i{display:none}
+  #filtro-alumnos{border:1px solid var(--borde);background:var(--blanco);color:var(--texto)}
   .al-resumen{display:block}
   #page-alumnos .page-header{margin-bottom:1rem}
   #page-alumnos .page-header h2,#page-alumnos .page-header p{display:none}
@@ -1859,21 +1901,16 @@ div.pv-mf.ro{cursor:default}
 
   <!-- ALUMNOS -->
   <div class="page" id="page-alumnos">
-    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap">
-      <div><h2>Alumnos</h2><p>Gestioná tu lista de alumnos activos</p></div>
-      <div style="display:flex;gap:0.75rem;align-items:center">
-        <input type="search" id="filtro-alumnos" placeholder="Buscar alumno..." oninput="renderTablaAlumnos()" autocomplete="off" style="padding:0.5rem 0.85rem;border:1px solid var(--borde);border-radius:5px;font-size:0.85rem;background:var(--blanco);outline:none;width:200px"/>
-        <button class="btn btn-primary" id="btn-nuevo-alumno" onclick="abrirModalAlumno()">+ Nuevo alumno</button>
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+      <div><h2>Alumnos</h2><p id="alumnos-sub">Gestioná tu lista de alumnos activos</p></div>
+      <div class="al-acc">
+        <label class="al-buscar"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="filtro-alumnos" placeholder="Buscar alumno" oninput="renderTablaAlumnos()" autocomplete="off"/></label>
+        <button type="button" class="al-nuevo" id="btn-nuevo-alumno" onclick="abrirModalAlumno()" title="Nuevo alumno" aria-label="Nuevo alumno"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       </div>
     </div>
     <div class="al-filtros" id="alumnos-filtros"></div>
     <div class="al-resumen" id="alumnos-resumen"></div>
-    <div class="table-wrap" id="alumnos-table-wrap">
-      <table>
-        <thead><tr><th>Nombre</th><th>Días</th><th>Frecuencia</th><th>Monto/mes</th><th>Nutrición</th><th>Estado</th><th></th></tr></thead>
-        <tbody id="tabla-alumnos"></tbody>
-      </table>
-    </div>
+    <div id="alumnos-lista" class="alc"></div>
     <div id="alumnos-cards"></div>
   </div>
 
@@ -2298,7 +2335,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.28 · 15/12/2026';
+const VERSION_APP = '1.29 · 15/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -4025,7 +4062,9 @@ function _rcFuerzas(activos){
   const pend=conLink.filter(a=>{ const e=planEntrada(a.id,'fuerza'); return !e || (e.estado!=='ok' && !e.promesa && e.estado!=='error'); });
   if(pend.length && !_rcCargando && accessToken){
     _rcCargando=true;
-    Promise.allSettled(pend.map(a=>planAsegurar(a,'fuerza'))).then(()=>{ _rcCargando=false; if(document.getElementById('page-dashboard').classList.contains('active')) renderResumenCompu(); });
+    Promise.allSettled(pend.map(a=>planAsegurar(a,'fuerza'))).then(()=>{ _rcCargando=false;
+      if(document.getElementById('page-dashboard').classList.contains('active')) renderResumenCompu();
+      else if(document.getElementById('page-alumnos').classList.contains('active') && _esCompu()) renderTablaAlumnos(); });
   }
   const info={};
   conLink.forEach(a=>{
@@ -4273,14 +4312,10 @@ function renderResumenCompu(){
     </div>`;
 }
 let _rcResizeT=0;
-addEventListener('resize',()=>{ clearTimeout(_rcResizeT); _rcResizeT=setTimeout(()=>{ const pg=document.getElementById('page-dashboard'); if(pg&&pg.classList.contains('active')) renderResumenCompu(); },200); });
+addEventListener('resize',()=>{ clearTimeout(_rcResizeT); _rcResizeT=setTimeout(()=>{ const pg=document.getElementById('page-dashboard'); if(pg&&pg.classList.contains('active')) renderResumenCompu();
+  const pa=document.getElementById('page-alumnos'); if(pa&&pa.classList.contains('active')) renderTablaAlumnos(); },200); });
 
 // ── ALUMNOS ──
-function badgeEstado(e){
-  if(e==='activo') return '<span class="badge badge-verde">Activo</span>';
-  if(e==='pausado') return '<span class="badge badge-amarillo">Pausado</span>';
-  return '<span class="badge badge-rojo">Inactivo</span>';
-}
 // Filtro rápido de la lista (celu y compu): todos · entrenan hoy · cuota · pausados/inactivos
 let filtroAlumnosRapido='todos';
 const _DIAS_SEM=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
@@ -4315,7 +4350,8 @@ function _abrirWhatsAppAlumno(ev,id){
   window.open(`https://wa.me/54${a.telefono.replace(/\D/g,'')}`,'_blank');
 }
 function renderTablaAlumnos(){
-  const tbody=document.getElementById('tabla-alumnos');
+  if(_esCompu()){ document.getElementById('alumnos-cards').innerHTML=''; _renderAlumnosCompu(); return; }
+  document.getElementById('alumnos-lista').innerHTML='';
   const cards=document.getElementById('alumnos-cards');
   const filtroEl=document.getElementById('filtro-alumnos');
   const filtro=filtroEl?filtroEl.value.toLowerCase().trim():'';
@@ -4344,21 +4380,11 @@ function renderTablaAlumnos(){
 
   if(!lista.length){
     const msg=filtro?`Sin resultados para "${escaparHTML(filtro)}"`:(alumnos.length?'Nadie en este filtro.':'No hay alumnos. Agregá el primero.');
-    tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--suave);padding:2rem">${msg}</td></tr>`;
     cards.innerHTML=`<p style="text-align:center;color:var(--suave);padding:2rem">${msg}</p>`;
     return;
   }
   // Nutrición (v1.28, sin página aparte): pendientes para PULSO de los que tienen planilla
   if(lista.some(f=>_tieneNutri(f.a))) nutriPrecargar(()=>{ if(document.getElementById('page-alumnos').classList.contains('active') && !_nvAbierta) renderTablaAlumnos(); });
-  tbody.innerHTML=lista.map(({a})=>{ const si=_tieneNutri(a), n=si?nutriPendientes(a.id):0; return `<tr>
-    <td style="font-weight:500">${escaparHTML(a.nombre)}</td>
-    <td style="font-size:0.8rem">${escaparHTML(a.dias.join(', '))}</td>
-    <td>${escaparHTML(a.frecuencia)}x/sem</td>
-    <td style="font-weight:600;color:var(--verde)">$${parseFloat(a.monto||0).toLocaleString('es-AR')}</td>
-    <td><button type="button" class="nu-cel${si?' si':''}" onclick="_alNutri(event,'${a.id}')">${si?`${ic('apple')} Seguimiento${n?` · ${n} para PULSO`:''}`:'+ Sumar'}</button></td>
-    <td>${badgeEstado(a.estado)}</td>
-    <td><button class="btn btn-secondary btn-sm" onclick="verAlumno('${a.id}')">Ver</button></td>
-  </tr>`; }).join('');
   // Celu: una fila compacta por alumno con lo que se mira en el gimnasio —
   // quién entrena hoy (anillo en el avatar), sus días, la próxima sesión,
   // el estado de la cuota y WhatsApp a un toque. El monto queda en Cobros.
@@ -4378,6 +4404,93 @@ function renderTablaAlumnos(){
       </div>
     </div>`;
   }).join('');
+}
+
+// ── Alumnos en la compu (v1.29, opción A elegida por Luca el 15/12) ──
+// Una sola lista: "Para atender" (cuota vencida o por vencer, plan de Fuerza en su última
+// semana sin ✓ Revisado) arriba y el resto abajo; pausados e inactivos plegados al final.
+// Filtros Todos · Presenciales · Online. La fila entera abre la ficha.
+let filtroAlumnosCompu='todos', _alcPausadosAbierto=false;
+function setFiltroAlumnosCompu(f){ filtroAlumnosCompu=f; renderTablaAlumnos(); }
+function _alcTogglePausados(){ _alcPausadosAbierto=!_alcPausadosAbierto; renderTablaAlumnos(); }
+function _alcPlan(a,fz){
+  if(!(a.carpetaDrive||'').trim()) return {html:'<div class="alc-plan falta">Sin link de Fuerza</div>', renovar:false};
+  if(!planParseUrl(a.carpetaDrive)) return {html:'<div class="alc-plan falta">Link de Fuerza no válido</div>', renovar:false};
+  const f=fz.info[a.id];
+  if(!f){
+    const e=planEntrada(a.id,'fuerza');
+    const txt=!e||e.estado==='cargando'?'Leyendo su Fuerza…':e.error==='formato'?'Fuerza con otro formato':'No se pudo leer la Fuerza';
+    return {html:`<div class="alc-plan falta">${txt}</div>`, renovar:false};
+  }
+  const ultima=f.act===f.ult, visto=ultima&&_rcEsRevisado(a.id,'plan',`${_normTxt(f.d.mes)}|ultima`);
+  return {html:`<div class="alc-plan">${escaparHTML(f.d.mes)} · Semana ${f.act}</div>${ultima?`<div class="alc-aviso${visto?' visto':''}">⚑ Última semana${visto?' · revisado':''}</div>`:''}`, renovar:ultima&&!visto};
+}
+function _alcCuota(a,hoy0){
+  const monto=parseFloat(a.monto||0), montoTxt=monto?`$${monto.toLocaleString('es-AR')}/mes`:'Sin monto';
+  let cls='sinFecha', txt='Sin fecha', peso=3;
+  if(a.estado!=='activo'){ cls='pausado'; txt=a.estado==='pausado'?'Pausado':'Inactivo'; }
+  else {
+    const v=calcularVencimiento(a,hoy0);
+    if(v.categoria==='vencido'){ cls='vencido'; txt=`Debe ${v.ciclosAdeudados}`; peso=0; }
+    else if(v.categoria==='vencePronto'){ cls='vencePronto'; peso=1; txt=v.diasParaVencer<=0?'Vence hoy':v.diasParaVencer===1?'Vence mañana':`Vence en ${v.diasParaVencer} días`; }
+    else if(v.categoria==='alDia'){ cls='alDia'; txt='Al día'; }
+  }
+  return {html:`<span class="al-cuota ${cls}">${escaparHTML(txt)}</span><div class="alc-monto">${escaparHTML(montoTxt)}</div>`, peso};
+}
+function _renderAlumnosCompu(){
+  const el=document.getElementById('alumnos-lista'); if(!el) return;
+  const filtro=(document.getElementById('filtro-alumnos')?.value||'').toLowerCase().trim();
+  const hoy0=new Date(); hoy0.setHours(0,0,0,0);
+  const hoyNombre=_DIAS_SEM[hoy0.getDay()];
+  const activos=alumnos.filter(a=>a.estado==='activo');
+  const fz=_rcFuerzas(activos);
+  const filas=alumnos.map(a=>{
+    const cuota=_alcCuota(a,hoy0), plan=a.estado==='activo'?_alcPlan(a,fz):{html:'<div class="alc-plan falta">—</div>',renovar:false};
+    return {a,cuota,plan,urgente:a.estado==='activo'&&(cuota.peso<2||plan.renovar)};
+  });
+  const pasa={todos:()=>true,presenciales:f=>!_esOnline(f.a),online:f=>_esOnline(f.a)};
+  if(!pasa[filtroAlumnosCompu]) filtroAlumnosCompu='todos';
+  const act=filas.filter(f=>f.a.estado==='activo');
+  const cuenta={}; Object.keys(pasa).forEach(k=>cuenta[k]=act.filter(pasa[k]).length);
+  const deben=act.filter(f=>f.cuota.peso<2).length, renovar=act.filter(f=>f.plan.renovar).length;
+  document.getElementById('alumnos-sub').innerHTML=alumnos.length
+    ?`<b>${act.length}</b> activo${act.length===1?'':'s'}${deben?` · <b class="r">${deben}</b> con cuota por cobrar`:''}${renovar?` · <b class="a">${renovar}</b> plan${renovar===1?'':'es'} por renovar`:''}${fz.leyendo?' · leyendo las Fuerzas…':''}`
+    :'Gestioná tu lista de alumnos';
+  const chip=(k,lbl)=>`<button type="button" class="al-filtro${filtroAlumnosCompu===k?' on':''}" onclick="setFiltroAlumnosCompu('${k}')">${lbl}<span class="n">${cuenta[k]}</span></button>`;
+  document.getElementById('alumnos-filtros').innerHTML=act.length?chip('todos','Todos')+chip('presenciales','Presenciales')+(cuenta.online?chip('online','Online'):''):'';
+  if(!alumnos.length){ el.innerHTML='<p class="alc-vacio">No hay alumnos. Agregá el primero con el botón +.</p>'; return; }
+
+  const vis=filas.filter(pasa[filtroAlumnosCompu]).filter(f=>!filtro||f.a.nombre.toLowerCase().includes(filtro));
+  if(!vis.length){ el.innerHTML=`<p class="alc-vacio">${filtro?`Sin resultados para "${escaparHTML(filtro)}"`:'Nadie en este filtro.'}</p>`; return; }
+  const porNombre=(x,y)=>x.a.nombre.localeCompare(y.a.nombre,'es');
+  const urg=vis.filter(f=>f.urgente).sort((x,y)=>(x.cuota.peso-y.cuota.peso)||((x.plan.renovar?0:1)-(y.plan.renovar?0:1))||porNombre(x,y));
+  const resto=vis.filter(f=>f.a.estado==='activo'&&!f.urgente).sort(porNombre);
+  const apag=vis.filter(f=>f.a.estado!=='activo').sort(porNombre);
+  // Nutrición: pendientes para PULSO de los que tienen planilla
+  if(vis.some(f=>_tieneNutri(f.a))) nutriPrecargar(()=>{ if(document.getElementById('page-alumnos').classList.contains('active') && !_nvAbierta) renderTablaAlumnos(); });
+
+  const fila=({a,cuota,plan})=>{
+    const ini=a.nombre.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?';
+    const online=_esOnline(a), hoy=a.estado==='activo'&&a.dias.includes(hoyNombre);
+    const prox=a.estado==='activo'?_proximaSesionCorta(a):null;
+    const letras=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].filter(d=>a.dias.includes(d)).map(d=>_LETRA_DIA[d]).join(' ');
+    const sub=online?'Online · sin días fijos':letras?`<span class="d">${escaparHTML(letras)}</span>${prox?` · <span class="${prox.hoy?'hoy':''}">${escaparHTML(prox.txt)}</span>`:''}`:'Sin días cargados';
+    const si=_tieneNutri(a), n=si?nutriPendientes(a.id):0;
+    return `<div class="alc-f${a.estado!=='activo'?' apagado':''}" onclick="verAlumno('${a.id}')" role="button" title="Abrir la ficha de ${escaparHTML(a.nombre)}">
+      <div class="alc-al"><div class="al-av${hoy?' hoy':''}">${escaparHTML(ini)}</div><div><div class="al-nombre">${escaparHTML(a.nombre)}${online?'<span class="alc-tag">Online</span>':''}</div><div class="alc-sub">${sub}</div></div></div>
+      <div>${plan.html}</div>
+      <div class="alc-cuota">${cuota.html}</div>
+      <div class="alc-btns">
+        <button type="button" class="al-nu${si?' si':''}" title="${si?'Nutrición: seguimiento':'Sumar Nutrición'}" aria-label="${si?'Nutrición: seguimiento':'Sumar Nutrición'}" onclick="_alNutri(event,'${a.id}')">${ic('apple')}${n?`<b>${n}</b>`:''}</button>
+        ${a.telefono?`<button type="button" class="al-wa" title="WhatsApp" aria-label="WhatsApp" onclick="_abrirWhatsAppAlumno(event,'${a.id}')">${ic('wa')}</button>`:'<span class="al-wa-vacio"></span>'}
+        <span class="alc-chev">${ic('chev')}</span>
+      </div></div>`;
+  };
+  const abierto=_alcPausadosAbierto||!!filtro;
+  el.innerHTML=`<div class="alc-h"><span>Alumno</span><span>Plan de Fuerza</span><span>Cuota</span><span></span></div>`
+    +(urg.length?`<div class="alc-sec">Para atender · ${urg.length}</div>${urg.map(fila).join('')}`:'')
+    +(resto.length?`<div class="alc-sec ok">${urg.length?'Sin pendientes':'Todo en orden'} · ${resto.length}</div>${resto.map(fila).join('')}`:'')
+    +(apag.length?`<button type="button" class="alc-grupo${abierto?' abierto':''}" onclick="_alcTogglePausados()">${ic('chev')}<b>Pausados e inactivos</b> · ${apag.length}</button>${abierto?apag.map(fila).join(''):''}`:'');
 }
 
 // Nutrición (v1.28): hace Nutrición si está tildado o tiene su planilla cargada
