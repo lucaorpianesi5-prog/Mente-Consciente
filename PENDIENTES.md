@@ -15,7 +15,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 ## Alumnos (1.29) y ventana del alumno + Precios (1.30, 15/12)
 - Que Luca cargue sus precios en Cobros → Precios y pruebe la ventana del alumno (que diga App 1.30). Probado solo con datos de prueba, no con la planilla real.
-- Siguiente paso acordado: **la versión del celu** de la lista de Alumnos.
+- Alumnos en el celu (1.31): que Luca lo pruebe con sus datos (que diga App 1.31).
 
 ## Abierto tras la 1.19 (14/12)
 - Que Luca pruebe en el celu: Plan del día (suyo y de un alumno), la ficha nueva y el Seguimiento. Mirar que los títulos fijos del Mapeo se vean bien en iPhone.
