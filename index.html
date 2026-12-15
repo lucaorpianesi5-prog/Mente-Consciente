@@ -696,7 +696,6 @@ button.yo-dato.destacado .i{color:var(--pd-verde)}
 .resumen-mini-item{display:flex;flex-direction:column;gap:0.2rem}
 .resumen-mini-label{font-size:0.7rem;color:var(--suave);display:flex;align-items:center;gap:0.35rem}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
-.dot-bono{background:var(--marron)}
 .dot-pendiente{background:var(--amarillo)}
 .resumen-mini-val{font-size:0.95rem;font-weight:700}
 
@@ -784,10 +783,7 @@ button.yo-dato.destacado .i{color:var(--pd-verde)}
 .cobro-card .cobro-monto{font-size:0.9rem;font-weight:700;color:var(--texto);min-width:70px;text-align:right}
 
 .bono-toggle{display:flex;align-items:center;gap:0.5rem;margin-top:0.65rem;padding-top:0.6rem;border-top:1px solid var(--borde)}
-.bono-chip{font-size:0.7rem;color:var(--marron);background:color-mix(in srgb,var(--marron) 10%,transparent);padding:0.28rem 0.65rem;border-radius:20px;font-weight:600;display:inline-flex;align-items:center;gap:0.3rem;cursor:pointer;border:none;font-family:inherit;white-space:nowrap}
 .bono-existente{font-size:0.72rem;color:var(--marron);font-weight:600;display:flex;align-items:center;gap:0.35rem;white-space:nowrap}
-.bono-input-wrap{display:none;align-items:center;gap:0.4rem}
-.bono-input-wrap input{width:90px;padding:0.32rem 0.5rem;border:1px solid var(--borde);border-radius:4px;font-size:0.8rem;background:var(--bg);color:var(--texto);font-family:inherit}
 
 .fin-card{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;padding:1.1rem 1.15rem}
 .fin-card .barra{margin-bottom:0.9rem}
@@ -954,8 +950,7 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
   .cobro-right{flex-direction:column;align-items:flex-end;gap:0.4rem}
   .cobro-card .cobro-monto{font-size:1rem}
   .bono-toggle{justify-content:space-between}
-  .bono-input-wrap{flex:1;justify-content:flex-end}
-
+  
   /* ── Forms ── */
   .form-grid{grid-template-columns:minmax(0,1fr)}
   .solo-compu{display:none}
@@ -2120,7 +2115,7 @@ div.pv-mf.ro{cursor:default}
     <div class="table-wrap fin-tabla-desk" style="margin-top:1rem">
           <div class="table-header"><h3>Resumen mensual</h3></div>
           <table>
-            <thead><tr><th>Mes</th><th>Cuotas</th><th>Bonos</th><th>Nutri</th><th>Ingresos</th><th>Gastos</th><th>Neto</th></tr></thead>
+            <thead><tr><th>Mes</th><th>Cuotas</th><th class="fin-col-bono">Bonos</th><th>Nutri</th><th>Ingresos</th><th>Gastos</th><th>Neto</th></tr></thead>
             <tbody id="fin-tabla"></tbody>
           </table>
         </div>
@@ -2496,7 +2491,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.25 · 15/12/2026';
+const VERSION_APP = '1.26 · 15/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3998,7 +3993,8 @@ function _alumnoAFila(a){
 // tantas filas vacías como se borraron, para que la grilla no se achique (los _WRITE
 // de sheetsReplaceRange necesitan ese alto). Los Cobros (y NutricionCobros) quedan:
 // son plata que entró y Finanzas los sigue contando.
-const _PESTANAS_DEL_ALUMNO=['Alumnos','Asistencias','Seguimiento','Listos'];
+// Pestañas donde la columna A es el id del alumno: al eliminarlo se borran sus filas (Cobros no: Finanzas no cambia).
+const _PESTANAS_DEL_ALUMNO=['Alumnos','Asistencias','Seguimiento','Listos','PlanDia','Revisados','RirPortal'];
 async function eliminarAlumno(id){
   const a=alumnos.find(x=>x.id===id); if(!a) return;
   if(!_escrituraPermitida()) return;
@@ -4029,6 +4025,7 @@ async function eliminarAlumno(id){
     alumnos=alumnos.filter(x=>x.id!==id);
     asistencias=asistencias.filter(r=>r[0]!==id);
     delete seguimiento[id]; delete planListos[id]; delete planDia[id]; delete _alumnoBase[id];
+    revisados=revisados.filter(r=>r[0]!==id);
     _cacheGuardar();
     let calOk=true;
     try{ await eliminarEventosAlumno(id); }
@@ -4114,8 +4111,8 @@ async function agregarEntradaSeguimiento(alumnoId, texto, fechaISO, chips=[], or
 
 // Actualiza (o agrega) solo la fila de este mes+alumno, en vez de reescribir
 // todo Cobros — lookup server-side por las columnas clave, mismo patrón que
-// guardarFilaAlumno. No hay "borrado" real de fila acá: eliminarBono solo
-// vacía sus campos dentro de la misma fila.
+// guardarFilaAlumno. No hay "borrado" real de fila acá: deshacer un pago solo
+// cambia sus campos dentro de la misma fila (el bono viejo, E/F, se conserva).
 async function guardarCobroFila(mk, aid){
   const c=cobros[mk][aid];
   // Congela el monto la primera vez que este mes+alumno se toca (bono, pagado
@@ -4355,7 +4352,7 @@ function _rcProyecto(){
       <div><small>Inversión recuperada</small><b>${recup==null?'—':Math.min(recup,999)+'%'}</b><em>${recup==null?'':falta>0?`faltan ${_$(falta)}`:`✓ y ${_$(-falta)} de más`}</em></div>
     </div>
     <div class="rc-graf">${meses.map((m,i)=>`<div class="m${i===5?' sel':''}" title="${MES[+m.mkey.slice(5)-1]}: ingresos ${_$(m.ingresos)} · gastos ${_$(m.gastos)}"><div class="bars"><i class="in" style="height:${alto(m.ingresos)}%"></i><i class="ga${m.gastos>tope?' tope':''}" style="height:${alto(m.gastos)}%"></i></div><small>${MES[+m.mkey.slice(5)-1]}</small></div>`).join('')}</div>
-    <div class="rc-ley"><span><i class="in" style="background:var(--verde)"></i>Ingresos (cuotas, bonos y nutrición)</span><span><i style="background:color-mix(in srgb,var(--rojo) 70%,transparent)"></i>Gastos de inversión</span>${cortados.length?`<span style="margin-left:auto">${cortados.join(' · ')}</span>`:''}</div>
+    <div class="rc-ley"><span><i class="in" style="background:var(--verde)"></i>Ingresos (cuotas y nutrición)</span><span><i style="background:color-mix(in srgb,var(--rojo) 70%,transparent)"></i>Gastos de inversión</span>${cortados.length?`<span style="margin-left:auto">${cortados.join(' · ')}</span>`:''}</div>
   </div>`;
 }
 
@@ -5668,7 +5665,7 @@ function renderFinanzas(){
     </div>
     <div class="fin-filas">
       ${fila('Cuotas',m.cuotas?_$(m.cuotas):'—')}
-      ${fila('Bonos',m.bonos?_$(m.bonos):'—')}
+      ${m.bonos?fila('Bonos',_$(m.bonos)):''}
       ${fila('Nutrición',m.nutri?_$(m.nutri):'—')}
       ${fila('Ingresos',_$(m.ingresos),'fuerte ing')}
       ${fila('Gastos',m.gastos?'−'+_$(m.gastos):'—','fuerte gas')}
@@ -5703,10 +5700,14 @@ function renderFinanzas(){
 
   // ── Tabla anual (solo compu) ──
   const celda=v=>v?_$(v):'—';
+  // Bonos: columna solo en los años que tuvieron (ya no se cargan)
+  const conBonos=T.bonos>0;
+  document.querySelectorAll('.fin-col-bono').forEach(th=>th.style.display=conBonos?'':'none');
+  const tdBono=v=>conBonos?`<td>${celda(v)}</td>`:'';
   document.getElementById('fin-tabla').innerHTML=meses.map((x,i)=>`<tr class="${x.mkey===mk?'actual':''}">
-      <td>${MESES[i]}</td><td>${celda(x.cuotas)}</td><td>${celda(x.bonos)}</td><td>${celda(x.nutri)}</td>
+      <td>${MESES[i]}</td><td>${celda(x.cuotas)}</td>${tdBono(x.bonos)}<td>${celda(x.nutri)}</td>
       <td class="cell-verde">${celda(x.ingresos)}</td><td class="cell-rojo">${celda(x.gastos)}</td><td>${x.neto?_$firmado(x.neto):'—'}</td>
-    </tr>`).join('')+`<tr class="total"><td>Total ${anio}</td><td>${_$(T.cuotas)}</td><td>${_$(T.bonos)}</td><td>${_$(T.nutri)}</td><td>${_$(T.ingresos)}</td><td>${_$(T.gastos)}</td><td>${_$firmado(neto)}</td></tr>`;
+    </tr>`).join('')+`<tr class="total"><td>Total ${anio}</td><td>${_$(T.cuotas)}</td>${conBonos?`<td>${_$(T.bonos)}</td>`:''}<td>${_$(T.nutri)}</td><td>${_$(T.ingresos)}</td><td>${_$(T.gastos)}</td><td>${_$firmado(neto)}</td></tr>`;
 
   // ── Gastos del año, agrupados por mes ──
   const gastosAnio=gastos.filter(g=>g.fecha&&g.fecha.startsWith(String(anio))).sort((a,b)=>b.fecha.localeCompare(a.fecha));
@@ -6732,7 +6733,7 @@ function renderCobros(){
   const lista=document.getElementById('cobros-lista');
   if(!activos.length){lista.innerHTML='<p style="color:var(--suave)">No hay alumnos activos.</p>';return;}
 
-  let totalCuotas=0, totalBonos=0, totalEsperado=0;
+  let totalCuotas=0, totalEsperado=0;
   const pendientes=[], pagados=[];
   activos.forEach(a=>{
     const c=(cobros[mk]&&cobros[mk][a.id])||{estado:'pendiente',fecha:'',bono:'',fechaBono:''};
@@ -6740,29 +6741,17 @@ function renderCobros(){
     if(c.estado==='pagado') totalCuotas+=montoCobro(a,c);
     (c.estado==='pagado'?pagados:pendientes).push({a,c});
   });
-  // Bonos: cuentan apenas se cargan, sin importar si el alumno sigue activo
-  // o si el mes está pagado/pendiente (decisión de Luca: el bono ya ingresó).
-  // Con "Todos los alumnos" cuentan todos por igual (comportamiento de siempre);
-  // si se filtra a un alumno puntual, se acotan solo a ese id.
-  Object.entries(cobros[mk]||{}).forEach(([aid,c])=>{
-    if(selAlumno.value && aid!==selAlumno.value) return;
-    if(c.bono) totalBonos+=parseFloat(c.bono||0);
-  });
   const pct=totalEsperado>0?Math.min(100,Math.round((totalCuotas/totalEsperado)*100)):0;
   const iconoReloj='<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   const iconoCheck='<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>';
 
   function tarjetaCobro({a,c}){
     const esPagado=c.estado==='pagado';
+    // Bonos: ya no se cargan (decisión de Luca, 15/12). Los registrados antes se ven, solo lectura,
+    // y siguen sumando en Finanzas (getIngresosMes, totalCobradoHistorico).
     const bonoHtml=c.bono
-      ?`<span class="bono-existente"><svg class="i s"><use href="#i-gift"/></svg> $${parseFloat(c.bono).toLocaleString('es-AR')} · ${c.fechaBono||''}</span>
-        <button class="btn btn-secondary btn-sm" data-bono="${escaparHTML(String(c.bono))}" onclick="editarBono('${mk}','${a.id}',this.dataset.bono)">Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="eliminarBono('${mk}','${a.id}')">×</button>`
-      :`<span class="bono-chip" onclick="toggleBono(this)">+ Agregar bono</span>
-        <div class="bono-input-wrap">
-          <input type="number" id="bono-${a.id}" placeholder="Monto"/>
-          <button class="btn btn-primary btn-sm" onclick="registrarBono('${mk}','${a.id}')">Registrar</button>
-        </div>`;
+      ?`<span class="bono-existente"><svg class="i s"><use href="#i-gift"/></svg> Bono $${(parseFloat(c.bono)||0).toLocaleString('es-AR')}${c.fechaBono?' · '+escaparHTML(c.fechaBono):''}</span>`
+      :'';
     return `<div class="cobro-card">
       <div class="cobro-main">
         <div class="cobro-avatar${esPagado?'':' pendiente'}">${escaparHTML(a.nombre.charAt(0).toUpperCase())}</div>
@@ -6777,7 +6766,7 @@ function renderCobros(){
             :`<button class="btn btn-primary btn-sm" onclick="marcarPagado('${mk}','${a.id}')">Marcar pagado</button>`}
         </div>
       </div>
-      <div class="bono-toggle">${bonoHtml}</div>
+      ${bonoHtml?`<div class="bono-toggle">${bonoHtml}</div>`:''}
     </div>`;
   }
 
@@ -6788,7 +6777,6 @@ function renderCobros(){
         <div class="barra"><div class="barra-fill" style="width:${pct}%"></div></div>
       </div>
       <div class="resumen-mini">
-        <div class="resumen-mini-item"><span class="resumen-mini-label"><span class="dot dot-bono"></span>Bonos</span><span class="resumen-mini-val">$${totalBonos.toLocaleString('es-AR')}</span></div>
         <div class="resumen-mini-item"><span class="resumen-mini-label"><span class="dot dot-pendiente"></span>Pendiente</span><span class="resumen-mini-val">$${(totalEsperado-totalCuotas).toLocaleString('es-AR')}</span></div>
       </div>
     </div>
@@ -6803,60 +6791,6 @@ function renderCobros(){
       </div>
     </div>
   `;
-}
-
-function toggleBono(el){
-  const wrap=el.closest('.bono-toggle');
-  const input=wrap?wrap.querySelector('.bono-input-wrap'):null;
-  if(!input) return;
-  input.style.display=input.style.display==='flex'?'none':'flex';
-}
-
-
-async function registrarBono(mk,id){
-  const input=document.getElementById(`bono-${id}`);
-  const monto=input?input.value.trim():'';
-  if(isNaN(monto)||monto===''||parseFloat(monto)<=0){toast('Ingresá un monto válido mayor a cero');return;}
-  if(!cobros[mk]) cobros[mk]={};
-  if(!cobros[mk][id]) cobros[mk][id]={estado:'pendiente',fecha:''};
-  cobros[mk][id].bono=monto;
-  cobros[mk][id].fechaBono=new Date().toLocaleDateString('es-AR');
-  try{
-    await guardarCobroFila(mk, id);
-    toast('Bono registrado ✓');
-    renderCobros();renderDashboard();
-  }catch(e){
-    toast('Error al guardar el bono');
-  }
-}
-
-async function editarBono(mk,id,valorActual){
-  const nuevo=prompt('Nuevo monto del bono:',valorActual);
-  // SEG-03: rechazar cancelación, no numérico y negativos
-  if(nuevo===null) return;
-  if(isNaN(nuevo)||nuevo.trim()===''||parseFloat(nuevo)<=0){toast('Ingresá un monto válido mayor a cero');return;}
-  cobros[mk][id].bono=nuevo;
-  cobros[mk][id].fechaBono=new Date().toLocaleDateString('es-AR');
-  try{
-    await guardarCobroFila(mk, id);
-    toast('Bono actualizado ✓');
-    renderCobros();renderDashboard();
-  }catch(e){
-    toast('Error al actualizar el bono');
-  }
-}
-
-async function eliminarBono(mk,id){
-  if(!confirm('¿Eliminar el bono registrado?')) return;
-  cobros[mk][id].bono='';
-  cobros[mk][id].fechaBono='';
-  try{
-    await guardarCobroFila(mk, id);
-    toast('Bono eliminado');
-    renderCobros();renderDashboard();
-  }catch(e){
-    toast('Error al eliminar el bono');
-  }
 }
 
 // ── MODAL ──
