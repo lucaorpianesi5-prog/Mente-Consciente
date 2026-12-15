@@ -2491,7 +2491,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.26 · 15/12/2026';
+const VERSION_APP = '1.27 · 15/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3619,7 +3619,7 @@ function arrancarEntrenador(){
   // Al pasar a segundo plano se guarda la copia con los cambios de esta sesión.
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='hidden'){ if(datosFrescos) _cacheGuardar(); }
-    else actualizarBarraSesion();
+    else { actualizarBarraSesion(); _autoActualizar(AUTO_AL_VOLVER_MS); }
   });
   window.addEventListener('online',()=>{
     actualizarBarraSesion();
@@ -3627,6 +3627,8 @@ function arrancarEntrenador(){
   });
   window.addEventListener('offline',actualizarBarraSesion);
   setInterval(actualizarBarraSesion,30000);
+  // Cada 30 s se fija si ya pasaron 5 min (así, si Luca estaba en medio de algo, no espera otros 5)
+  setInterval(()=>_autoActualizar(AUTO_CADA_MS),30000);
 }
 
 // Las llamadas a la API ya NO renuevan el token solas: abrir la ventana de
@@ -3635,9 +3637,50 @@ function arrancarEntrenador(){
 // con el toast de error de siempre (se repite después de reconectar).
 async function fetchConRenovacion(url, opciones={}){
   actualizarBarraSesion();
-  const r=await fetch(url, opciones);
+  const escribe=!!(opciones.method && opciones.method!=='GET');
+  if(escribe){ _escrEnCurso++; _escrGen++; }
+  let r;
+  try{ r=await fetch(url, opciones); }
+  finally{ if(escribe) _escrEnCurso--; }
   if(r.status===401){ _authInvalidar(); actualizarBarraSesion(); }
   return r;
+}
+
+// ── ACTUALIZACIÓN AUTOMÁTICA (v1.27) ──
+// Lo que marcan los alumnos desde el portal (Terminé el día, entrevista…) aparece solo:
+// al volver a la app si lo último tiene más de 2 min, y cada 5 min con la app en pantalla.
+// En silencio y sin cambiar de pantalla. No lee si Luca tiene algo abierto a medio hacer
+// o se está guardando algo; si se guardó algo mientras leía, relee apenas termina.
+const AUTO_CADA_MS=5*60*1000, AUTO_AL_VOLVER_MS=2*60*1000;
+let _ultimaLectura=0;     // última vez que cargarDatos() leyó todo bien
+let _escrEnCurso=0, _escrGen=0;   // escrituras en vuelo / contador de escrituras empezadas
+function _autoOcupado(){
+  if(_actualizando || _escrEnCurso>0) return true;
+  if(document.querySelector('.overlay.open')) return true;                 // alumno, gasto, nutrición, agenda…
+  if(document.getElementById('cv-capa')) return true;                      // correr vencimiento
+  if(document.body.classList.contains('fc-abierta')) return true;          // hoja Datos de la ficha
+  for(const id of ['plan-vista','nutri-vista']){                            // visor de Fuerza/Mapeo y Nutrición (tienen su propia relectura)
+    const v=document.getElementById(id); if(v && v.style.display && v.style.display!=='none') return true;
+  }
+  const act=document.activeElement;
+  if(act && (/^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName) || act.isContentEditable)) return true;
+  if(typeof _pdPend!=='undefined' && Object.values(_pdPend).some(Boolean)) return true;   // plan del día sin guardar
+  return false;
+}
+async function _autoActualizar(minMs){
+  if(document.visibilityState!=='visible' || navigator.onLine===false) return;
+  if(!accessToken || tokenExp<=Date.now()) return;
+  if(document.getElementById('app').style.display!=='block') return;
+  if(Date.now()-_ultimaLectura<minMs || _autoOcupado()) return;
+  for(let i=0;i<3;i++){
+    const gen=_escrGen;
+    await cargarDatos({silencioso:true});
+    if(_escrGen===gen) return;
+    // Se guardó algo mientras leía: lo leído puede no tenerlo. Esperar a que termine y releer.
+    _ultimaLectura=0;
+    for(let t=0;t<40 && _escrEnCurso>0;t++) await new Promise(ok=>setTimeout(ok,250));
+    if(_escrEnCurso>0) return;   // la próxima vuelta (30 s) lo intenta de nuevo
+  }
 }
 
 // Chequeo único por tipo de escritura (Sheets y Calendar): mientras se está
@@ -3932,6 +3975,7 @@ async function cargarDatos(opts){
       toast(_faltanPermisos ? 'Faltan permisos de Google: tocá "Dar permisos" arriba y tildá todas las casillas' : habiaDatos ? 'No se pudo actualizar. Mostrando los últimos datos guardados' : 'No se pudieron cargar los datos. Tocá Sincronizar para reintentar');
     } else {
       datosFrescos=true;
+      _ultimaLectura=Date.now();
       _cacheGuardar();
       if(!silencioso) toast('Datos sincronizados ✓');
       planPrecargarHoy();   // Fuerza de los alumnos de hoy, en segundo plano
