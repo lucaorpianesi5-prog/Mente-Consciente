@@ -78,9 +78,9 @@ async function abrirEntrenador(page, datos = {}) {
     alumnos = (d.alumnos || []).map(a => ({ dias: [], horario: '', frecuencia: '2', monto: '0', estado: 'activo', objetivos: '', notas: '', ...a }));
     _alumnoBaseTomar();
     cobros = d.cobros || {}; asistencias = d.asistencias || []; gastos = d.gastos || [];
-    clientesNutri = d.clientesNutri || []; cobrosNutri = d.cobrosNutri || {};
+    cobrosNutri = d.cobrosNutri || {};
     miPerfil = d.miPerfil || { nombre: 'Luca' };
-    try { initFinAnios(); initMeses(); initNutriMeses(); } catch (e) {}
+    try { initFinAnios(); initMeses(); } catch (e) {}
     _renderPaginaActual();
   }, datos);
 }
@@ -118,7 +118,7 @@ if (require.main === module) {
     const errores = []; page.on('pageerror', e => errores.push(e.message));
     await simularSheets(page);
     await abrirEntrenador(page, { alumnos: [{ id: 'a1', nombre: 'Alumna Prueba', dias: ['Lunes'], horario: 'Lunes:18:00', diaPago: '5' }] });
-    for (const p of ['dashboard', 'agenda', 'alumnos', 'nutricion', 'cobros', 'finanzas', 'yo']) {
+    for (const p of ['dashboard', 'agenda', 'alumnos', 'cobros', 'finanzas', 'yo']) {
       await page.evaluate(p => showPage(p), p); await page.waitForTimeout(150);
     }
     await page.evaluate(() => verAlumno('a1')); await page.waitForTimeout(150);

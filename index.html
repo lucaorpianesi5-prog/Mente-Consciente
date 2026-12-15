@@ -145,7 +145,6 @@ html{-webkit-tap-highlight-color:transparent}
    el contenido y la barra lateral sticky bajan su alto para no quedar tapados. */
 /* Login único */
 .gsi-btn{min-height:44px;display:flex;justify-content:center}
-.login-cargando{font-size:0.85rem;color:var(--suave)}
 #login-screen .login-sub{font-size:0.74rem;color:var(--texto3)}
 .login-aviso{max-width:300px;font-size:0.82rem;line-height:1.5;color:var(--amarillo);background:var(--amarillo-bg);border:1px solid color-mix(in srgb,var(--amarillo) 30%,transparent);border-radius:10px;padding:0.75rem 0.9rem;text-align:center}
 /* Campo Email del modal de alumno */
@@ -210,10 +209,6 @@ main{padding:2rem;overflow-y:auto;background:var(--bg)}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
-.stat{background:var(--blanco);border:1px solid var(--borde);border-radius:8px;padding:1.25rem;display:flex;flex-direction:column;gap:0.3rem}
-.stat-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--suave)}
-.stat-val{font-size:1.75rem;font-weight:700;color:var(--verde)}
-.stat-sub{font-size:0.75rem;color:var(--suave)}
 
 /* BOTONES */
 .btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.55rem 1.1rem;border-radius:5px;font-size:0.82rem;font-weight:500;cursor:pointer;border:none;transition:all 0.2s;font-family:inherit}
@@ -260,7 +255,6 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .rc-btn{border:1px solid var(--borde);background:var(--blanco);color:var(--texto);border-radius:8px;padding:0.35rem 0.65rem;font:inherit;font-size:0.78rem;cursor:pointer;white-space:nowrap}
 .rc-btn:hover{border-color:var(--verde)}
 .rc-btn.v{background:var(--verde);color:var(--sobre-acento);border-color:transparent;font-weight:600}
-.rc-ok{color:var(--verde);font-weight:700;font-size:0.8rem;white-space:nowrap}
 .rc-turno.toca{cursor:pointer;transition:filter .15s}
 .rc-turno.toca:hover{filter:brightness(1.08)}
 .rc-turno.toca:active{filter:brightness(1.15)}
@@ -328,7 +322,6 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
   .rc-acc{gap:0.35rem}
   .rc-card h3{flex-wrap:wrap}
   .rc-btn{padding:0.42rem 0.6rem;font-size:0.76rem;text-align:center}
-  .rc-ok{font-size:0.74rem;text-align:center}
   .rc-item{padding:0.55rem 0.6rem}
   .rc-item b{font-size:0.82rem}
   .rc-nums{gap:0.4rem}
@@ -456,51 +449,30 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .pd-header-main{background:var(--pd-card);border:0.5px solid var(--pd-border2);border-radius:10px;padding:1.25rem}
 .pd-avatar{width:52px;height:52px;border-radius:50%;background:var(--pd-verde-dim);border:1.5px solid var(--pd-verde);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:var(--pd-verde);flex-shrink:0}
 .pd-nombre{font-size:1.3rem;font-weight:700;color:var(--pd-text)}
-.pd-dias{font-size:0.78rem;color:var(--pd-text2);margin-top:0.2rem}
 .pd-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem}
 .pd-btn{padding:0.4rem 0.9rem;border-radius:6px;font-size:0.78rem;cursor:pointer;border:0.5px solid;transition:all 0.2s;font-family:inherit}
 .pd-btn-primary{background:var(--pd-verde);color:var(--pd-sobre-acento);border-color:var(--pd-verde);font-weight:600}
 .pd-btn-primary:hover{background:var(--pd-acento-hover)}
 .pd-btn-secondary{background:transparent;color:var(--pd-text2);border-color:var(--pd-border2)}
 .pd-btn-secondary:hover{background:var(--pd-bg3)}
-.pd-btn-danger{background:var(--pd-red-dim);color:var(--pd-red);border-color:color-mix(in srgb,var(--pd-red) 25%,transparent)}
-.pd-btn-wa{background:var(--pd-verde-dim);color:var(--pd-verde);border-color:var(--pd-border2)}
 
 /* CARDS */
 .pd-card{background:var(--pd-card);border:0.5px solid var(--pd-border);border-radius:10px;overflow:hidden}
-.pd-card-header{padding:0.75rem 1rem;border-bottom:0.5px solid var(--pd-border);display:flex;justify-content:space-between;align-items:center}
-.pd-card-title{font-size:0.78rem;font-weight:600;color:var(--pd-text);letter-spacing:0.03em}
-.pd-card-sub{font-size:0.68rem;color:var(--pd-text3)}
-.pd-card-body{padding:1rem}
 
 /* INPUTS */
 .pd-input{width:100%;background:var(--pd-bg3);border:0.5px solid var(--pd-border2);border-radius:6px;padding:0.5rem 0.65rem;color:var(--pd-text);font-size:0.85rem;font-family:inherit;outline:none;height:36px}
 .pd-input:focus{border-color:var(--pd-verde)}
-.pd-textarea{width:100%;background:var(--pd-bg3);border:0.5px solid var(--pd-border2);border-radius:6px;padding:0.5rem 0.65rem;color:var(--pd-text);font-size:0.85rem;font-family:inherit;outline:none;resize:none;height:72px}
-.pd-textarea:focus{border-color:var(--pd-verde)}
 .pd-textarea::placeholder,.pd-input::placeholder{color:var(--pd-text3)}
 
 /* ENTRADAS */
 
 /* ITEMS LISTA */
-.pd-item{display:flex;align-items:center;gap:0.5rem;padding:0.3rem 0;font-size:0.82rem;color:var(--pd-text)}
-.pd-dot{width:5px;height:5px;border-radius:50%;background:var(--pd-verde);flex-shrink:0}
-.pd-dot.marron{background:var(--pd-crema)}
 .pd-item-acciones{margin-left:auto;display:flex;gap:0.35rem;opacity:0;transition:opacity 0.2s}
 .pd-item:hover .pd-item-acciones{opacity:1}
 
 /* COBROS DARK */
-.pd-cobro-row{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0.6rem;border-radius:6px;background:var(--pd-bg3);margin-bottom:0.35rem}
-.pd-cobro-label{font-size:0.75rem;color:var(--pd-text2)}
-.pd-cobro-pagado{font-size:0.72rem;color:var(--pd-ok);font-weight:600}
-.pd-cobro-pendiente{font-size:0.72rem;color:var(--pd-amber);font-weight:600}
-.pd-cobro-btn{background:var(--pd-verde);color:var(--pd-sobre-acento);border:none;padding:0.2rem 0.55rem;border-radius:4px;font-size:0.68rem;font-weight:600;cursor:pointer}
-.pd-cobro-btn.undo{background:var(--pd-bg);color:var(--pd-text2);border:0.5px solid var(--pd-border2)}
 
 /* BADGE DARK */
-.pd-badge-activo{background:var(--pd-verde-dim);color:var(--pd-verde);border:0.5px solid var(--pd-border2);padding:0.2rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:500}
-.pd-badge-pausado{background:color-mix(in srgb,var(--pd-amber) 12%,transparent);color:var(--pd-amber);border:0.5px solid color-mix(in srgb,var(--pd-amber) 25%,transparent);padding:0.2rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:500}
-.pd-badge-inactivo{background:var(--pd-red-dim);color:var(--pd-red);border:0.5px solid color-mix(in srgb,var(--pd-red) 25%,transparent);padding:0.2rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:500}
 
 /* ── FICHA REDISEÑADA (handoff ficha-alumno-optimizada) — reusa las vars de #perfil-dark de arriba ── */
 .kebab-wrap{position:relative}
@@ -513,23 +485,18 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 
 .pd-nombre{font-family:Georgia,'Times New Roman',serif;font-style:italic}
 
-@keyframes pulso-suave{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
-.pulso{animation:pulso-suave 0.4s ease}
 
 
 /* Vencido (rojo) vs vence pronto (ámbar) — mismo cálculo que el ítem "Cuota" */
 
 
-@keyframes crecer{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
 /* racha + recuperación en una fila: la racha ocupa el ancho y el chip de
    recuperación queda al lado (ambos responden al estado de "hoy") */
 
-.accion-label{font-size:0.66rem;color:var(--pd-text2);font-weight:600}
 
 
 
 /* Chips rápidos de Seguimiento */
-.chips-row{display:flex;gap:0.4rem;margin-bottom:0.6rem;flex-wrap:wrap}
 .chip{padding:0.4rem 0.7rem;border-radius:20px;font-size:0.74rem;font-weight:600;border:1px solid var(--pd-border2);background:var(--pd-bg3);color:var(--pd-text2);cursor:pointer;font-family:inherit}
 .chip.sel{background:var(--pd-verde-dim);color:var(--pd-verde);border-color:var(--pd-verde)}
 .asist-atajo{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;margin-top:0.5rem;padding:0.5rem 0.75rem;border-radius:8px;background:var(--pd-bg3);border:0.5px solid var(--pd-border2);font-size:0.74rem;color:var(--pd-text2)}
@@ -549,8 +516,6 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .item-txt{flex:1;font-size:0.82rem;color:var(--pd-text)}
 .item-txt.done{color:var(--pd-text3);text-decoration:line-through}
 .item-fecha{font-size:0.64rem;color:var(--pd-text3)}
-.item-add{display:flex;gap:0.5rem;margin-top:0.7rem}
-.item-add input{flex:1;background:var(--pd-bg);border:0.5px solid var(--pd-border);border-radius:6px;padding:0.4rem 0.6rem;color:var(--pd-text);font-family:inherit;font-size:0.8rem}
 
 .molestia-badge{font-size:0.62rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:10px;cursor:pointer}
 .molestia-badge.activa{background:color-mix(in srgb,var(--pd-red) 14%,transparent);color:var(--pd-red)}
@@ -583,19 +548,9 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .zona-selector button{font-size:0.68rem;padding:0.32rem 0.6rem;border-radius:8px;border:1px solid var(--pd-border2);background:var(--pd-bg3);color:var(--pd-text2);cursor:pointer;font-family:inherit}
 .zona-selector button.sel{background:color-mix(in srgb,var(--pd-red) 14%,transparent);color:var(--pd-red);border-color:var(--pd-red)}
 
-.pd-card-header.acordeon{cursor:pointer;user-select:none}
-.pd-card-header.acordeon .chevron{margin-left:auto;font-size:0.7rem;color:var(--pd-text2);transition:transform 0.2s}
 .pd-card-header.acordeon.abierto .chevron{transform:rotate(90deg)}
-.pd-card-body-wrap{display:none}
 .pd-card-body-wrap.abierto{display:block}
-.pd-card-preview{font-size:0.7rem;color:var(--pd-text3);padding:0 1rem 0.7rem;margin-top:-0.4rem}
 
-.nav-row{background:var(--pd-card);border:0.5px solid var(--pd-border);border-radius:10px;padding:0.8rem 0.9rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-decoration:none;color:inherit}
-.nav-row:active{background:var(--pd-bg3)}
-.nav-row-left{display:flex;flex-direction:column}
-.nav-row-title{font-size:0.78rem;font-weight:700;color:var(--pd-text)}
-.nav-row-sub{font-size:0.68rem;color:var(--pd-text2);margin-top:0.1rem}
-.nav-row-arrow{color:var(--pd-verde);font-size:0.95rem}
 
 
 @media(min-width:769px){
@@ -620,13 +575,29 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .al-sub .al-prox.hoy{color:var(--verde);font-weight:600}
 .al-sub .al-online{font-weight:600;color:var(--verde)}
 .al-der{display:flex;align-items:center;gap:0.45rem;flex-shrink:0}
-.al-cuota{font-size:0.66rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:20px;white-space:nowrap}
+.al-cuota{font-size:0.66rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:20px;white-space:nowrap;min-width:4rem;text-align:center;box-sizing:border-box}
 .al-cuota.alDia{color:var(--ok);background:var(--verde-ok-bg)}
 .al-cuota.vencePronto{color:var(--amarillo);background:var(--amarillo-bg)}
 .al-cuota.vencido{color:var(--rojo);background:var(--rojo-bg)}
 .al-cuota.sinFecha,.al-cuota.pausado{color:var(--texto3);background:var(--crema)}
 .al-wa{width:34px;height:34px;border-radius:10px;border:1px solid var(--borde);background:transparent;color:var(--verde);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .al-wa .i{width:17px;height:17px}
+.al-wa-vacio{width:34px;flex-shrink:0}   /* sin teléfono: mantiene las columnas alineadas */
+/* Nutrición en la lista de alumnos (v1.28): manzana verde = hace Nutrición (abre el seguimiento), gris = no */
+.al-nu{position:relative;width:34px;height:34px;border-radius:10px;border:1px solid var(--borde);background:transparent;color:var(--texto3);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.al-nu .i{width:17px;height:17px}
+.al-nu.si{background:var(--verde-ok-bg);border-color:transparent;color:var(--ok)}
+.al-nu b{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--amarillo);color:#1a1a1a;font-size:0.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.nu-cel{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.75rem;font-weight:600;border-radius:8px;padding:0.25rem 0.55rem;border:1px solid var(--borde);color:var(--texto3);background:transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
+.nu-cel.si{background:var(--verde-ok-bg);border-color:transparent;color:var(--ok)}
+.nu-cel .i{width:14px;height:14px}
+/* Cobro de Nutrición en la tarjeta de Cobros → Por mes */
+.nutri-cobro{display:flex;align-items:center;gap:0.5rem;margin-top:0.65rem;padding-top:0.6rem;border-top:1px solid var(--borde);font-size:0.78rem;color:var(--texto2)}
+.nutri-cobro>.i{width:15px;height:15px;color:var(--ok);flex-shrink:0}
+.nutri-cobro b{color:var(--texto)}
+.nutri-cobro>span:not(.nc-acc){flex:1;min-width:0}
+.nutri-cobro .nc-acc{margin-left:auto;display:flex;gap:0.4rem;align-items:center;flex-shrink:0}
+.nutri-cobro input{width:84px;padding:0.32rem 0.5rem;border:1px solid var(--borde);border-radius:6px;background:var(--bg);color:var(--texto);font-family:inherit;font-size:0.8rem}
 .al-resumen{display:none;font-size:0.76rem;color:var(--suave);margin:-0.4rem 0 0.7rem}
 .al-resumen b{color:var(--texto);font-weight:700}
 .al-filtros{display:flex;gap:0.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:0.8rem}
@@ -677,7 +648,6 @@ button.yo-dato.destacado .i{color:var(--pd-verde)}
 .mes-selector{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
 .mes-selector select{padding:0.5rem 0.75rem;border:1px solid var(--borde);border-radius:5px;font-size:0.88rem;background:var(--crema);color:var(--texto)}
 .cobros-lista{display:flex;flex-direction:column;gap:0.75rem}
-.cobro-row{background:var(--blanco);border:1px solid var(--borde);border-radius:8px;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .cobro-info{flex:1}
 .cobro-nombre{font-weight:600;font-size:0.92rem;color:var(--texto)}
 .cobro-detalle{font-size:0.78rem;color:var(--suave);margin-top:0.15rem}
@@ -789,18 +759,11 @@ button.yo-dato.destacado .i{color:var(--pd-verde)}
 .fin-card .barra{margin-bottom:0.9rem}
 
 /* ── FINANZAS (desktop only): KPIs con namespace propio (-fin) para no chocar con .kpi-card/.kpi-val/.kpi-label de Resumen ── */
-.kpi-row-fin{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem;margin-bottom:1.4rem}
-.kpi-card-fin{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:1rem 1.1rem}
-.kpi-label-fin{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--suave)}
-.kpi-val-fin{font-size:1.4rem;font-weight:700;margin-top:0.3rem;color:var(--texto)}
 .kpi-val-fin.rojo{color:var(--rojo)}
 .kpi-val-fin.verde{color:var(--ok)}
-.kpi-sub{font-size:0.72rem;color:var(--suave);margin-top:0.15rem}
 
 /* B7: card de Disponible (handoff ahorros-finanzas) */
 #fin-disponible-card{margin-bottom:1.1rem}
-.disp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem}
-.disp-header h3{font-size:0.95rem;color:var(--texto)}
 .disp-desglose{display:flex;flex-direction:column;gap:0.4rem}
 .disp-row{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--suave)}
 .disp-row span:last-child{font-weight:600;color:var(--texto)}
@@ -809,14 +772,7 @@ button.yo-dato.destacado .i{color:var(--pd-verde)}
 .disp-edit{display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap}
 .disp-edit input{padding:0.5rem 0.65rem;border:1px solid var(--borde);border-radius:6px;font-size:0.85rem;background:var(--crema);color:var(--texto)}
 
-.tendencia-card{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;padding:1.1rem 1.3rem;margin-bottom:1.4rem}
-.tendencia-titulo{font-size:0.72rem;color:var(--suave);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.9rem}
-.tendencia-bars{display:flex;align-items:flex-end;gap:0.6rem;height:90px}
-.tbar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem;height:100%;justify-content:flex-end}
-.tbar{width:100%;background:var(--verde-bg);border-radius:3px 3px 0 0}
 .tbar.actual{background:var(--verde)}
-.tbar.negativo{background:var(--rojo-bg)}
-.tbar-mes{font-size:0.62rem;color:var(--suave)}
 
 /* ── FINANZAS (rediseño): legible en el celu ── */
 .fin-anios{display:flex;gap:0.4rem;margin-bottom:0.9rem}
@@ -898,7 +854,6 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
 .lista-header h3{font-size:0.88rem;font-weight:600}
 .gasto-row{display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1.2rem;border-bottom:1px solid var(--borde)}
 .gasto-desc{font-size:0.85rem;font-weight:500}
-.gasto-fecha{font-size:0.72rem;color:var(--suave);margin-top:0.1rem}
 .gasto-monto{font-size:0.85rem;font-weight:700;color:var(--rojo)}
 
 /* TOAST */
@@ -927,8 +882,8 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
   #alumnos-table-wrap{display:none}
   #alumnos-cards{display:flex}
   .al-resumen{display:block}
-  #page-alumnos .page-header,#page-nutricion .page-header{margin-bottom:1rem}
-  #page-alumnos .page-header h2,#page-alumnos .page-header p,#page-nutricion .page-header>div>h2,#page-nutricion .page-header>div>p{display:none}
+  #page-alumnos .page-header{margin-bottom:1rem}
+  #page-alumnos .page-header h2,#page-alumnos .page-header p{display:none}
   #page-alumnos .page-header>div:last-child{width:100%}
   #filtro-alumnos{flex:1;width:auto!important;padding:0.65rem 0.9rem!important;border-radius:10px!important;font-size:0.9rem!important}
   #btn-nuevo-alumno{display:none}
@@ -991,22 +946,13 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
   /* ── Perfil mobile ── */
   /* Reordenar secciones del perfil en mobile via order */
   #perfil-dark .pd-back{margin-bottom:0.75rem}
-  .pd-grid{grid-template-columns:1fr}
 
   /* Columna principal (seguimiento) y lateral (resto) se apilan */
   /* Orden mobile: header > stats > cobro-badge > molestias > objetivos > historial-fis > seguimiento > cobros > nutri */
   #perfil-dark .pd-header{order:0}
-  #perfil-dark .pd-grid{display:flex;flex-direction:column}
   #perfil-dark .pd-grid .pd-card{width:100%}
 
   /* Cards de la columna lateral (.pd-side) y la principal reordenadas */
-  .pd-side{display:contents}
-  .pd-card-molestias{order:2}
-  .pd-card-objetivos{order:3}
-  .pd-card-historial-fis{order:4}
-  .pd-card-seguimiento{order:5}
-  .pd-card-cobros{order:6}
-  .pd-card-nutri{order:7}
 
   /* Stats del perfil: 3 columnas en mobile */
 }
@@ -1026,22 +972,10 @@ tr.total td{background:var(--crema);font-weight:700;border-top:2px solid var(--b
   }
 }
 /* header simple: marca + saludo (vista propia del alumno, sin volver/kebab) */
-.portal-top{display:flex;flex-direction:column;gap:0.15rem;padding:0.2rem 0 0.3rem;position:relative}
 .tema-btn.portal-tema{position:absolute;top:0;right:0;background:color-mix(in srgb,var(--pd-card) 80%,transparent);border-color:var(--pd-border2)}
-.portal-salir{background:none;border:none;color:var(--pd-text2);font-family:inherit;font-size:0.68rem;cursor:pointer;text-decoration:underline;padding:0.4rem}
-.portal-brand{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem}
-.portal-brand img{height:22px;width:auto}
-.portal-brand span{font-size:0.78rem;font-weight:700;color:var(--pd-text2);letter-spacing:0.02em}
-.portal-saludo{font-size:0.8rem;color:var(--pd-text2)}
-.portal-saludo-nombre{font-size:1.5rem;font-weight:700;color:var(--pd-text);font-family:Georgia,'Times New Roman',serif;font-style:italic}
-.portal-freq{font-size:0.76rem;color:var(--pd-text2)}
 /* la racha en el portal es informativa: el alumno no marca su propia asistencia */
 /* frase motivacional (gradiente crema/verde, mismo criterio que la ficha) */
-.portal-frase-card{background:linear-gradient(135deg, var(--pd-card) 0%, var(--pd-tip-fin) 100%);border:1px solid var(--pd-border2);border-radius:14px;padding:1.4rem 1.25rem;display:flex;gap:0.85rem;align-items:flex-start}
-.portal-frase-comilla{font-family:Georgia,serif;font-size:2.4rem;color:var(--pd-crema);line-height:0.6;flex-shrink:0;margin-top:0.4rem}
-.portal-frase-texto{font-size:0.98rem;color:var(--pd-text);font-style:italic;line-height:1.5;margin:0}
 .portal-footer{text-align:center;font-size:0.68rem;color:var(--pd-text3);padding-top:0.5rem}
-.portal-loading{text-align:center;padding:3rem;color:var(--pd-text2);font-size:0.9rem}
 .portal-error{text-align:center;padding:3rem;color:var(--pd-red);font-size:0.9rem}
 
 /* ── Bloques del portal y de Mi perfil ── */
@@ -1219,7 +1153,6 @@ button.bq-pl.off{cursor:pointer} button.bq-pl.off .ab{color:var(--pd-verde)}
 .ent-btn.p{background:var(--pd-verde);color:var(--pd-sobre-acento)}
 .ent-btn.s{background:transparent;color:var(--pd-text2)}
 .ent-btn:disabled{opacity:0.6}
-.portal-editar{align-self:center;background:none;border:none;color:var(--pd-text2);font-family:inherit;font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px}
 .portal-editar .i{width:14px;height:14px}
 .portal-completar{display:flex;align-items:center;gap:12px;background:var(--pd-verde-dim);border:1px solid color-mix(in srgb,var(--pd-verde) 30%,transparent);border-radius:12px;padding:12px 14px;font-family:inherit;text-align:left;cursor:pointer;color:var(--pd-text)}
 .portal-completar>span{color:var(--pd-verde)} .portal-completar>span .i{width:26px;height:26px}
@@ -1227,23 +1160,10 @@ button.bq-pl.off{cursor:pointer} button.bq-pl.off .ab{color:var(--pd-verde)}
 .portal-completar>.i{width:16px;height:16px;color:var(--pd-text3)}
 
 /* "Tu cuota" (handoff vencimiento-cuota-portal-y-ficha) */
-.portal-cuota{background:var(--pd-card);border:0.5px solid var(--pd-border2);border-radius:10px;padding:1rem 1.1rem}
-.portal-cuota.atencion{border-color:color-mix(in srgb,var(--pd-amber) 45%,transparent);background:linear-gradient(135deg,var(--pd-card) 0%,var(--pd-tip-fin) 100%)}
-.cuota-top{display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem}
-.cuota-label{font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--pd-text3)}
-.cuota-estado{font-size:1.05rem;font-weight:700;margin-top:0.15rem;line-height:1.3}
 .cuota-estado.alDia{color:var(--pd-ok)}
-.cuota-estado.atencion{color:var(--pd-amber)}
 .cuota-estado.neutro{color:var(--pd-text)}
-.cuota-sub{font-size:0.72rem;color:var(--pd-text2);margin-top:0.15rem}
-.cuota-monto{text-align:right;flex-shrink:0}
-.cuota-monto-val{font-size:1.05rem;font-weight:700;color:var(--pd-crema);margin-top:0.15rem}
-.cuota-pago{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;margin-top:0.85rem;padding-top:0.8rem;border-top:1px solid var(--pd-border)}
-.cuota-alias-label{font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--pd-text3)}
-.cuota-alias{font-size:0.88rem;font-weight:600;color:var(--pd-text);margin-top:0.1rem;word-break:break-all}
 .cuota-copiar{background:var(--pd-verde-dim);border:1px solid color-mix(in srgb,var(--pd-verde) 30%,transparent);color:var(--pd-verde);font-family:inherit;font-size:0.72rem;font-weight:600;padding:0.4rem 0.75rem;border-radius:20px;cursor:pointer;flex-shrink:0}
 .cuota-copiar.copiado{background:color-mix(in srgb,var(--pd-verde) 24%,transparent);border-color:var(--pd-verde)}
-.cuota-aviso{font-size:0.66rem;color:var(--pd-text2);margin-top:0.6rem;line-height:1.4}
 
 /* ── PLAN DEL ALUMNO DENTRO DE LA APP (handoff plan-en-la-app) ──
    Vista de pantalla completa para Fuerza y Mapeo. Clases con prefijo pv- para no
@@ -1428,14 +1348,10 @@ body.sesion-bar-on #nutri-vista{top:34px}
 .pv-tabs{display:flex;gap:0.3rem}
 .pv-tab{flex:1;text-align:center;padding:0.42rem 0;border-radius:8px;font-size:0.72rem;font-weight:700;color:var(--pd-text2);background:var(--pd-card);border:1px solid var(--pd-border);cursor:pointer;font-family:inherit}
 .pv-tab.on{background:var(--pd-verde);color:var(--pd-sobre-acento);border-color:var(--pd-verde)}
-.pv-semanas{display:flex;gap:0.3rem;align-items:center}
-.pv-semanas-lbl{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--pd-text2);font-weight:700;margin-right:0.15rem}
-.pv-sem{flex:1;text-align:center;padding:0.3rem 0;border-radius:20px;font-size:0.68rem;font-weight:600;color:var(--pd-text);border:1px solid var(--pd-border2);background:transparent;cursor:pointer;font-family:inherit;position:relative}
 .pv-sem.on{border-color:var(--pd-verde);color:var(--pd-sobre-acento);background:var(--pd-verde);font-weight:700}
 .pv-sem.llena::after{content:'';position:absolute;top:3px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--pd-verde)}
 .pv-sem.on.llena::after{background:var(--pd-sobre-acento)}
 .pv-body{flex:1;overflow-y:auto;padding:0.75rem 14px 1rem;display:flex;flex-direction:column;gap:0.55rem;-webkit-overflow-scrolling:touch}
-.pv-bloque{display:flex;align-items:center;gap:0.5rem;margin-top:0.35rem}
 /* ── Fuerza v2 ── */
 .pv-sel{display:flex;gap:8px;align-items:stretch}
 .pv-dias{display:flex;gap:4px;flex:1;min-width:0;background:var(--pd-card);border:1px solid var(--pd-border);border-radius:11px;padding:3px}
@@ -1448,10 +1364,8 @@ body.sesion-bar-on #nutri-vista{top:34px}
 .pv-prog{display:flex;align-items:center;gap:9px;font-size:0.7rem;color:var(--pd-text2)}
 .pv-prog .pb{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--pd-text3) 18%,transparent);overflow:hidden}
 .pv-prog .pb i{display:block;height:100%;background:var(--pd-verde);border-radius:3px;transition:width 0.3s}
-.pv-bt{display:flex;align-items:center;gap:8px;font-size:0.66rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--pd-crema);font-weight:700;margin-top:0.35rem;flex-shrink:0}
 .pv-bt .l{min-width:22px;height:22px;padding:0 4px;border-radius:7px;background:var(--pd-crema);color:var(--pd-bg);display:flex;align-items:center;justify-content:center;font-size:0.7rem}
 .pv-bt.ok .l{background:var(--pd-ok);color:var(--pd-sobre-acento)}
-.pv-bt small{margin-left:auto;color:var(--pd-text3);letter-spacing:0;text-transform:none;font-weight:600;font-size:0.68rem}
 .pv-e{background:var(--pd-card);border:1px solid var(--pd-border);border-radius:14px;flex-shrink:0;font-family:inherit;color:var(--pd-text);text-align:left;width:100%}
 button.pv-e{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;min-height:48px}
 .pv-e .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--pd-text3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.74rem;font-weight:900}
@@ -1497,7 +1411,6 @@ button.pv-e .res{font-size:0.74rem;color:var(--pd-text2);font-weight:600;font-va
 .pv-rir-tit{display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--pd-text2)}
 .pv-rir-tit b{color:var(--pd-text)}
 .pv-rpe{margin-left:auto;font-weight:700;color:var(--pd-crema);font-size:0.74rem}
-.pv-i{width:18px;height:18px;border-radius:50%;border:1px solid var(--pd-text3);background:none;color:var(--pd-text2);font-size:0.62rem;font-weight:700;font-style:italic;font-family:Georgia,serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 .pv-info{font-size:0.7rem;color:var(--pd-text2);line-height:1.5;background:var(--pd-card2);border-radius:9px;padding:8px 10px;margin:0}
 .pv-info b{color:var(--pd-text)}
 .pv-rir-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
@@ -1513,13 +1426,7 @@ button.pv-e .res{font-size:0.74rem;color:var(--pd-text2);font-weight:600;font-va
 .pv-term:disabled{opacity:0.6}
 .pv-term.hecho{background:var(--pd-verde-dim);color:var(--pd-ok);border:1px solid color-mix(in srgb,var(--pd-ok) 40%,transparent);cursor:default}
 /* Solo lectura (portal del alumno) */
-.pv-ro{background:var(--pd-card2);border-radius:11px;padding:9px 11px}
-.pv-ro-tit{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--pd-text3);font-weight:700;margin-bottom:6px}
-.pv-ro-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pv-ro-g small{display:block;font-size:0.6rem;color:var(--pd-text3);text-transform:uppercase;letter-spacing:0.06em}
-.pv-ro-g b{font-size:1.15rem;font-weight:800;color:var(--pd-text);font-variant-numeric:tabular-nums}
 .pv-ro-g b.vacio{color:var(--pd-text3);font-weight:600}
-.pv-ro-g u{text-decoration:none;font-size:0.72rem;color:var(--pd-text2);margin-left:3px}
 .pv-e.ro .chk.on{background:var(--pd-ok);border-color:var(--pd-ok);color:var(--pd-sobre-acento)}
 .pv-term.ro{background:var(--pd-card);color:var(--pd-text3);border:1px solid var(--pd-border);font-weight:600;font-size:0.74rem;cursor:default;text-align:center;padding:0 10px}
 div.pv-mf.ro{cursor:default}
@@ -1558,32 +1465,17 @@ div.pv-mf.ro{cursor:default}
 .pv-gd{height:50px;border-radius:13px;background:var(--pd-verde);color:var(--pd-sobre-acento);border:none;font-family:inherit;font-weight:800;font-size:0.92rem;cursor:pointer}
 #plan-vista .pv-col{position:relative}
 /* Bloques del día como desplegables */
-.pv-blq{border:1px solid var(--pd-border);border-radius:14px;background:color-mix(in srgb,var(--pd-card) 55%,transparent);overflow:hidden;flex-shrink:0}
 .pv-blq.abierto{border-color:var(--pd-border2)}
 .pv-blq.completo{border-color:color-mix(in srgb,var(--pd-ok) 35%,transparent)}
-.pv-blq-head{width:100%;display:flex;align-items:center;gap:0.6rem;padding:0.75rem 0.8rem;min-height:56px;background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;color:var(--pd-text);-webkit-tap-highlight-color:transparent}
-.pv-blq-head:active{background:var(--pd-bg3)}
-.pv-blq-head .pv-letra{min-width:26px;height:26px;border-radius:8px;font-size:0.78rem;flex-shrink:0}
 .pv-blq.completo .pv-letra{background:var(--pd-ok);color:var(--pd-sobre-acento)}
-.pv-blq-tit{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.1rem}
-.pv-blq-tit .pv-bnombre{font-size:0.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pv-blq-meta{font-size:0.68rem;color:var(--pd-text2)}
-.pv-blq-meta b{color:var(--pd-text);font-weight:700}
 .pv-blq.completo .pv-blq-meta b{color:var(--pd-ok)}
-.pv-blq-ok{display:none;color:var(--pd-ok);font-weight:800;font-size:0.9rem}
 .pv-blq.completo .pv-blq-ok{display:block}
-.pv-blq-chev{width:16px;height:16px;color:var(--pd-text3);transition:transform 0.22s;flex-shrink:0}
 .pv-blq.abierto .pv-blq-chev{transform:rotate(90deg)}
-.pv-blq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.24s ease}
 .pv-blq.abierto .pv-blq-body{grid-template-rows:1fr}
-.pv-blq-in{overflow:hidden;display:flex;flex-direction:column;gap:0.55rem;padding:0 0.55rem;visibility:hidden;transition:padding 0.24s ease,visibility 0s 0.24s}
 .pv-blq.abierto .pv-blq-in{padding:0 0.55rem 0.6rem;visibility:visible;transition:padding 0.24s ease}
 /* Cierre del día */
 .pv-fin{margin-top:0.4rem;display:flex;flex-direction:column;gap:0.45rem;align-items:stretch;flex-shrink:0}
 .pv-fin>small{font-size:0.68rem;color:var(--pd-text2);text-align:center;line-height:1.45}
-.pv-terminar{display:flex;align-items:center;justify-content:center;gap:0.55rem;min-height:52px;border-radius:14px;background:var(--pd-verde);color:var(--pd-sobre-acento);border:none;font-family:inherit;font-size:0.9rem;font-weight:800;cursor:pointer}
-.pv-terminar:active{transform:scale(0.98)}
-.pv-terminar:disabled{opacity:0.6}
 .pv-fin-check{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:900;border:2px solid currentColor;flex-shrink:0}
 .pv-fin.hecho{background:var(--pd-verde-dim);border:1px solid color-mix(in srgb,var(--pd-ok) 35%,transparent);border-radius:14px;padding:0.8rem}
 .pv-fin.hecho .pv-fin-check{background:var(--pd-ok);color:var(--pd-sobre-acento);border-color:var(--pd-ok)}
@@ -1595,36 +1487,15 @@ div.pv-mf.ro{cursor:default}
 .pv-fin-des{min-height:40px;padding:0 0.9rem;border-radius:10px;border:1px solid var(--pd-border2);background:transparent;color:var(--pd-text2);font-family:inherit;font-size:0.76rem;cursor:pointer}
 .pv-tab.hecho:not(.on){color:var(--pd-ok);border-color:color-mix(in srgb,var(--pd-ok) 40%,transparent)}
 .pv-sem.hecha:not(.on){color:var(--pd-ok);border-color:color-mix(in srgb,var(--pd-ok) 40%,transparent);font-weight:800}
-.pv-letra{min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--pd-crema);color:var(--pd-bg);font-size:0.66rem;font-weight:800;display:flex;align-items:center;justify-content:center}
-.pv-bnombre{font-size:0.66rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--pd-crema);font-weight:700}
-.pv-ej{background:var(--pd-card);border:1px solid var(--pd-border);border-radius:12px;padding:0.65rem 0.7rem;display:flex;flex-direction:column;gap:0.45rem}
 .pv-ej.guardado{border-color:color-mix(in srgb,var(--pd-ok) 35%,transparent)}
 .pv-ej.error{border-color:var(--pd-red)}
-.pv-ej-top{display:flex;align-items:flex-start;gap:0.5rem}
-.pv-ej-nombre{flex:1;font-size:0.92rem;font-weight:700;line-height:1.3;color:var(--pd-text)}
 .pv-ej-estado{font-size:0.62rem;color:var(--pd-ok);font-weight:700;white-space:nowrap;opacity:0;transition:opacity 0.2s}
 .pv-ej.guardado .pv-ej-estado{opacity:1}
 .pv-ej-err{display:none;font-size:0.68rem;color:var(--pd-red);font-weight:600}
 .pv-ej.error .pv-ej-err{display:flex;align-items:center;gap:0.5rem}
 .pv-ej-err button{background:none;border:none;color:var(--pd-red);font-family:inherit;font-size:0.68rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
-.pv-ref{display:flex;flex-wrap:wrap;gap:0.25rem 0.9rem;font-size:0.72rem;color:var(--pd-text2);align-items:baseline}
-.pv-ref span{display:inline-flex;gap:0.35rem;align-items:baseline}
-.pv-ref i{font-style:normal;font-size:0.58rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--pd-text2)}
-.pv-ref b{font-weight:700;color:var(--pd-text2);font-variant-numeric:tabular-nums}
 .pv-ref .ult b{color:var(--pd-text)}
 .pv-ref .mapeo b{color:var(--pd-crema)}
-.pv-ref u{text-decoration:none;font-size:0.62rem;font-weight:500;color:var(--pd-text2)}
-.pv-campos{display:grid;grid-template-columns:1.3fr 0.7fr 1fr auto;gap:0.35rem;align-items:end}
-.pv-campo label{display:block;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--pd-text2);font-weight:700;margin-bottom:0.15rem}
-.pv-campo input,.pv-map-row input{width:100%;height:38px;border-radius:9px;background:var(--pd-hueco);border:1px dashed var(--pd-border2);color:var(--pd-valor);font-family:inherit;font-size:1rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;outline:none}
-.pv-campo input:not(:placeholder-shown),.pv-map-row input:not(:placeholder-shown){background:var(--pd-lleno);border:1px solid color-mix(in srgb,var(--pd-verde) 55%,transparent)}
-.pv-campo input:focus,.pv-map-row input:focus{border:1px solid var(--pd-verde)}
-.pv-campo input::placeholder,.pv-map-row input::placeholder{color:var(--pd-text3);font-weight:500}
-.pv-campo input[readonly],.pv-map-row input[readonly]{opacity:0.6;border-style:dashed}
-.pv-formula{color:var(--pd-crema);font-weight:700;text-transform:none;letter-spacing:0}
-.pv-igual{height:38px;padding:0 0.55rem;border-radius:9px;border:1px solid color-mix(in srgb,var(--pd-verde) 45%,transparent);background:var(--pd-verde-dim);color:var(--pd-verde);font-family:inherit;font-size:0.66rem;font-weight:700;line-height:1.15;cursor:pointer;white-space:nowrap}
-.pv-fija{font-size:0.66rem;color:var(--pd-text2);cursor:pointer}
-.pv-fija b{color:var(--pd-text);font-variant-numeric:tabular-nums}
 .pv-barra{border-top:1px solid var(--pd-border);background:var(--pd-barra);padding:0.55rem 10px;display:flex;align-items:center;gap:0.4rem;flex-shrink:0}
 .pv-ba{flex:1;display:flex;flex-direction:column;border-radius:10px;padding:0.35rem 0.55rem;background:var(--pd-card);border:1px solid var(--pd-border);min-width:0;cursor:pointer;font-family:inherit;color:var(--pd-text);text-align:left}
 .pv-ba.sig{align-items:flex-end;text-align:right;background:var(--pd-verde-dim);border-color:color-mix(in srgb,var(--pd-verde) 30%,transparent)}
@@ -1846,15 +1717,8 @@ div.pv-mf.ro{cursor:default}
 .pv-chips::-webkit-scrollbar{height:0}
 .pv-chip{flex-shrink:0;padding:0.3rem 0.65rem;border-radius:20px;font-size:0.68rem;font-weight:600;border:1px solid var(--pd-border2);color:var(--pd-text2);background:transparent;font-family:inherit;cursor:pointer}
 .pv-chip.on{background:var(--pd-verde-dim);border-color:var(--pd-verde);color:var(--pd-verde)}
-.pv-map-grupo{font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--pd-text2);font-weight:700;margin-top:0.4rem}
-.pv-map-row{display:grid;grid-template-columns:1fr 64px 64px;gap:0.35rem;align-items:center;background:var(--pd-card);border:1px solid var(--pd-border);border-radius:10px;padding:0.4rem 0.45rem 0.4rem 0.65rem}
 .pv-map-row.guardado{border-color:color-mix(in srgb,var(--pd-ok) 35%,transparent)}
 .pv-map-row.error{border-color:var(--pd-red)}
-.pv-map-row input{height:32px;font-size:0.86rem;border-radius:8px}
-.pv-map-ej{font-size:0.76rem;font-weight:600;line-height:1.25;min-width:0}
-.pv-map-ej small{display:block;font-size:0.6rem;color:var(--pd-text3);font-weight:500}
-.pv-map-head{display:grid;grid-template-columns:1fr 64px 64px;gap:0.35rem;font-size:0.54rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--pd-text3);font-weight:700;padding:0 0.45rem 0 0.65rem;text-align:center}
-.pv-map-head span:first-child{text-align:left}
 .pv-nota{font-size:0.7rem;color:var(--pd-text2);line-height:1.5}
 .pv-nota b{color:var(--pd-text)}
 .pv-aviso{display:flex;flex-direction:column;gap:0.7rem;align-items:center;text-align:center;padding:2.5rem 1rem;font-size:0.86rem;color:var(--pd-text2)}
@@ -1898,14 +1762,10 @@ div.pv-mf.ro{cursor:default}
   <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-1-2-4-2.5-5.5-.5C4.8 9 5.5 14 8 17.5c1.2 1.6 2.4 2 4 1.2 1.6.8 2.8.4 4-1.2 2.5-3.5 3.2-8.5 1.5-11-1.5-2-4.5-1.5-5.5.5z"/><path d="M12 7c0-2 1-3.5 3-4"/></symbol>
-  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></symbol>
   <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12.5 8h3M12.5 12h3"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
   <symbol id="i-dna" viewBox="0 0 24 24"><path d="M5 3c0 6 14 6 14 18M19 3c0 6-14 6-14 18M8 7h8M7 12h10M8 17h8"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.500 2.500 0 1 1 4.500-1.500M16.500 8a2.500 2.500 0 1 0-4.500-1.500"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18.5" r="1"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
@@ -1999,10 +1859,6 @@ div.pv-mf.ro{cursor:default}
 
   <!-- ALUMNOS -->
   <div class="page" id="page-alumnos">
-    <div class="seg-sec" role="tablist">
-      <button type="button" class="on" onclick="showPage('alumnos')">Alumnos</button>
-      <button type="button" class="" onclick="showPage('nutricion')">Nutrición</button>
-    </div>
     <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap">
       <div><h2>Alumnos</h2><p>Gestioná tu lista de alumnos activos</p></div>
       <div style="display:flex;gap:0.75rem;align-items:center">
@@ -2014,7 +1870,7 @@ div.pv-mf.ro{cursor:default}
     <div class="al-resumen" id="alumnos-resumen"></div>
     <div class="table-wrap" id="alumnos-table-wrap">
       <table>
-        <thead><tr><th>Nombre</th><th>Días</th><th>Frecuencia</th><th>Monto/mes</th><th>Estado</th><th></th></tr></thead>
+        <thead><tr><th>Nombre</th><th>Días</th><th>Frecuencia</th><th>Monto/mes</th><th>Nutrición</th><th>Estado</th><th></th></tr></thead>
         <tbody id="tabla-alumnos"></tbody>
       </table>
     </div>
@@ -2055,27 +1911,6 @@ div.pv-mf.ro{cursor:default}
       </div>
       <div class="cobros-lista" id="cobros-lista"></div>
     </div>
-  </div>
-
-  <!-- NUTRICIÓN -->
-  <div class="page" id="page-nutricion">
-    <div class="seg-sec" role="tablist">
-      <button type="button" class="" onclick="showPage('alumnos')">Alumnos</button>
-      <button type="button" class="on" onclick="showPage('nutricion')">Nutrición</button>
-    </div>
-    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
-      <div><h2>Nutrición</h2><p>Seguimiento de clientes nutricionales</p></div>
-      <button class="btn btn-primary" id="btn-nuevo-nutri" onclick="abrirModalNutri()">+ Nuevo cliente</button>
-    </div>
-    <!-- Resumen del mes -->
-    <div id="nutri-resumen" style="margin-bottom:1.5rem"></div>
-    <!-- Selector mes -->
-    <div class="mes-selector">
-      <label style="font-size:0.82rem;font-weight:500">Mes:</label>
-      <select id="nutri-mes-select" onchange="renderNutri()"></select>
-    </div>
-    <!-- Lista clientes -->
-    <div id="nutri-lista"></div>
   </div>
 
   <!-- FINANZAS -->
@@ -2297,34 +2132,6 @@ div.pv-mf.ro{cursor:default}
   </div>
 </div>
 
-<!-- MODAL NUTRICIÓN -->
-<div class="overlay" id="modal-nutri">
-  <div class="modal" style="width:min(400px,95vw)">
-    <div class="modal-header">
-      <h3 id="nutri-modal-titulo">Nuevo cliente nutricional</h3>
-      <button class="modal-close" onclick="cerrarModal('modal-nutri')">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-grid">
-        <div class="field" style="grid-column:1/-1"><label>Nombre completo</label><input type="text" id="nc-nombre" placeholder="Nombre del cliente"/></div>
-        <div class="field"><label>Teléfono / WhatsApp</label><input type="tel" id="nc-telefono" placeholder="ej: 3516123456"/></div>
-        <div class="field"><label>Estado</label>
-          <select id="nc-estado">
-            <option value="activo">Activo</option>
-            <option value="pausado">Pausado</option>
-            <option value="inactivo">Inactivo</option>
-          </select>
-        </div>
-        <div class="field" style="grid-column:1/-1"><label>Notas</label><textarea id="nc-notas" placeholder="Observaciones generales..."></textarea></div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="cerrarModal('modal-nutri')">Cancelar</button>
-      <button class="btn btn-primary" id="btn-guardar-nutri" onclick="guardarClienteNutri()">Guardar</button>
-    </div>
-  </div>
-</div>
-
 <!-- MODAL ALUMNO -->
 <div class="overlay" id="modal-alumno">
   <div class="modal">
@@ -2491,7 +2298,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.27 · 15/12/2026';
+const VERSION_APP = '1.28 · 15/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -2546,9 +2353,6 @@ const RANGO = {
   SEGUIMIENTO_WRITE:   'Seguimiento!A2:F10000',
   SEGUIMIENTO_START:   'Seguimiento!A2',
   SEGUIMIENTO_KEYS:    'Seguimiento!D2:D',
-  NUTRICION_READ:      'Nutricion!A2:E',
-  NUTRICION_WRITE:     'Nutricion!A2:E1000',
-  NUTRICION_START:     'Nutricion!A2',
   NUTRI_COBROS_READ:   'NutricionCobros!A2:D',
   NUTRI_COBROS_WRITE:  'NutricionCobros!A2:D1000',
   NUTRI_COBROS_START:  'NutricionCobros!A2',
@@ -2629,13 +2433,9 @@ let planListos = {};         // alumnoId → {ciclo, marcas:{'día-semana':[índ
 let cobros  = {};
 let seguimiento = {};
 let asistencias = [];
-let clientesNutri = [];
 let cobrosNutri = {};
 let gastos = [];
 let configFinanzas = {saldoInicial:0, fechaReferencia:''};
-let biblioteca = [];
-let progresionActual = [];
-let editandoNutriId = null;
 let editandoId = null;
 
 // ── PORTAL PÚBLICO ──
@@ -2908,8 +2708,6 @@ function _pintarPortal(el,data){
     };
     const rowsAs = data.asistencias  || [];
     const rowsFr = data.frases       || [];
-    // data.seguimiento / data.progresion / a.objetivos: el proxy los sigue
-    // devolviendo, pero esta vista no los muestra (handoff visual 2026-07-22).
     // Frase: al azar entre las de la pestaña "Frases" (escapada; los saltos de línea reales → <br>)
     const fraseDefault = 'Pequeños pasos hoy, una versión más fuerte de vos mañana.';
     const frase = rowsFr.length ? escaparHTML(rowsFr[Math.floor(Math.random()*rowsFr.length)]).replace(/\n/g,'<br>') : fraseDefault;
@@ -3354,7 +3152,7 @@ function _authInvalidar(){
 
 function _cacheGuardar(){
   const ts=Date.now();
-  if(_lsSet(CACHE_KEY, JSON.stringify({v:1, ts, alumnos, cobros, seguimiento, asistencias, clientesNutri, cobrosNutri, gastos, configFinanzas, biblioteca, progresionActual, miPerfil, planListos, planDia, revisados}))){
+  if(_lsSet(CACHE_KEY, JSON.stringify({v:1, ts, alumnos, cobros, seguimiento, asistencias, cobrosNutri, gastos, configFinanzas, miPerfil, planListos, planDia, revisados}))){
     cacheTs=ts;
   }
 }
@@ -3363,9 +3161,8 @@ function _cacheRestaurar(){
     const c=JSON.parse(_lsGet(CACHE_KEY)||'null');
     if(!c || c.v!==1 || !Array.isArray(c.alumnos) || !c.cobros || typeof c.cobros!=='object') return false;
     alumnos=c.alumnos; _alumnoBaseTomar(); cobros=c.cobros; seguimiento=c.seguimiento||{}; asistencias=c.asistencias||[];
-    clientesNutri=c.clientesNutri||[]; cobrosNutri=c.cobrosNutri||{}; gastos=c.gastos||[];
+    cobrosNutri=c.cobrosNutri||{}; gastos=c.gastos||[];
     configFinanzas=c.configFinanzas||{saldoInicial:0,fechaReferencia:''};
-    biblioteca=c.biblioteca||[]; progresionActual=c.progresionActual||[];
     miPerfil=(c.miPerfil && typeof c.miPerfil==='object')?c.miPerfil:{};
     planListos=(c.planListos && typeof c.planListos==='object')?c.planListos:{};
     planDia=(c.planDia && typeof c.planDia==='object')?c.planDia:{};
@@ -3583,7 +3380,7 @@ function _mostrarApp(email){
   document.getElementById('user-email').textContent=email||'';
   document.getElementById('login-screen').style.display='none';
   document.getElementById('app').style.display='block';
-  if(!_appIniciada){ initMeses(); initNutriMeses(); initFinAnios(); _appIniciada=true; }
+  if(!_appIniciada){ initMeses(); initFinAnios(); _appIniciada=true; }
 }
 
 // Se llama tras un login nuevo (token fresco, sin datos en pantalla todavía)
@@ -3726,8 +3523,8 @@ function cerrarSesion(){
   planCache={}; planSel={}; if(_planAbierto) _planOcultar();
   nutriCache={}; if(_nvAbierta) _nvOcultar();
   alumnos=[];cobros={};seguimiento={};
-  asistencias=[];clientesNutri=[];cobrosNutri={};gastos=[];configFinanzas={saldoInicial:0,fechaReferencia:''};
-  biblioteca=[];progresionActual=[];miPerfil={};planListos={};planDia={};revisados=[];
+  asistencias=[];cobrosNutri={};gastos=[];configFinanzas={saldoInicial:0,fechaReferencia:''};
+  miPerfil={};planListos={};planDia={};revisados=[];
   document.getElementById('app').style.display='none';
   document.getElementById('login-screen').style.display='flex';
   _actualizarBotonLogin();
@@ -3808,7 +3605,7 @@ async function cargarDatos(opts){
   }
   // Foto del estado actual: si una lectura falla (sin conexión, 401…) se vuelve
   // a esto en vez de dejar en blanco lo que ya se estaba mostrando (copia guardada).
-  const antes={alumnos,cobros,seguimiento,asistencias,clientesNutri,cobrosNutri,gastos,configFinanzas,biblioteca,progresionActual,miPerfil,planListos,planDia,revisados};
+  const antes={alumnos,cobros,seguimiento,asistencias,cobrosNutri,gastos,configFinanzas,miPerfil,planListos,planDia,revisados};
   const habiaDatos=alumnos.length>0;
   let fallo=false;
   _actualizando=true;
@@ -3882,16 +3679,6 @@ async function cargarDatos(opts){
             seguimiento[r[0]].push({fecha:r[1]||'',texto,id:r[3]||null,chips,origen});
           });
         }catch(e){console.warn('Error cargando Seguimiento:',e);fallo=true;seguimiento={};}
-      })(),
-
-      // Nutrición - Clientes
-      (async()=>{
-        try{
-          const rowsNC = await sheetsGet(RANGO.NUTRICION_READ);
-          clientesNutri=rowsNC.map(r=>({
-            id:r[0]||'',nombre:r[1]||'',telefono:r[2]||'',estado:r[3]||'activo',notas:r[4]||''
-          })).filter(c=>c.id);
-        }catch(e){console.warn('Error cargando Nutricion:',e);fallo=true;clientesNutri=[];}
       })(),
 
       // Nutrición - Cobros
@@ -3970,7 +3757,7 @@ async function cargarDatos(opts){
       // Una lectura falló: si ya había datos en pantalla (la copia guardada), se
       // conservan tal cual y no se da por actualizado ni se pisa la copia.
       if(habiaDatos){
-        ({alumnos,cobros,seguimiento,asistencias,clientesNutri,cobrosNutri,gastos,configFinanzas,biblioteca,progresionActual,miPerfil,planListos,planDia,revisados}=antes);
+        ({alumnos,cobros,seguimiento,asistencias,cobrosNutri,gastos,configFinanzas,miPerfil,planListos,planDia,revisados}=antes);
       }
       toast(_faltanPermisos ? 'Faltan permisos de Google: tocá "Dar permisos" arriba y tildá todas las casillas' : habiaDatos ? 'No se pudo actualizar. Mostrando los últimos datos guardados' : 'No se pudieron cargar los datos. Tocá Sincronizar para reintentar');
     } else {
@@ -4002,7 +3789,6 @@ function _renderPaginaActual(){
   _actualizarIniYo();
   const _ah=document.getElementById('apphead-txt');
   if(_ah && document.getElementById('page-dashboard').classList.contains('active')) _ah.textContent='Hola, '+_miNombreCorto();
-  if(document.getElementById('page-nutricion').classList.contains('active')) renderNutri();
   if(document.getElementById('page-finanzas').classList.contains('active')) renderFinanzas();
   const perfil=document.getElementById('page-perfil');
   if(perfil.classList.contains('active') && perfil.dataset.alumnoId){
@@ -4176,17 +3962,16 @@ async function guardarCobroFila(mk, aid){
 
 // ── NAVEGACIÓN ──
 // Qué ítem de la barra (inferior y lateral) queda resaltado en cada página:
-// Nutrición vive dentro de Alumnos, Finanzas se abre desde Mi perfil en el celu,
+// Finanzas se abre desde Mi perfil en el celu,
 // y la ficha de un alumno resalta la sección de donde se vino.
 function _navDe(id){
   if(id==='perfil') return _navDe(perfilOrigen);
-  if(id==='nutricion') return 'alumnos';
   if(id==='cobros') return 'finanzas';
   return id;
 }
 function showPage(id){
   const _ah=document.getElementById('apphead-m');
-  if(_ah){ _ah.classList.toggle('sin',id==='perfil'||id==='yo'); const _t=document.getElementById('apphead-txt'); if(_t) _t.textContent=({dashboard:'Hola, '+_miNombreCorto(),alumnos:'Alumnos',agenda:'Agenda',cobros:'Finanzas',nutricion:'Alumnos',finanzas:'Finanzas'})[id]||''; }
+  if(_ah){ _ah.classList.toggle('sin',id==='perfil'||id==='yo'); const _t=document.getElementById('apphead-txt'); if(_t) _t.textContent=({dashboard:'Hola, '+_miNombreCorto(),alumnos:'Alumnos',agenda:'Agenda',cobros:'Finanzas',finanzas:'Finanzas'})[id]||''; }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   syncBottomNav(id);
@@ -4195,7 +3980,6 @@ function showPage(id){
   if(id==='agenda')    renderAgenda();
   if(id==='alumnos')   renderTablaAlumnos();
   if(id==='cobros')    renderCobrosPage();
-  if(id==='nutricion') renderNutri();
   if(id==='finanzas')  renderFinanzas();
   if(id==='yo')        renderMiPerfil();
 }
@@ -4204,20 +3988,17 @@ function syncBottomNav(id){
   document.querySelectorAll('.bottom-nav a, aside nav a').forEach(a=>a.classList.remove('active'));
   ['bn-','sb-'].forEach(pre=>{ const el=document.getElementById(pre+nav); if(el) el.classList.add('active'); });
 }
-// Compatibilidad con llamadores viejos
-function _syncBottomNavFromPerfil(){ syncBottomNav('perfil'); }
 
-// Botón flotante (celu): nuevo alumno, o nuevo cliente en Nutrición; no aparece en Mi perfil ni en la ficha
+// Botón flotante (celu): nuevo alumno; solo en Alumnos
 function _fabActualizar(id){
   const f=document.getElementById('fab'); if(!f) return;
   f.dataset.pagina=id;
-  f.style.visibility=(id==='alumnos'||id==='nutricion')?'':'hidden';   // Luca 25/11: el "+" solo en Alumnos
-  f.setAttribute('aria-label',id==='nutricion'?'Nuevo cliente de nutrición':id==='finanzas'?'Nuevo gasto':'Nuevo alumno');
+  f.style.visibility=id==='alumnos'?'':'hidden';   // Luca 25/11: el "+" solo en Alumnos
+  f.setAttribute('aria-label',id==='finanzas'?'Nuevo gasto':'Nuevo alumno');
 }
 function _fabAccion(){
   const f=document.getElementById('fab');
-  if(f && f.dataset.pagina==='nutricion') abrirModalNutri();
-  else if(f && f.dataset.pagina==='finanzas') abrirModalGasto();
+  if(f && f.dataset.pagina==='finanzas') abrirModalGasto();
   else abrirModalAlumno();
 }
 
@@ -4281,10 +4062,10 @@ function _rcFuerza(aid){
   const a=alumnos.find(x=>x.id===aid); if(!a) return;
   if(planParseUrl(a.carpetaDrive)) abrirPlan(aid,'fuerza'); else if(a.carpetaDrive) window.open(a.carpetaDrive.trim(),'_blank','noopener');
 }
-// Ficha → "Nutri": el seguimiento en la app si tiene planilla; si no, la página de Nutrición
+// Ficha → "Nutri": el seguimiento en la app si tiene planilla; si no, Editar alumno en el link de Nutri
 function _perfilNutri(){
   const id=document.getElementById('page-perfil').dataset.alumnoId, a=alumnos.find(x=>x.id===id);
-  if(a && planParseUrl(a.nutriDrive)) abrirNutri(id); else showPage('nutricion');
+  _alNutri(null,id);
 }
 function _rcSheets(aid){ const a=alumnos.find(x=>x.id===aid); if(a&&a.carpetaDrive) window.open(a.carpetaDrive.trim(),'_blank','noopener'); }
 
@@ -4567,14 +4348,17 @@ function renderTablaAlumnos(){
     cards.innerHTML=`<p style="text-align:center;color:var(--suave);padding:2rem">${msg}</p>`;
     return;
   }
-  tbody.innerHTML=lista.map(({a})=>`<tr>
+  // Nutrición (v1.28, sin página aparte): pendientes para PULSO de los que tienen planilla
+  if(lista.some(f=>_tieneNutri(f.a))) nutriPrecargar(()=>{ if(document.getElementById('page-alumnos').classList.contains('active') && !_nvAbierta) renderTablaAlumnos(); });
+  tbody.innerHTML=lista.map(({a})=>{ const si=_tieneNutri(a), n=si?nutriPendientes(a.id):0; return `<tr>
     <td style="font-weight:500">${escaparHTML(a.nombre)}</td>
     <td style="font-size:0.8rem">${escaparHTML(a.dias.join(', '))}</td>
     <td>${escaparHTML(a.frecuencia)}x/sem</td>
     <td style="font-weight:600;color:var(--verde)">$${parseFloat(a.monto||0).toLocaleString('es-AR')}</td>
+    <td><button type="button" class="nu-cel${si?' si':''}" onclick="_alNutri(event,'${a.id}')">${si?`${ic('apple')} Seguimiento${n?` · ${n} para PULSO`:''}`:'+ Sumar'}</button></td>
     <td>${badgeEstado(a.estado)}</td>
     <td><button class="btn btn-secondary btn-sm" onclick="verAlumno('${a.id}')">Ver</button></td>
-  </tr>`).join('');
+  </tr>`; }).join('');
   // Celu: una fila compacta por alumno con lo que se mira en el gimnasio —
   // quién entrena hoy (anillo en el avatar), sus días, la próxima sesión,
   // el estado de la cuota y WhatsApp a un toque. El monto queda en Cobros.
@@ -4588,11 +4372,23 @@ function renderTablaAlumnos(){
         <div class="al-sub">${letras?`<span class="al-dias">${escaparHTML(letras)}</span>`:(_esOnline(a)?'<span class="al-online">Online</span>':'<span>Sin días</span>')}${prox?`<span class="al-prox${prox.hoy?' hoy':''}">· ${escaparHTML(prox.txt)}</span>`:''}</div>
       </div>
       <div class="al-der">
+        ${(()=>{ const si=_tieneNutri(a), n=si?nutriPendientes(a.id):0; return `<button type="button" class="al-nu${si?' si':''}" aria-label="${si?'Nutrición: seguimiento':'Sumar Nutrición'}" onclick="_alNutri(event,'${a.id}')">${ic('apple')}${n?`<b>${n}</b>`:''}</button>`; })()}
         <span class="al-cuota ${cuota.cls}">${escaparHTML(cuota.txt)}</span>
-        ${a.telefono?`<button type="button" class="al-wa" aria-label="WhatsApp" onclick="_abrirWhatsAppAlumno(event,'${a.id}')">${ic('wa')}</button>`:''}
+        ${a.telefono?`<button type="button" class="al-wa" aria-label="WhatsApp" onclick="_abrirWhatsAppAlumno(event,'${a.id}')">${ic('wa')}</button>`:'<span class="al-wa-vacio"></span>'}
       </div>
     </div>`;
   }).join('');
+}
+
+// Nutrición (v1.28): hace Nutrición si está tildado o tiene su planilla cargada
+function _tieneNutri(a){ return !!a && (a.tieneNutri==='si' || !!planParseUrl(a.nutriDrive)); }
+// Manzana de la lista: con planilla, abre el seguimiento; si no, Editar alumno en el link de Nutri
+function _alNutri(ev,id){
+  if(ev) ev.stopPropagation();
+  const a=alumnos.find(x=>x.id===id); if(!a) return;
+  if(planParseUrl(a.nutriDrive)){ abrirNutri(id); return; }
+  abrirModalAlumno(id);
+  setTimeout(()=>{ const i=document.getElementById('a-nutriDrive'); if(i){ i.scrollIntoView({block:'center'}); i.focus(); } },60);
 }
 
 // Línea de estado bajo el campo Email del modal de alumno
@@ -4750,11 +4546,6 @@ async function guardarAlumno(){
   btn.innerHTML='Guardar alumno';btn.disabled=false;
 }
 
-function pdBadge(estado){
-  if(estado==='activo') return `<span class="pd-badge-activo">Activo</span>`;
-  if(estado==='pausado') return `<span class="pd-badge-pausado">Pausado</span>`;
-  return `<span class="pd-badge-inactivo">Inactivo</span>`;
-}
 
 // ── Entrevista del alumno en la ficha (26/11) ──
 // La salud y la declaración de apto quedan siempre a la vista; el resto, desplegable.
@@ -5520,11 +5311,6 @@ async function eliminarMolestia(id,idx){
   }catch(e){toast('Error al guardar');}
 }
 
-// Biblioteca/Progresión interna deshabilitada (handoff biblioteca-a-mapeo-externo,
-// reversión a Mapeo por alumno). Desde el 24/11 las pestañas Biblioteca y
-// Progresion_* ya no se leen (Luca las puede borrar); las variables biblioteca y
-// progresionActual quedan vacías solo para no cambiar el formato de mc_cache.
-
 async function sincronizarTodosCalendar(){
   const activos=alumnos.filter(a=>a.estado==='activo');
   if(!activos.length){toast('No hay alumnos activos');return;}
@@ -5804,12 +5590,8 @@ async function eliminarGasto(id){
   catch(e){toast('Error al eliminar');}
 }
 
-// ── NUTRICIÓN SHEETS ──
-async function guardarClientesNutriEnSheets(){
-  const values=clientesNutri.map(c=>[c.id,c.nombre,c.telefono||'',c.estado,c.notas||'']);
-  await sheetsReplaceRange(RANGO.NUTRICION_WRITE, values);
-}
-// Actualiza (o agrega) solo la fila de este mes+cliente. Si el registro ya
+// ── NUTRICIÓN: COBROS (en Cobros → Por mes desde la 1.28) ──
+// Actualiza (o agrega) solo la fila de este mes+alumno. Si el registro ya
 // no existe en memoria (se eliminó), vacía la fila en vez de borrarla —
 // la carga la ignora igual (filtra filas sin mes/id, ver cargarDatos()).
 async function guardarCobroNutriFila(mk, cid){
@@ -5824,137 +5606,6 @@ async function guardarCobroNutriFila(mk, cid){
   }
 }
 
-// ── NUTRICIÓN RENDER ──
-function initNutriMeses(){
-  const sel=document.getElementById('nutri-mes-select');
-  const d=new Date(); sel.innerHTML='';
-  for(let i=0;i<6;i++){
-    const m=new Date(d.getFullYear(),d.getMonth()-i,1);
-    const key=`${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,'0')}`;
-    sel.innerHTML+=`<option value="${key}"${i===0?' selected':''}>${MESES[m.getMonth()]} ${m.getFullYear()}</option>`;
-  }
-}
-
-function renderNutri(){
-  const mk=document.getElementById('nutri-mes-select').value;
-
-  // Combinar clientes nutri dedicados + alumnos con tieneNutri=si
-  // También los alumnos con planilla de Nutri cargada (27/11: seguimiento semanal desde la app)
-  const alumnosNutri=alumnos.filter(a=>(a.tieneNutri==='si'||planParseUrl(a.nutriDrive))&&a.estado==='activo');
-  nutriPrecargar(()=>{ if(document.getElementById('page-nutricion').classList.contains('active') && !_nvAbierta) renderNutri(); });
-  const todosClientes=[
-    ...clientesNutri.filter(c=>c.estado==='activo'),
-    ...alumnosNutri.filter(a=>!clientesNutri.find(c=>c.id===a.id)) // evitar duplicados
-  ];
-
-  // Resumen
-  let totalMes=0;
-  todosClientes.forEach(c=>{const p=cobrosNutri[mk]&&cobrosNutri[mk][c.id]; if(p&&p.monto) totalMes+=parseFloat(p.monto);});
-  document.getElementById('nutri-resumen').innerHTML=`
-    <div style="display:flex;gap:1rem;flex-wrap:wrap">
-      <div class="stat" style="flex:1;min-width:150px">
-        <span class="stat-label">Clientes activos</span>
-        <span class="stat-val">${todosClientes.length}</span>
-        <span class="stat-sub">seguimiento nutricional</span>
-      </div>
-      <div class="stat" style="flex:1;min-width:150px">
-        <span class="stat-label">Cobrado este mes</span>
-        <span class="stat-val" style="color:var(--marron)">$${totalMes.toLocaleString('es-AR')}</span>
-        <span class="stat-sub">nutrición</span>
-      </div>
-    </div>
-  `;
-
-  const lista=document.getElementById('nutri-lista');
-  if(!todosClientes.length){
-    lista.innerHTML='<div class="table-wrap" style="padding:2rem;text-align:center;color:var(--suave)">No hay clientes. Agregá el primero o activá nutrición en un alumno.</div>';
-    return;
-  }
-
-  lista.innerHTML=`<div style="display:flex;flex-direction:column;gap:0.75rem">
-    ${todosClientes.map(c=>{
-      const p=(cobrosNutri[mk]&&cobrosNutri[mk][c.id])||{monto:'',fecha:''};
-      const esAlumno=alumnos.find(a=>a.id===c.id);
-      const waBtn=c.telefono
-        ?`<a href="https://wa.me/54${c.telefono.replace(/\D/g,'')}" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none">WhatsApp</a>`:'';
-      return `<div class="cobro-row" style="flex-wrap:wrap;gap:0.75rem">
-        <div class="cobro-info">
-          <div class="cobro-nombre">${escaparHTML(c.nombre)} ${esAlumno?'<span class="badge badge-verde" style="font-size:0.65rem">Alumno</span>':badgeEstado(c.estado)}</div>
-          ${c.telefono?`<div class="cobro-detalle">${c.telefono}</div>`:''}
-        </div>
-        <div style="display:flex;align-items:center;gap:0.5rem">
-          ${waBtn}
-          ${!esAlumno?`<button class="btn btn-secondary btn-sm" onclick="editarClienteNutri('${c.id}')">Editar</button>
-          <button class="btn btn-danger btn-sm" onclick="eliminarClienteNutri('${c.id}')">×</button>`:''}
-          ${esAlumno&&planParseUrl(esAlumno.nutriDrive)?`<button class="btn btn-primary btn-sm" onclick="abrirNutri('${c.id}')">Seguimiento${nutriPendientes(c.id)?` · ${nutriPendientes(c.id)} para PULSO`:''}</button>`:''}
-          ${esAlumno?`<button class="btn btn-secondary btn-sm" onclick="verAlumno('${c.id}')">Ver perfil</button>`:''}
-        </div>
-        <div style="width:100%;padding-top:0.75rem;border-top:1px solid var(--borde);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
-          <span style="font-size:0.78rem;color:var(--suave);font-weight:500">Pago ${MESES[parseInt(mk.split('-')[1])-1]}:</span>
-          ${p.monto
-            ?`<span style="font-weight:600;color:var(--marron)">$${parseFloat(p.monto).toLocaleString('es-AR')}</span>
-               <span style="font-size:0.72rem;color:var(--suave)">${p.fecha}</span>
-               <button class="btn btn-secondary btn-sm" data-monto="${escaparHTML(String(p.monto))}" onclick="editarPagoNutri('${mk}','${c.id}',this.dataset.monto)">Editar</button>
-               <button class="btn btn-danger btn-sm" onclick="eliminarPagoNutri('${mk}','${c.id}')">×</button>`
-            :`<div style="display:flex;gap:0.4rem;align-items:center">
-                <input type="number" id="nutri-pago-${c.id}" placeholder="Monto cobrado" style="width:130px;padding:0.35rem 0.5rem;border:1px solid var(--borde);border-radius:4px;font-size:0.85rem;background:var(--blanco)"/>
-                <button class="btn btn-primary btn-sm" onclick="registrarPagoNutri('${mk}','${c.id}')">Registrar</button>
-              </div>`
-          }
-        </div>
-      </div>`;
-    }).join('')}
-  </div>`;
-}
-
-function abrirModalNutri(id=null){
-  editandoNutriId=id;
-  document.getElementById('nutri-modal-titulo').textContent=id?'Editar cliente':'Nuevo cliente nutricional';
-  ['nc-nombre','nc-telefono','nc-notas'].forEach(f=>document.getElementById(f).value='');
-  document.getElementById('nc-estado').value='activo';
-  if(id){
-    const c=clientesNutri.find(x=>x.id===id); if(!c) return;
-    document.getElementById('nc-nombre').value=c.nombre;
-    document.getElementById('nc-telefono').value=c.telefono||'';
-    document.getElementById('nc-estado').value=c.estado;
-    document.getElementById('nc-notas').value=c.notas||'';
-  }
-  document.getElementById('modal-nutri').classList.add('open');
-}
-
-async function guardarClienteNutri(){
-  const nombre=document.getElementById('nc-nombre').value.trim();
-  if(!nombre){toast('El nombre es obligatorio');return;}
-  const cliente={
-    id:editandoNutriId||crypto.randomUUID(),
-    nombre,
-    telefono:document.getElementById('nc-telefono').value.trim(),
-    estado:document.getElementById('nc-estado').value,
-    notas:document.getElementById('nc-notas').value.trim()
-  };
-  const btn=document.getElementById('btn-guardar-nutri');
-  btn.disabled=true;btn.textContent='Guardando...';
-  try{
-    if(editandoNutriId){const i=clientesNutri.findIndex(x=>x.id===editandoNutriId);clientesNutri[i]=cliente;}
-    else clientesNutri.push(cliente);
-    await guardarClientesNutriEnSheets();
-    toast('Cliente guardado ✓');
-    cerrarModal('modal-nutri');
-    renderNutri();
-  }catch(e){toast('Error al guardar');}
-  btn.disabled=false;btn.textContent='Guardar';
-}
-
-function editarClienteNutri(id){abrirModalNutri(id);}
-
-async function eliminarClienteNutri(id){
-  const c=clientesNutri.find(x=>x.id===id);
-  if(!confirm('¿Eliminar a '+c.nombre+'?')) return;
-  clientesNutri=clientesNutri.filter(x=>x.id!==id);
-  try{await guardarClientesNutriEnSheets();toast('Cliente eliminado');renderNutri();}
-  catch(e){toast('Error al eliminar');}
-}
-
 async function _registrarPagoNutriBase(mk,id,monto,renderFn){
   if(!monto||isNaN(monto)){toast('Ingresá un monto válido');return;}
   if(!cobrosNutri[mk]) cobrosNutri[mk]={};
@@ -5965,7 +5616,7 @@ async function _registrarPagoNutriBase(mk,id,monto,renderFn){
 async function registrarPagoNutri(mk,id){
   const input=document.getElementById(`nutri-pago-${id}`);
   const monto=input?input.value.trim():'';
-  return _registrarPagoNutriBase(mk,id,monto,renderNutri);
+  return _registrarPagoNutriBase(mk,id,monto,renderCobros);
 }
 
 async function _editarPagoNutriBase(mk,id,valorActual,renderFn){
@@ -5979,7 +5630,7 @@ async function _editarPagoNutriBase(mk,id,valorActual,renderFn){
   catch(e){toast('Error al guardar');}
 }
 async function editarPagoNutri(mk,id,valorActual){
-  return _editarPagoNutriBase(mk,id,valorActual,renderNutri);
+  return _editarPagoNutriBase(mk,id,valorActual,renderCobros);
 }
 
 async function _eliminarPagoNutriBase(mk,id,mensaje,renderFn){
@@ -5989,7 +5640,7 @@ async function _eliminarPagoNutriBase(mk,id,mensaje,renderFn){
   catch(e){toast('Error al guardar');}
 }
 async function eliminarPagoNutri(mk,id){
-  return _eliminarPagoNutriBase(mk,id,'Pago eliminado',renderNutri);
+  return _eliminarPagoNutriBase(mk,id,'Pago de Nutrición eliminado',renderCobros);
 }
 
 // ── GOOGLE CALENDAR API ──
@@ -6112,21 +5763,6 @@ function calcularEdad(fechaNac){
   const m=hoy.getMonth()-nac.getMonth();
   if(m<0||(m===0&&hoy.getDate()<nac.getDate())) edad--;
   return isNaN(edad)?null:edad;
-}
-function calcularIMC(peso,estatura){
-  if(!peso||!estatura) return null;
-  const p=parseFloat(peso);
-  const e=parseFloat(estatura)/100; // cm a metros
-  if(!p||!e) return null;
-  return (p/(e*e)).toFixed(1);
-}
-function imc_categoria(imc){
-  if(!imc) return '';
-  const v=parseFloat(imc);
-  if(v<18.5) return 'Bajo peso';
-  if(v<25) return 'Normal';
-  if(v<30) return 'Sobrepeso';
-  return 'Obesidad';
 }
 
 // Base compartida: cambia el estado de un cobro (pagado/pendiente) y re-renderiza
@@ -6811,6 +6447,7 @@ function renderCobros(){
         </div>
       </div>
       ${bonoHtml?`<div class="bono-toggle">${bonoHtml}</div>`:''}
+      ${_nutriCobroHtml(mk,a)}
     </div>`;
   }
 
@@ -6835,6 +6472,19 @@ function renderCobros(){
       </div>
     </div>
   `;
+}
+
+// Cobro de Nutrición del mes en la tarjeta (v1.28): para quien hace Nutrición o ya tiene un pago ese mes
+function _nutriCobroHtml(mk,a){
+  const p=cobrosNutri[mk]&&cobrosNutri[mk][a.id];
+  if(!_tieneNutri(a) && !(p&&p.monto)) return '';
+  const mes=MESES[parseInt(mk.split('-')[1])-1].toLowerCase();
+  if(p&&p.monto) return `<div class="nutri-cobro">${ic('apple')}<span>Nutrición ${mes}: <b>$${(parseFloat(p.monto)||0).toLocaleString('es-AR')}</b>${p.fecha?' · '+escaparHTML(p.fecha):''}</span>
+    <span class="nc-acc"><button class="btn btn-secondary btn-sm" data-monto="${escaparHTML(String(p.monto))}" onclick="editarPagoNutri('${mk}','${a.id}',this.dataset.monto)">Editar</button>
+    <button class="btn btn-danger btn-sm" onclick="eliminarPagoNutri('${mk}','${a.id}')">×</button></span></div>`;
+  return `<div class="nutri-cobro">${ic('apple')}<span>Nutrición ${mes}</span>
+    <span class="nc-acc"><input type="number" inputmode="numeric" id="nutri-pago-${a.id}" placeholder="Monto"/>
+    <button class="btn btn-primary btn-sm" onclick="registrarPagoNutri('${mk}','${a.id}')">Registrar</button></span></div>`;
 }
 
 // ── MODAL ──
@@ -6951,7 +6601,7 @@ function renderMiPerfil(){
   const regs=asistencias.filter(x=>x[0]===MI_ID).map(x=>[x[1],x[2]]);
   const activos=alumnos.filter(x=>x.estado==='activo');
   const sesiones=activos.reduce((n,x)=>n+x.dias.length,0);
-  const nutriN=clientesNutri.filter(c=>c.estado==='activo').length+activos.filter(x=>x.tieneNutri==='si'&&!clientesNutri.find(c=>c.id===x.id)).length;
+  const nutriN=activos.filter(_tieneNutri).length;
   const alias=p.alias||ALIAS_PAGO;
   const insta=(p.instagram||'').replace(/^@/,'');
   const temaCalma=document.documentElement.dataset.tema==='calma';
@@ -7737,7 +7387,6 @@ function abrirArmarDia(id){
   planVista.ordenar=false;
   planRenderTodo();
 }
-function _pdClave(it){ return `${it.h}|${it.f}`; }
 function _pvBarraElegir(){
   const n=planVista.elegidos.length;
   return `<div class="pv-elegir-bar" id="pv-elegir-bar"><div class="cuenta">${n?`<b>${n}</b> elegido${n!==1?'s':''} · 3 series c/u`:'Tocá los ejercicios en el orden en que se van a hacer'}</div><button type="button" data-pv="elegir-listo"${n?'':' disabled'}>${_pdHoy(planVista.alumnoId)?'Volver al plan':'Armar plan'} →</button></div>`;
@@ -7891,12 +7540,7 @@ function _planIrPestana(i,dir){
   if(body){ body.scrollTop=0; body.classList.add(dir>0?'pv-entra-der':'pv-entra-izq'); }
 }
 
-function _pvCampo(cel,etq,inputmode,ph){
-  const ro=cel.formula;
-  return `<div class="pv-campo"><label>${etq}${ro?' <span class="pv-formula" title="Fórmula: solo lectura">ƒ</span>':''}</label><input type="text" inputmode="${inputmode}" data-fila="${cel.fila}" data-col="${cel.col}" data-orig="${escaparHTML(cel.text)}" value="${escaparHTML(cel.text)}" placeholder="${escaparHTML(ph||'—')}"${ro?' readonly':''} autocomplete="off"></div>`;
-}
 // ══ FUERZA (v2): un ejercicio a la vez, referencia de la semana pasada, − / +, RIR con RPE ══
-function _pvEjCargado(c){ return !!(c.r.text||c.kg.text); }
 const _pvNum=t=>{ const v=parseFloat(String(t||'').replace(',','.')); return isNaN(v)?null:v; };
 // Formato de kilos igual al que ya usa la planilla (coma o punto)
 function _pvFmtKg(datos,n){
@@ -7905,10 +7549,6 @@ function _pvFmtKg(datos,n){
   return datos.coma?s.replace('.',','):s;
 }
 const _pvRpe=rir=>{ const v=parseInt(rir,10); return isNaN(v)?null:Math.max(1,10-v); };
-const PV_INFO={
-  rir:'<b>RIR · repeticiones en reserva.</b> Cuántas repeticiones más podrías haber hecho con buena técnica al terminar la serie. 0 = no te quedaba ninguna; 3 = te sobraban 3.',
-  rpe:'<b>RPE · esfuerzo percibido</b>, de 1 a 10: qué tan dura se sintió la serie. Se calcula del RIR (RPE ≈ 10 − RIR): RPE 10 es el máximo esfuerzo; RPE 7, que te quedaban unas 3.'
-};
 function _pvClaveDia(sel){ return `${sel.dia}-${sel.sem}`; }
 // Un ejercicio está LISTO solo cuando se toca "Listo" (o el día entero con "Terminé el día").
 // Tener valores cargados no alcanza: la planilla puede traer de antemano lo que hay que hacer.
@@ -8691,7 +8331,6 @@ let nutriCache={};   // alumnoId → {url, estado:'cargando'|'ok'|'error', datos
 const NUTRI_VIEJO_MS=30000;
 function _nvAlumno(id){ return id===PORTAL_ID ? _portalComoAlumno() : alumnos.find(x=>x.id===id); }
 function _nvUrl(a){ return String((a&&a.nutriDrive)||'').trim(); }
-function nutriEntrada(id){ return nutriCache[id]||null; }
 // Trae (o reusa) la planilla. forzar: aunque esté al día (al abrir la vista)
 function nutriAsegurar(a,forzar){
   const url=_nvUrl(a), p=planParseUrl(url);
@@ -8802,7 +8441,7 @@ function _nvOcultar(){
   _nvFotoCerrar();
   _nvAbierta=false; nutriVista=null;
   const c=document.getElementById('nutri-vista'); c.style.display='none'; c.innerHTML='';
-  if(document.getElementById('page-nutricion')?.classList.contains('active')) renderNutri();
+  if(document.getElementById('page-alumnos')?.classList.contains('active')) renderTablaAlumnos();
   if(document.getElementById('page-dashboard')?.classList.contains('active')) renderDashboard();
 }
 function cerrarNutri(){
