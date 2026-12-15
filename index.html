@@ -741,6 +741,29 @@ button.yo-dato.destacado .i{color:var(--pd-verde)}
 .venc-badge{font-size:0.7rem;font-weight:700;padding:0.3rem 0.6rem;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .venc-badge.rojo{background:var(--rojo-bg);color:var(--rojo)}
 .venc-badge.amarillo{background:var(--amarillo-bg);color:var(--amarillo)}
+/* Correr vencimiento (15/12) */
+.venc-correr{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:5px 10px;border-radius:20px;border:1px solid var(--borde);background:transparent;color:var(--verde);font-family:inherit;font-size:.72rem;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+.venc-correr svg{width:13px;height:13px}
+.cv-velo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900}
+.cv-hoja{position:fixed;left:0;right:0;bottom:0;z-index:901;max-width:560px;margin:0 auto;background:var(--blanco);border-radius:20px 20px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.3);font-family:inherit;color:var(--texto)}
+.cv-asa{width:40px;height:4px;border-radius:4px;margin:0 auto 12px;background:color-mix(in srgb,var(--suave) 40%,transparent)}
+.cv-hoja h3{font-size:1.08rem;margin:0}
+.cv-sub{font-size:.8rem;color:var(--suave);margin:3px 0 16px}
+.cv-lbl{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin:0 0 7px}
+.cv-ops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.cv-op{border:1px solid var(--borde);border-radius:12px;padding:10px 6px;text-align:center;background:transparent;color:var(--texto);font-family:inherit;cursor:pointer}
+.cv-op b{display:block;font-size:.85rem}.cv-op small{display:block;font-size:.7rem;color:var(--suave);margin-top:3px}
+.cv-op.on{border-color:var(--verde);background:var(--verde-bg)}.cv-op.on small{color:var(--verde)}
+.cv-fecha{width:100%;margin:-6px 0 16px;padding:10px 12px;border-radius:12px;border:1px solid var(--borde);background:transparent;color:var(--texto);font-family:inherit;font-size:.9rem}
+.cv-chips{display:flex;gap:8px;margin-bottom:16px}
+.cv-chip{border:1px solid var(--borde);border-radius:20px;padding:7px 14px;font-size:.8rem;background:transparent;color:var(--texto);font-family:inherit;cursor:pointer}
+.cv-chip.on{border-color:var(--verde);background:var(--verde-bg);color:var(--verde);font-weight:700}
+.cv-prev{border-radius:12px;background:var(--verde-bg);padding:11px 13px;font-size:.8rem;line-height:1.45;margin-bottom:16px}
+.cv-prev b{color:var(--verde)}.cv-prev small{display:block;color:var(--suave);margin-top:5px;font-size:.72rem}
+.cv-btns{display:flex;gap:10px}
+.cv-btns button{flex:1;border-radius:12px;padding:13px;font-family:inherit;font-size:.88rem;font-weight:700;border:1px solid var(--borde);background:transparent;color:var(--texto);cursor:pointer}
+.cv-btns .pri{background:var(--verde);color:var(--sobre-acento);border-color:var(--verde);flex:1.6}
+.cv-btns .pri:disabled{opacity:.45}
 .venc-badge.verde{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
 .venc-badge.gris{background:color-mix(in srgb,var(--suave) 12%,transparent);color:var(--suave)}
 @media(max-width:640px){
@@ -2473,7 +2496,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.24 · 15/12/2026';
+const VERSION_APP = '1.25 · 15/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -4283,7 +4306,7 @@ function _rcAtender(activos, fz, finde){
         ? `cuota vencida${r.ciclosAdeudados>1?` · ${r.ciclosAdeudados} ciclos`:''}`
         : (r.diasParaVencer<=0?'cuota vence hoy':`cuota vence en ${r.diasParaVencer} día${r.diasParaVencer===1?'':'s'}`);
       const monto=parseFloat(a.monto||0);
-      items.push(`<div class="rc-item"><span class="dot" style="background:var(--${r.categoria==='vencido'?'rojo':'amarillo'})"></span><div><b>${escaparHTML(a.nombre)} · ${txt}</b><small>Día de pago ${escaparHTML(String(r.diaPago||'—'))}${monto?` · $${monto.toLocaleString('es-AR')}`:''}</small></div>${yaPago?`<button class="rc-btn" onclick="irAVencimientos()">Ver</button>`:`<button class="rc-btn" onclick="marcarPagado('${mk}','${a.id}')">✓ Pagó</button>`}</div>`);
+      items.push(`<div class="rc-item"><span class="dot" style="background:var(--${r.categoria==='vencido'?'rojo':'amarillo'})"></span><div><b>${escaparHTML(a.nombre)} · ${txt}</b><small>Día de pago ${escaparHTML(String(r.diaPago||_diaPagoDia(a.diaPago)||'—'))}${monto?` · $${monto.toLocaleString('es-AR')}`:''}</small></div>${yaPago?`<button class="rc-btn" onclick="irAVencimientos()">Ver</button>`:`<button class="rc-btn" onclick="marcarPagado('${mk}','${a.id}')">✓ Pagó</button>`}</div>`);
     });
   if(!finde){
     activos.filter(a=>fz.info[a.id] && fz.info[a.id].act===fz.info[a.id].ult).forEach(a=>{
@@ -4569,7 +4592,7 @@ function abrirModalAlumno(id=null){
     document.getElementById('a-telefono').value=a.telefono||'';
     document.getElementById('a-email').value=a.email||'';
     document.getElementById('a-monto').value=a.monto||'';
-    document.getElementById('a-diaPago').value=a.diaPago||'';
+    document.getElementById('a-diaPago').value=_diaPagoDia(a.diaPago);
     document.getElementById('a-frecuencia').value=a.frecuencia||'2';
     document.getElementById('a-estado').value=a.estado||'activo';
     document.getElementById('a-modalidad').value=a.modalidad||'';
@@ -4625,7 +4648,9 @@ async function guardarAlumno(){
     dias,
     frecuencia: document.getElementById('a-frecuencia').value,
     monto: document.getElementById('a-monto').value,
-    diaPago: document.getElementById('a-diaPago').value.trim(),
+    // Si el día no cambió, se conserva el vencimiento corrido (ver _diaPagoInfo)
+    diaPago: (()=>{ const v=document.getElementById('a-diaPago').value.trim(), prev=editandoId?(alumnos.find(x=>x.id===editandoId)||{}).diaPago||'':'';
+      return prev && v===_diaPagoDia(prev) ? prev : v; })(),
     // Objetivos/Molestias: al editar un alumno existente, este modal no toca
     // estos campos (textareas ocultos, ver abrirModalAlumno) — se preserva lo
     // que ya haya, que puede tener estructura {texto,categoria/zona,estado,fecha}
@@ -6472,11 +6497,25 @@ const VENCE_PRONTO_DIAS=4;
 // `pagos` es opcional (default: _pagosDeAlumno(), que lee el `cobros` global)
 // — el portal no tiene `cobros` global ni el ID real del alumno, así que pasa
 // su propio array (ya parseado y ordenado) de forma explícita.
+// Día de pago (columna T). Normalmente "17". Con un vencimiento corrido (15/12):
+// "17|17/01/2027|08/01/2027" = día de pago | vencimiento fijado | día en que se corrió.
+// El vencimiento fijado vale para los pagos hechos hasta el día en que se corrió; un pago
+// posterior sigue el cálculo de siempre con el día nuevo. Así el portal lo ve sin tocar el proxy,
+// y una versión vieja de la app lee igual el día (parseInt).
+function _diaPagoInfo(v){
+  const p=String(v||'').split('|');
+  const dia=parseInt(p[0],10);
+  return {dia:isNaN(dia)?null:dia, ancla:_parseFechaPago(p[1]), desde:_parseFechaPago(p[2])};
+}
+const _diaPagoDia=v=>{ const d=_diaPagoInfo(v).dia; return d==null?'':String(d); };
 function calcularVencimiento(alumno, hoy, pagos=_pagosDeAlumno(alumno.id)){
   if(!alumno.diaPago) return {alumno, categoria:'sinFecha'};
-  const diaPago=parseInt(alumno.diaPago,10);
+  const dp=_diaPagoInfo(alumno.diaPago), diaPago=dp.dia;
+  if(diaPago==null) return {alumno, categoria:'sinFecha'};
   if(!pagos.length) return {alumno, categoria:'sinFecha'};
   const fechaUltimoPago=pagos[pagos.length-1];
+  // Vencimiento corrido a mano ("Correr vencimiento"): el último pago cubre hasta esa fecha
+  const ancla=(dp.ancla && dp.desde && fechaUltimoPago<=dp.desde) ? dp.ancla : null;
 
   // El pago se asigna al boundary de diaPago más CERCANO (antes o después) —
   // pagar unos días antes cubre el ciclo en curso, no el anterior; pagar unos
@@ -6485,7 +6524,8 @@ function calcularVencimiento(alumno, hoy, pagos=_pagosDeAlumno(alumno.id)){
   const inicioCubierto=_boundaryMasCercano(fechaUltimoPago, diaPago);
   const inicioActual=_boundaryHasta(hoy, diaPago);
 
-  let ciclosAdeudados=0, enMoraDesde=null, cursor=_boundarySiguiente(inicioCubierto, diaPago);
+  const primerVencimiento=ancla||_boundarySiguiente(inicioCubierto, diaPago);
+  let ciclosAdeudados=0, enMoraDesde=null, cursor=primerVencimiento;
   while(cursor<=inicioActual){
     if(!enMoraDesde) enMoraDesde=cursor;
     ciclosAdeudados++;
@@ -6495,7 +6535,7 @@ function calcularVencimiento(alumno, hoy, pagos=_pagosDeAlumno(alumno.id)){
   if(ciclosAdeudados>0){
     return {alumno, categoria:'vencido', diaPago, fechaUltimoPago, ciclosAdeudados, enMoraDesde};
   }
-  const proximoVencimiento=_boundarySiguiente(inicioCubierto, diaPago);
+  const proximoVencimiento=primerVencimiento;
   const diasParaVencer=Math.round((proximoVencimiento-hoy)/86400000);
   if(diasParaVencer<=VENCE_PRONTO_DIAS){
     return {alumno, categoria:'vencePronto', diaPago, fechaUltimoPago, proximoVencimiento, diasParaVencer};
@@ -6546,6 +6586,7 @@ async function renderVencimientos(){
       <div class="venc-info">
         <div class="venc-nombre">${escaparHTML(a.nombre)}</div>
         <div class="venc-detalle">Día de pago: ${diaPagoTxt}<button type="button" class="venc-edit-dia" data-alumno-id="${escaparHTML(a.id)}" title="Corregir día de pago"><svg class="i s"><use href="#i-edit"/></svg></button> · ${escaparHTML(resto)}</div>
+        ${r.categoria==='sinFecha'?'':`<button type="button" class="venc-correr" data-alumno-id="${escaparHTML(a.id)}">${ic('cal')} Correr vencimiento</button>`}
       </div>
       <span class="venc-badge ${color}">${escaparHTML(badge)}</span>
     </div>`;
@@ -6571,6 +6612,9 @@ async function renderVencimientos(){
   document.getElementById('vencimientos-lista').querySelectorAll('.venc-edit-dia').forEach(btn=>{
     btn.addEventListener('click', ()=>editarDiaPagoVencimiento(btn.dataset.alumnoId));
   });
+  document.getElementById('vencimientos-lista').querySelectorAll('.venc-correr').forEach(btn=>{
+    btn.addEventListener('click', ()=>abrirCorrerVencimiento(btn.dataset.alumnoId));
+  });
 }
 
 // Corrección manual del día de pago desde la propia tarjeta de Vencimientos
@@ -6580,16 +6624,97 @@ async function renderVencimientos(){
 async function editarDiaPagoVencimiento(alumnoId){
   const alumno=alumnos.find(x=>x.id===alumnoId);
   if(!alumno) return;
-  const nuevo=prompt(`Día de pago de ${alumno.nombre} (1-31):`, alumno.diaPago||'');
+  const nuevo=prompt(`Día de pago de ${alumno.nombre} (1-31):`, _diaPagoDia(alumno.diaPago));
   if(nuevo===null) return;
   const n=parseInt(nuevo,10);
   if(isNaN(n)||n<1||n>31){toast('Ingresá un día válido entre 1 y 31');return;}
+  if(String(n)===_diaPagoDia(alumno.diaPago)) return;   // sin cambios: el vencimiento corrido queda
   alumno.diaPago=String(n);
   try{
     await guardarFilaAlumno(alumno);
     toast('Día de pago actualizado ✓');
     await renderVencimientos();
   }catch(e){toast('Error al guardar');}
+}
+
+// ══ CORRER VENCIMIENTO (15/12, maqueta aprobada por Luca) ══
+// Para cuando un alumno corta (viaje, pausa) y retoma: el ciclo se corre PARA SIEMPRE al día
+// nuevo. No toca los pagos: guarda en la columna T "día|vencimiento|hoy" (ver _diaPagoInfo) y
+// deja una nota automática en Seguimiento.
+let _cv=null;   // {id, base:Date, dias:7|14|0, fecha:Date|null, motivo}
+const _cvFmt=d=>d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
+const _cvMas=(d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const _cvIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function abrirCorrerVencimiento(id){
+  const a=alumnos.find(x=>x.id===id); if(!a) return;
+  const hoy=new Date(); hoy.setHours(0,0,0,0);
+  const r=calcularVencimiento(a,hoy);
+  const base=r.categoria==='vencido'?r.enMoraDesde:r.proximoVencimiento;
+  if(!base) return;
+  _cv={id, base, dias:7, fecha:null, motivo:''};
+  _cvPintar();
+}
+function _cvDestino(){ return _cv.dias?_cvMas(_cv.base,_cv.dias):_cv.fecha; }
+function _cvPintar(){
+  let c=document.getElementById('cv-capa');
+  if(!_cv){ if(c) c.remove(); return; }
+  const a=alumnos.find(x=>x.id===_cv.id); if(!a){ _cv=null; if(c) c.remove(); return; }
+  if(!c){ c=document.createElement('div'); c.id='cv-capa'; document.body.appendChild(c); }
+  const dest=_cvDestino(), hoy=new Date(); hoy.setHours(0,0,0,0);
+  const op=(n,tit)=>`<button type="button" class="cv-op${_cv.dias===n?' on':''}" data-cv="dias" data-n="${n}"><b>${tit}</b><small>${n?_cvFmt(_cvMas(_cv.base,n)):(_cv.fecha&&!_cv.dias?_cvFmt(_cv.fecha):'Elegir fecha')}</small></button>`;
+  const chip=m=>`<button type="button" class="cv-chip${_cv.motivo===m?' on':''}" data-cv="motivo" data-m="${m}">${m}</button>`;
+  c.innerHTML=`<div class="cv-velo" data-cv="cerrar"></div><div class="cv-hoja" role="dialog" aria-label="Correr vencimiento">
+    <div class="cv-asa"></div>
+    <h3>Correr vencimiento</h3>
+    <div class="cv-sub">${escaparHTML(a.nombre)} · ${_cv.base<hoy?'venció':'hoy vence'} el <b>${_cvFmt(_cv.base)}</b> (día de pago ${escaparHTML(_diaPagoDia(a.diaPago))})</div>
+    <div class="cv-lbl">¿Hasta cuándo?</div>
+    <div class="cv-ops">${op(7,'+1 semana')}${op(14,'+2 semanas')}${op(0,'Otro día')}</div>
+    <input type="date" id="cv-fecha" class="cv-fecha" min="${_cvIso(_cvMas(hoy,1))}" value="${_cv.fecha?_cvIso(_cv.fecha):''}" style="${_cv.dias?'display:none':''}">
+    <div class="cv-lbl">Motivo</div>
+    <div class="cv-chips">${chip('Viaje')}${chip('Pausa')}${chip('Otro')}</div>
+    <div class="cv-prev">${dest?`Desde ahora vence el <b>${_cvFmt(dest)}</b> y después <b>cada ${dest.getDate()}</b> de cada mes.`:'Elegí la fecha nueva de vencimiento.'}
+      <small>Los pagos no se tocan. Queda anotado en su Seguimiento y lo ve en su portal.</small></div>
+    <div class="cv-btns"><button type="button" data-cv="cerrar">Cancelar</button><button type="button" class="pri" data-cv="guardar"${dest?'':' disabled'}>${dest?'Correr al '+_cvFmt(dest):'Correr'}</button></div>
+  </div>`;
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-cv]'); if(!b||!_cv) return;
+  const k=b.dataset.cv;
+  if(k==='cerrar'){ _cv=null; _cvPintar(); return; }
+  if(k==='dias'){ _cv.dias=+b.dataset.n; _cvPintar(); if(!_cv.dias){ const f=document.getElementById('cv-fecha'); if(f){ f.focus(); try{ f.showPicker(); }catch(e){} } } return; }
+  if(k==='motivo'){ _cv.motivo=_cv.motivo===b.dataset.m?'':b.dataset.m; _cvPintar(); return; }
+  if(k==='guardar') guardarCorrerVencimiento(b);
+});
+document.addEventListener('change',ev=>{
+  if(ev.target.id!=='cv-fecha'||!_cv) return;
+  const m=String(ev.target.value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  _cv.fecha=m?new Date(+m[1],+m[2]-1,+m[3]):null;
+  _cvPintar();
+});
+async function guardarCorrerVencimiento(btn){
+  const a=alumnos.find(x=>x.id===_cv.id), dest=_cvDestino(); if(!a||!dest) return;
+  const hoy=new Date(); hoy.setHours(0,0,0,0);
+  if(dest<=hoy){ toast('Elegí una fecha a partir de mañana'); return; }
+  const dmy=d=>d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const antes=a.diaPago, desde=_cvFmt(_cv.base), motivo=_cv.motivo;
+  btn.disabled=true;
+  a.diaPago=`${dest.getDate()}|${dmy(dest)}|${dmy(hoy)}`;
+  try{
+    await guardarFilaAlumno(a);
+  }catch(e){
+    a.diaPago=antes;
+    toast('No se pudo guardar: el vencimiento quedó como estaba');
+    btn.disabled=false;
+    return;
+  }
+  _cv=null; _cvPintar();
+  let nota=true;
+  try{ await agregarEntradaSeguimiento(a.id, `Vencimiento corrido del ${desde} al ${_cvFmt(dest)}${motivo?' · '+motivo:''}`, null, [], 'auto'); }
+  catch(e){ nota=false; }
+  _cacheGuardar();
+  toast(nota?`Vencimiento corrido al ${_cvFmt(dest)} ✓`:`Vencimiento corrido al ${_cvFmt(dest)} ✓ (no se pudo anotar en Seguimiento)`);
+  await renderVencimientos();
+  try{ renderDashboard(); }catch(e){}
 }
 
 function renderCobros(){

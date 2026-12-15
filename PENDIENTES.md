@@ -26,8 +26,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - [ ] **Caché de 5 min del proxy** — auditoría del 24/11 (BAJO) — tras cambiar el token o pasar a inactivo, la respuesta vieja puede servirse hasta 5 min.
 - [ ] **Dispositivo del entrenador** — auditoría del 24/11 (BAJO, riesgo aceptado) — `mc_cache` (todos los datos) y el permiso de Google (todas las planillas y el calendario, 1 h) quedan en el dispositivo hasta "Cerrar sesión". Mitigación: bloqueo de pantalla.
 
-### Auditoría del 14/12 (fechas de pago y alumno nuevo: arreglado en la app 1.21; pestañas de Fuerza y RIR: proxy 1.6 publicado; Calendar: app 1.22; Nutrición: app 1.24)
-- [ ] **Vencimientos usa solo el último pago** (decisión de Luca) — `calcularVencimiento`: dos meses pagados juntos o un mes salteado no se reflejan.
+### Auditoría del 14/12 (fechas de pago y alumno nuevo: arreglado en la app 1.21; pestañas de Fuerza y RIR: proxy 1.6 publicado; Calendar: app 1.22; Nutrición: app 1.24; vencimientos: Correr vencimiento, app 1.25)
 - [ ] **Eliminar alumno deja filas sueltas** (BAJA) — `eliminarAlumno` no borra PlanDia, Revisados ni RirPortal, y si falla no relee la planilla (no pasa por `_escribirSheets`).
 - [ ] **La app no se refresca sola** (BAJA) — lo que marcan los online (Terminé el día, RIR) aparece recién al Sincronizar o reabrir.
 - [ ] **Repo público** (BAJA) — HISTORIAL/PENDIENTES/CLAUDE.md nombran alumnos (y quién hace Nutrición); "Referencia fondo.png" (1,2 MB) no se usa.
