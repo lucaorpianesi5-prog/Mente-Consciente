@@ -45,11 +45,15 @@
 //      (b) RirPortal guarda la fecha como TEXTO (appendRow la convertía en fecha y "5/1/2027" no era
 //      "05/01/2027": del 1 al 9 y de enero a septiembre el alumno no podía corregir su RIR del día).
 //      Las filas viejas, ya convertidas, se comparan normalizadas.
+//  12. [16/12, v1.7] Agenda: doGet devuelve "turnos" (solo alumnos presenciales activos: franjas, cupo,
+//      cantidad de alumnos por hora de la semana —nunca nombres— y SUS cambios de la semana) y
+//      agenda:true. Acciones "pedirCambio" y "cancelarCambio" (ver pedirCambio_() al final): escriben
+//      solo en la pestaña Cambios, solo filas de ese alumno. Luca acepta o rechaza desde la app.
 // ═══════════════════════════════════════════════════════════════════════
 
 // Versión del proxy: el portal la muestra al pie ("Proxy 1.0 · 25/11/2026") para saber si ya se publicó.
 // SUBIRLA CADA VEZ QUE SE CAMBIA ESTE ARCHIVO.
-const VERSION_PROXY = '1.6 · 14/12/2026';
+const VERSION_PROXY = '1.7 · 16/12/2026';
 
 const SHEET_ID_PORTAL = '1mHE-llV4vVZqwS-_mKjOmse_sOGJJaeO81jT6wOsUSY';
 
@@ -159,7 +163,11 @@ function doGet(e) {
 
     // [24/11] perfilEditable: avisa al portal que este proxy ya acepta la
     // entrevista inicial (acción "perfil" de doPost).
-    const resultado = { alumno, asistencias, frases, pagos, perfilEditable: true, planPortal: true, entrevista2: true, terminarDia: true, nutri: true, favoritas: true, rirPortal: true, version: VERSION_PROXY };
+    // [16/12] Agenda: lugares por hora de la semana y sus cambios de turno (solo presenciales activos)
+    let turnos = null;
+    try { if (_presencialActivo_(fila)) turnos = _turnosPortal_(ss, alumnosData, fila); } catch (tErr) { Logger.log('Turnos: ' + tErr); }
+
+    const resultado = { alumno, asistencias, frases, pagos, perfilEditable: true, planPortal: true, entrevista2: true, terminarDia: true, nutri: true, favoritas: true, rirPortal: true, agenda: true, turnos, version: VERSION_PROXY };
     const resultadoStr = JSON.stringify(resultado);
     try {
       cache.put(cacheKey, resultadoStr, CACHE_TTL_SEGUNDOS);
@@ -200,6 +208,8 @@ function doPost(e) {
     if (body.accion === 'favorita') return favorita_(body);   // [favoritas 27/11]
     if (body.accion === 'rir') return guardarRir_(body);   // [03/12] RIR del alumno online
     if (body.accion === 'quitarFavorita') return quitarFavorita_(body);
+    if (body.accion === 'pedirCambio') return pedirCambio_(body);   // [16/12] Agenda
+    if (body.accion === 'cancelarCambio') return cancelarCambio_(body);
 
     const idToken = body.id_token;
     if (!idToken) return _jsonOut({ error: 'missing_token' });
@@ -861,6 +871,189 @@ function guardarRir_(cuerpo) {
     }
     try { const c = CacheService.getScriptCache(); c.remove('plan_fuerza_' + token); c.remove('portal_' + token); } catch (e) {}
     return _jsonOut({ ok: true });
+  } catch (err) {
+    Logger.log(err);
+    return _jsonOut({ ok: false, error: 'server_error' });
+  }
+}
+
+// ══ [16/12, v1.7] AGENDA: cambio de turno de UNA sola semana ══════════════════════════════════
+// El alumno presencial ve su semana (domingo a sábado) y cuántos lugares quedan en cada hora de las
+// franjas de trabajo de Luca (NUNCA quiénes van), y le pide pasar UN turno de esta semana a otro
+// horario. Luca acepta o rechaza desde la app. Su horario fijo (columna C) no se toca nunca.
+// Pestaña "Cambios" (la crea el proxy o la app): A id · B alumnoId · C fecha vieja · D hora vieja ·
+// E fecha nueva · F hora nueva · G estado (pendiente/aceptado/rechazado/cancelado/deshecho) ·
+// H mensaje · I pedido el · J respondido el · K origen (portal/luca) · L Calendar (lo usa la app).
+// Reglas (iguales a las de index.html, bloque "TURNOS"; si se cambia una, cambiar la otra):
+//   · turnos de 1 h, contados por la HORA DE INICIO del turno (18:00-19:15 cuenta a las 18);
+//   · franjas y cupo en la pestaña Perfil (claves "franjas" y "cupoTurno"); si no están, las de abajo;
+//   · un pedido pendiente no ocupa lugar; se ocupa cuando Luca acepta;
+//   · el horario nuevo, como mínimo 24 h después de pedirlo; solo la semana actual;
+//   · no a un día en que el alumno ya entrena (sí a otra hora del mismo día de ese turno);
+//   · un pedido pendiente por alumno; vence solo si llega la hora pedida sin respuesta.
+const CAMBIOS_TIT_ = ['Id', 'Alumno', 'Fecha vieja', 'Hora vieja', 'Fecha nueva', 'Hora nueva', 'Estado', 'Mensaje', 'Pedido', 'Respondido', 'Origen', 'Calendar'];
+const FRANJAS_DEF_ = { 'Lunes': [[15, 20]], 'Martes': [[8, 10], [18, 20]], 'Miércoles': [[15, 20]], 'Jueves': [[18, 20]], 'Viernes': [[8, 10], [15, 20]] };
+const SEM_ = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const _sinTilde_ = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+// Fechas "sin zona": medianoche en milisegundos UTC del día de la zona del script (así no hay corrimientos)
+function _ahora_() {
+  const t = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd-HH-mm').split('-').map(Number);
+  return { ms: Date.UTC(t[0], t[1] - 1, t[2]), min: t[3] * 60 + t[4] };
+}
+const _dmy_ = ms => { const d = new Date(ms); return ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '/' + d.getUTCFullYear(); };
+const _msDe_ = s => { const m = String(s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : null; };
+const _diaDe_ = ms => SEM_[new Date(ms).getUTCDay()];
+function _semana_(hoyMs) { const dow = new Date(hoyMs).getUTCDay(); const s = []; for (let i = 0; i < 7; i++) s.push(hoyMs + (i - dow) * 864e5); return s; }
+function _turnosConfig_(ss) {
+  let franjas = FRANJAS_DEF_, cupo = 4, tel = '';
+  const h = ss.getSheetByName('Perfil');
+  if (h && h.getLastRow() >= 2) {
+    h.getRange(2, 1, Math.min(h.getLastRow() - 1, 60), 2).getDisplayValues().forEach(r => {
+      if (r[0] === 'franjas') { try { const f = JSON.parse(r[1]); if (f && typeof f === 'object' && !Array.isArray(f)) franjas = f; } catch (e) {} }
+      if (r[0] === 'cupoTurno') { const n = parseInt(r[1], 10); if (n >= 1 && n <= 20) cupo = n; }
+      if (r[0] === 'telefono') tel = String(r[1] || '').replace(/\D/g, '').slice(0, 15);   // el de Luca (Mi perfil), para "Escribirle"
+    });
+  }
+  return { franjas: franjas, cupo: cupo, tel: tel };
+}
+// Horas de inicio con turno ese día según las franjas ([[15,20]] → 15,16,17,18,19)
+function _horasDia_(franjas, dia) {
+  const k = Object.keys(franjas).find(x => _sinTilde_(x) === _sinTilde_(dia));
+  const hs = [];
+  ((k && franjas[k]) || []).forEach(f => { const i = +f[0], j = +f[1]; for (let h = i; h < j && h < 24; h++) if (h >= 0 && hs.indexOf(h) < 0) hs.push(h); });
+  return hs.sort((a, b) => a - b);
+}
+const _presencialActivo_ = r => (String(r[8] || '').trim() || 'activo') === 'activo' && !/online/i.test(String(r[22] || ''));
+// Hora de inicio del turno fijo de ese día (columna C/D): número, -1 si entrena sin horario, null si no entrena
+function _turnoDia_(r, dia) {
+  const dias = String(r[3] || '').split('|').map(_sinTilde_);
+  if (dias.indexOf(_sinTilde_(dia)) < 0) return null;
+  let txt = '';
+  String(r[2] || '').split('|').forEach(p => { const i = p.indexOf(':'); if (i > 0 && _sinTilde_(p.slice(0, i)) === _sinTilde_(dia)) txt = p.slice(i + 1); });
+  const m = txt.match(/(\d{1,2})[:.]\d{2}/) || txt.match(/^\s*(\d{1,2})\s*$/);
+  return m && +m[1] < 24 ? +m[1] : -1;
+}
+function _cambiosHoja_(ss, crear) {
+  let h = ss.getSheetByName('Cambios');
+  if (!h && crear) { h = ss.insertSheet('Cambios'); h.getRange(1, 1, 1, 12).setValues([CAMBIOS_TIT_]); }
+  return h;
+}
+function _cambiosLeer_(ss) {
+  const h = _cambiosHoja_(ss, false);
+  if (!h || h.getLastRow() < 2) return [];
+  return h.getRange(2, 1, h.getLastRow() - 1, 11).getDisplayValues()
+    .map((r, i) => ({ fila: i + 2, id: r[0], al: String(r[1]), fv: r[2], hv: parseInt(r[3], 10), fn: r[4], hn: parseInt(r[5], 10), estado: r[6], msg: r[7], origen: r[10] }))
+    .filter(c => c.id && c.al);
+}
+// Pendiente que ya llegó a la hora pedida sin respuesta
+const _vencido_ = (c, ahora) => { const ms = _msDe_(c.fn); return ms == null || ms < ahora.ms || (ms === ahora.ms && c.hn * 60 <= ahora.min); };
+// Cantidad de alumnos por fecha y hora de inicio, con los cambios aceptados aplicados
+function _ocupacion_(al, cambios, semana) {
+  // Solo cuentan los alumnos presenciales activos (igual que la app): un pausado con un cambio aceptado no ocupa lugar
+  const activos = {};
+  for (let i = 1; i < al.length; i++) if (al[i][0] && _presencialActivo_(al[i])) activos[String(al[i][0])] = true;
+  const acept = cambios.filter(c => c.estado === 'aceptado' && activos[c.al]), oc = {};
+  semana.forEach(ms => {
+    const f = _dmy_(ms), dia = _diaDe_(ms), o = {};
+    for (let i = 1; i < al.length; i++) {
+      const r = al[i];
+      if (!r[0] || !_presencialActivo_(r)) continue;
+      const h = _turnoDia_(r, dia);
+      if (h == null || h < 0) continue;
+      if (acept.some(c => c.al === String(r[0]) && c.fv === f)) continue;   // ese turno se movió
+      o[h] = (o[h] || 0) + 1;
+    }
+    acept.forEach(c => { if (c.fn === f && c.hn >= 0) o[c.hn] = (o[c.hn] || 0) + 1; });
+    oc[f] = o;
+  });
+  return oc;
+}
+// Lo que ve el portal: franjas, cupo, ocupación de la semana (solo cantidades) y SUS cambios de la semana
+function _turnosPortal_(ss, al, fila) {
+  const ahora = _ahora_(), semana = _semana_(ahora.ms), fechas = semana.map(_dmy_);
+  const cfg = _turnosConfig_(ss), cambios = _cambiosLeer_(ss), id = String(fila[0]);
+  const mios = cambios.filter(c => c.al === id && (fechas.indexOf(c.fv) >= 0 || fechas.indexOf(c.fn) >= 0) && c.estado !== 'deshecho')
+    .map(c => ({ id: c.id, fv: c.fv, hv: c.hv, fn: c.fn, hn: c.hn, estado: c.estado === 'pendiente' && _vencido_(c, ahora) ? 'vencido' : c.estado, msg: c.msg, origen: c.origen }));
+  return { franjas: cfg.franjas, cupo: cfg.cupo, tel: cfg.tel, semana: fechas, ocupacion: _ocupacion_(al, cambios, semana), cambios: mios, hoy: _dmy_(ahora.ms), min: ahora.min };
+}
+function pedirCambio_(cuerpo) {
+  try {
+    const token = String((cuerpo && cuerpo.token) || '').trim();
+    if (token.length < 20 || token.length > 100) return _jsonOut({ ok: false, error: 'token' });
+    const fv = String(cuerpo.fv || '').trim(), fn = String(cuerpo.fn || '').trim(), hn = parseInt(cuerpo.hn, 10);
+    const msg = String(cuerpo.msg || '').replace(/[\r\n\t]+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 200);
+    if (_msDe_(fv) == null || _msDe_(fn) == null || !(hn >= 0 && hn <= 23)) return _jsonOut({ ok: false, error: 'datos' });
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const ss = SpreadsheetApp.openById(SHEET_ID_PORTAL);
+      const al = ss.getSheetByName('Alumnos').getDataRange().getValues();
+      let fila = null;
+      for (let i = 1; i < al.length; i++) { if (al[i][18] && String(al[i][18]) === token) { fila = al[i]; break; } }
+      if (!fila || String(fila[8]).trim() === 'inactivo') return _jsonOut({ ok: false, error: 'not_found' });
+      if (!_presencialActivo_(fila)) return _jsonOut({ ok: false, error: 'no_presencial' });
+      try { CacheService.getScriptCache().remove('portal_' + token); } catch (e) {}   // si algo cambió, que el portal relea fresco
+      const id = String(fila[0]), ahora = _ahora_(), semana = _semana_(ahora.ms), fechas = semana.map(_dmy_);
+      const msV = _msDe_(fv), msN = _msDe_(fn), fV = _dmy_(msV), fN = _dmy_(msN);
+      if (fechas.indexOf(fV) < 0 || fechas.indexOf(fN) < 0) return _jsonOut({ ok: false, error: 'semana' });
+      const cambios = _cambiosLeer_(ss), acept = cambios.filter(c => c.estado === 'aceptado');
+      // El turno que deja: uno suyo de ese día, que no se movió ya y que todavía no pasó
+      const hv = _turnoDia_(fila, _diaDe_(msV));
+      if (hv == null) return _jsonOut({ ok: false, error: 'sin_turno' });
+      if (acept.some(c => c.al === id && c.fv === fV)) return _jsonOut({ ok: false, error: 'ya_movido' });
+      if (msV < ahora.ms || (msV === ahora.ms && hv >= 0 && hv * 60 <= ahora.min)) return _jsonOut({ ok: false, error: 'pasado' });
+      // A dónde: una hora de las franjas, con 24 h de anticipación
+      if (_horasDia_(_turnosConfig_(ss).franjas, _diaDe_(msN)).indexOf(hn) < 0) return _jsonOut({ ok: false, error: 'franja' });
+      if ((msN - ahora.ms) / 60000 + hn * 60 - ahora.min < 1440) return _jsonOut({ ok: false, error: '24h' });
+      if (fN === fV && hn === hv) return _jsonOut({ ok: false, error: 'mismo' });
+      if (fN !== fV) {
+        const fijo = _turnoDia_(fila, _diaDe_(msN)) != null && !acept.some(c => c.al === id && c.fv === fN);
+        if (fijo || acept.some(c => c.al === id && c.fn === fN)) return _jsonOut({ ok: false, error: 'ya_entrena' });
+      }
+      if (cambios.some(c => c.al === id && c.estado === 'pendiente' && !_vencido_(c, ahora))) return _jsonOut({ ok: false, error: 'pendiente' });
+      const cfg = _turnosConfig_(ss), oc = _ocupacion_(al, cambios, semana);
+      if ((oc[fN][hn] || 0) >= cfg.cupo) return _jsonOut({ ok: false, error: 'lleno' });
+
+      const h = _cambiosHoja_(ss, true), n = h.getLastRow() + 1;
+      const pedido = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm');
+      const cid = Utilities.getUuid();
+      const hh = x => ('0' + x).slice(-2) + ':00';
+      h.getRange(n, 1, 1, 11).setNumberFormat('@').setValues([[cid, id, fV, hv >= 0 ? hh(hv) : '', fN, hh(hn), 'pendiente', msg, pedido, '', 'portal']]);
+      try { CacheService.getScriptCache().remove('portal_' + token); } catch (e) {}
+      return _jsonOut({ ok: true, cambio: { id: cid, fv: fV, hv: hv, fn: fN, hn: hn, estado: 'pendiente', msg: msg, origen: 'portal' } });
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    Logger.log(err);
+    return _jsonOut({ ok: false, error: 'server_error' });
+  }
+}
+// Cancelar: solo un pedido SUYO que siga pendiente
+function cancelarCambio_(cuerpo) {
+  try {
+    const token = String((cuerpo && cuerpo.token) || '').trim();
+    if (token.length < 20 || token.length > 100) return _jsonOut({ ok: false, error: 'token' });
+    const cid = String(cuerpo.id || '').trim();
+    if (!cid) return _jsonOut({ ok: false, error: 'datos' });
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const ss = SpreadsheetApp.openById(SHEET_ID_PORTAL);
+      const fila = _alumnoPorToken_(ss, token);
+      if (!fila || String(fila[8]).trim() === 'inactivo') return _jsonOut({ ok: false, error: 'not_found' });
+      const c = _cambiosLeer_(ss).find(x => x.id === cid && x.al === String(fila[0]));
+      if (!c) return _jsonOut({ ok: false, error: 'no_encontrado' });
+      if (c.estado !== 'pendiente') return _jsonOut({ ok: false, error: 'estado', estado: c.estado });
+      const h = _cambiosHoja_(ss, false);
+      h.getRange(c.fila, 7).setValue('cancelado');
+      h.getRange(c.fila, 10).setNumberFormat('@').setValue(Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm'));
+      try { CacheService.getScriptCache().remove('portal_' + token); } catch (e) {}
+      return _jsonOut({ ok: true });
+    } finally {
+      lock.releaseLock();
+    }
   } catch (err) {
     Logger.log(err);
     return _jsonOut({ ok: false, error: 'server_error' });
