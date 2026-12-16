@@ -983,10 +983,25 @@ i.antes{background:transparent!important}
 .yo-dato small{color:var(--pd-text3);font-size:0.7rem}
 .yo-dato.vacio span{color:var(--pd-text3);font-style:italic}
 .yo-bio{padding:0.2rem 1.1rem 0.8rem;font-size:0.84rem;line-height:1.55;color:var(--pd-text2);white-space:pre-line}
-.yo-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem}
-.yo-kpi{background:var(--pd-card);border:0.5px solid var(--pd-border);border-radius:8px;padding:0.65rem 0.7rem}
-.yo-kpi b{display:block;font-size:1.2rem;color:var(--pd-verde);font-weight:700}
-.yo-kpi small{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--pd-text3)}
+.yo-sec{font-size:0.62rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--pd-text3);margin:0.4rem 0.2rem -0.2rem}
+.bq-head .yo-editar{margin-right:2px}
+.yo-plegs{background:var(--pd-card);border:0.5px solid var(--pd-border2);border-radius:10px;overflow:hidden}
+.yo-pleg+.yo-pleg{border-top:0.5px solid var(--pd-border)}
+.yo-pleg summary{list-style:none;display:flex;align-items:center;gap:0.8rem;padding:0.8rem 1.1rem;cursor:pointer;min-height:56px}
+.yo-pleg summary::-webkit-details-marker{display:none}
+.yo-pleg summary>.i{width:18px;height:18px;color:var(--pd-verde);flex-shrink:0}
+.yo-pleg summary span{flex:1;min-width:0}
+.yo-pleg summary b{display:block;font-size:0.9rem;color:var(--pd-text);font-weight:600}
+.yo-pleg summary small{display:block;font-size:0.72rem;color:var(--pd-text3);margin-top:1px}
+.yo-pleg summary small.av{color:var(--pd-crema)}
+.yo-pleg summary .chev{width:14px;height:14px;color:var(--pd-text3);transform:rotate(90deg);transition:transform .2s}
+.yo-pleg[open] summary .chev{transform:rotate(-90deg)}
+.yo-pleg-c{border-top:0.5px solid var(--pd-border);padding-bottom:0.2rem}
+.yo-pleg-c>.yo-dato:first-child{border-top:none}
+button.yo-dato.completar{color:var(--pd-crema)}
+button.yo-dato.completar .i{color:var(--pd-crema)}
+.yo-neg{display:flex;justify-content:space-between;gap:0.5rem;padding:0.7rem 1.1rem;font-size:0.74rem;color:var(--pd-text3)}
+.yo-neg b{color:var(--pd-verde);font-size:0.95rem;margin-right:2px}
 button.yo-dato{width:100%;background:none;border-left:none;border-right:none;border-bottom:none;font-family:inherit;text-align:left;cursor:pointer}
 button.yo-dato:active{background:var(--pd-bg3)}
 button.yo-dato .i.chev{width:14px;height:14px}
@@ -1587,8 +1602,6 @@ button.bq-pl.off{cursor:pointer} button.bq-pl.off .ab{color:var(--pd-verde)}
 .version b{font-weight:600;color:var(--pd-text2,var(--texto2,#aaa))}
 .sidebar-bottom .version{padding:0.4rem 0 0;text-align:left}
 .bq-frase{font-size:0.84rem;font-style:italic;color:var(--pd-text2);text-align:center;padding:6px 18px 0;line-height:1.55}
-.yo-pro{display:flex;align-items:center;gap:12px}
-.yo-pro b{display:block;font-size:0.95rem;color:var(--pd-text)} .yo-pro small{display:block;font-size:0.74rem;color:var(--pd-text2)}
 #yo-dark .hoy-toca{margin-top:0}
 
 /* Entrevista inicial del alumno */
@@ -2806,7 +2819,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.37 · 16/12/2026';
+const VERSION_APP = '1.38 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -7655,6 +7668,9 @@ function _yoDato(icono,valor,vacio,extra=''){
     ? `<div class="yo-dato">${ic(icono)}<span>${escaparHTML(valor)}</span>${extra}</div>`
     : `<div class="yo-dato vacio">${ic(icono)}<span>${escaparHTML(vacio)}</span></div>`;
 }
+// Mi perfil (1.38): dos partes — "Mi entrenamiento" (igual que el portal) y "Mi negocio y la app"
+// (Mi información y Gestión plegadas; _yoPleg recuerda cuáles quedaron abiertas mientras se usa la app).
+let _yoPleg={info:false,gestion:false};
 function renderMiPerfil(){
   const cont=document.getElementById('yo-dark'); if(!cont) return;
   const a=_miComoAlumno(), p=miPerfil;
@@ -7664,22 +7680,36 @@ function renderMiPerfil(){
   const nutriN=activos.filter(_tieneNutri).length;
   const alias=p.alias||ALIAS_PAGO;
   const insta=(p.instagram||'').replace(/^@/,'');
-  const temaCalma=document.documentElement.dataset.tema==='calma';
   const nombre1=((p.nombre||'').trim().split(/\s+/)[0])||'Luca';
+  const datos=[['wa',p.telefono,'teléfono'],['mail',emailGuardado,'email'],['link',insta?'@'+insta:'','Instagram'],['pin',p.zona,'zona'],['cash',alias,'alias']];
+  const llenos=datos.filter(d=>String(d[1]||'').trim()), faltan=datos.filter(d=>!String(d[1]||'').trim()).map(d=>d[2]);
+  const listaY=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];
+  const resInfo=faltan.length?(faltan.length===1?'Falta 1 dato':'Faltan '+faltan.length+' datos'):'Completa';
+  const pleg=(k,icono,tit,res,cuerpo,aviso)=>`
+    <details class="yo-pleg" ${_yoPleg[k]?'open':''} ontoggle="_yoPleg['${k}']=this.open">
+      <summary>${ic(icono)}<span><b>${tit}</b><small class="${aviso?'av':''}">${res}</small></span>${ic('chev','i chev')}</summary>
+      <div class="yo-pleg-c">${cuerpo}</div>
+    </details>`;
+  const info=llenos.map(d=>`<div class="yo-dato">${ic(d[0])}<span>${escaparHTML(d[1])}</span>${d[2]==='alias'?'<small>alias</small>':''}</div>`).join('')
+    +(faltan.length?`<button type="button" class="yo-dato completar" onclick="abrirModalMiPerfil()">${ic('edit')}<span>Completar ${escaparHTML(listaY(faltan))}</span>${ic('chev','i chev')}</button>`:'')
+    +(p.bio?`<div class="yo-card-tit">Sobre mí</div><div class="yo-bio">${escaparHTML(p.bio)}</div>`:'');
+  const gestion=`
+    <div class="yo-neg"><span><b>${activos.length}</b> ${activos.length===1?'alumno activo':'alumnos activos'}</span><span><b>${sesiones}</b> sesiones/sem</span><span><b>${nutriN}</b> con Nutrición</span></div>
+    ${_esStandalone()?'':`<button type="button" class="yo-dato destacado" onclick="abrirInstalar()">${ic('download')}<span>Instalar como app</span>${ic('chev','i chev')}</button>`}
+    <button type="button" class="yo-dato" onclick="cargarDatos()">${ic('sync')}<span>Sincronizar datos</span>${ic('chev','i chev')}</button>
+    <button type="button" class="yo-dato" onclick="sincronizarTodosCalendar()">${ic('cal')}<span>Exportar a Calendar</span>${ic('chev','i chev')}</button>
+    <button type="button" class="yo-dato" onclick="renovarAccesosPortal()">${ic('sync')}<span>Renovar accesos del portal</span>${ic('chev','i chev')}</button>
+    <button type="button" class="yo-dato peligro" onclick="cerrarSesion()">${ic('logout')}<span>Cerrar sesión</span></button>`;
 
   cont.innerHTML=`
     <div class="bq-head">
       <img src="Logo_App.png" alt="Mente Consciente"/>
       <div class="bq-sal"><small>${_saludoHora()},</small><b>${escaparHTML(nombre1)}</b></div>
+      <button type="button" class="yo-editar" onclick="abrirModalMiPerfil()" aria-label="Editar mi perfil" title="Editar mi perfil">${ic('edit')}</button>
       <button type="button" class="tema-btn portal-tema" onclick="alternarTema();renderMiPerfil()"></button>
     </div>
 
-    <div class="bq-card yo-pro">
-      <div class="pd-avatar">${escaparHTML(_miIniciales())}</div>
-      <div style="flex:1;min-width:0"><b>${escaparHTML((p.nombre||'').trim()||'Luca')}</b><small>${escaparHTML(p.titulo||'Entrenador personal')}</small></div>
-      <button type="button" class="yo-editar" onclick="abrirModalMiPerfil()" aria-label="Editar mi perfil" title="Editar mi perfil">${ic('edit')}</button>
-    </div>
-
+    <div class="yo-sec">Mi entrenamiento</div>
     ${bloqueProximo(a,regs)}
     ${bloquePlanes({fuerza:p.fuerzaUrl||'',mapeo:p.mapeoUrl||'',nutri:p.nutriUrl||''},{accion:'_yoAbrir',sinLink:'abrirModalMiPerfil()'})}
     <div data-armar-dia="${MI_ID}">${_armarDiaHTML(MI_ID)}</div>
@@ -7687,30 +7717,10 @@ function renderMiPerfil(){
     ${bloqueConstancia(a,regs)}
     ${bloqueCuerpo(a,'abrirModalMiPerfil()')}
 
-    <div class="yo-kpis">
-      <div class="yo-kpi"><b>${activos.length}</b><small>Alumnos activos</small></div>
-      <div class="yo-kpi"><b>${sesiones}</b><small>Sesiones / sem</small></div>
-      <div class="yo-kpi"><b>${nutriN}</b><small>Nutrición</small></div>
-    </div>
-
-    <div class="yo-card">
-      <div class="yo-card-tit">Mi información</div>
-      ${_yoDato('wa',p.telefono,'Sin teléfono')}
-      ${_yoDato('mail',emailGuardado,'Sin email')}
-      ${_yoDato('link',insta?'@'+insta:'','Sin Instagram')}
-      ${_yoDato('pin',p.zona,'Sin zona / lugar de trabajo')}
-      ${_yoDato('cash',alias,'Sin alias de pago','<small>alias</small>')}
-      ${p.bio?`<div class="yo-card-tit">Sobre mí</div><div class="yo-bio">${escaparHTML(p.bio)}</div>`:''}
-    </div>
-
-    <div class="yo-card">
-      <div class="yo-card-tit">Gestión</div>
-      ${_esStandalone()?'':`<button type="button" class="yo-dato destacado" onclick="abrirInstalar()">${ic('download')}<span>Instalar como app</span>${ic('chev','i chev')}</button>`}
-      <button type="button" class="yo-dato" onclick="cargarDatos()">${ic('sync')}<span>Sincronizar datos</span>${ic('chev','i chev')}</button>
-      <button type="button" class="yo-dato" onclick="sincronizarTodosCalendar()">${ic('cal')}<span>Exportar a Calendar</span>${ic('chev','i chev')}</button>
-      <button type="button" class="yo-dato" onclick="renovarAccesosPortal()">${ic('sync')}<span>Renovar accesos del portal</span>${ic('chev','i chev')}</button>
-      <button type="button" class="yo-dato" onclick="alternarTema();renderMiPerfil()">${ic(temaCalma?'luna':'sol')}<span>Tema: ${temaCalma?'Calma':'Nocturno'}</span><small>cambiar</small></button>
-      <button type="button" class="yo-dato peligro" onclick="cerrarSesion()">${ic('logout')}<span>Cerrar sesión</span></button>
+    <div class="yo-sec">Mi negocio y la app</div>
+    <div class="yo-plegs">
+      ${pleg('info','notebook','Mi información',resInfo,info,faltan.length)}
+      ${pleg('gestion','menu','Gestión','Sincronizar, Calendar, accesos y sesión',gestion)}
     </div>
     ${_versionEntrenador()}
   `;

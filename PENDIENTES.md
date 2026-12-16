@@ -81,7 +81,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - **Agenda con solicitudes de horario (portal del alumno)** — maqueta del 24/11: el alumno ve las franjas de 1 h con cupos (máx. 3, solo cantidad, nunca nombres), pide un horario o cambio ("desde ahora" / "solo esta semana"), y Luca confirma o rechaza desde la app (al confirmar se actualizan horario, Agenda y Calendar). En pausa por decisión de Luca. Requiere: escritura acotada en el proxy (hoja nueva "Solicitudes", pasar por Auditoría), configurar las franjas de trabajo, y normalizar horarios escritos como texto libre.
 
 - **Constancia: semanas de pausa** — (hecho el árbol en la 1.37) la racha no sabe cuándo estuvo pausado un alumno (no hay fechas de pausa): si vuelve tras una pausa, esas semanas la cortan. Para resolverlo haría falta guardar desde/hasta de cada pausa.
-- **Ideas de portal / Mi perfil charladas el 16/12 (sin decidir)**: botón de WhatsApp al entrenador desde el portal (requiere que el proxy mande el teléfono de Luca), reordenar Mi perfil, mensaje de "días del plan" para online.
+- **Ideas de portal / Mi perfil charladas el 16/12 (sin decidir)**: botón de WhatsApp al entrenador desde el portal (requiere que el proxy mande el teléfono de Luca), "Ver cómo lo ve un alumno" desde Mi perfil (en curso tras la 1.38), mensaje de "días del plan" para online.
 
 - **Resistencia — UX del cronómetro**: ¿el campo de carga manual de tiempo se autocompleta al frenar el cronómetro, o el alumno/entrenador lo tipea siempre a mano? — a resolver en chat de Diseño o Programación.
 - **Bienestar — fuente del contenido**: ¿el contenido de los 4 pilares queda hardcodeado en el HTML, o se carga desde una Google Sheet editable? — a resolver en chat de Programación.
