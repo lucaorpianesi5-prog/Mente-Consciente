@@ -61,6 +61,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 - [ ] **Resistencia** (cronómetro con récord personal y últimos 3 registros) — mockup: `mockup_resistencia_real.html` (**no está en el repo**: pedírselo a Luca si se retoma) — estado: mockup construido, todavía no integrado al `index.html`
 - [ ] **Bienestar** (Movimiento, Alimentación, Descanso, Estrés) — mockup: `mockup_bienestar.html` (**no está en el repo**) — estado: mockup construido, todavía no integrado al `index.html`
+- [ ] **Nutrición: "Terminé el mes" → resumen en PDF** (pedido de Luca, 16/12). Hoy Luca arma a mano en Drive un PDF con las pestañas Track y Datos y se lo manda al alumno de Nutrición por WhatsApp. Idea: un botón al terminar el mes que **solo se habilita cuando el mes terminó y está todo cargado** (todas las comidas con sus macros revisados por Luca). Arma un resumen para imprimir o guardar como PDF: el mes, cada semana y las comidas de cada día, con los objetivos de Datos. Pensado para que **el alumno lo baje él mismo desde el portal** y Luca se ahorre ese paso (¿también desde la app de Luca?). A definir con maqueta: qué cuenta como "todo cargado" (días sin comidas, alcohol), el formato del resumen y si sale con "Imprimir → Guardar como PDF" del celu o como archivo. Relacionado con el botón "Empezar semana nueva" de Decisiones pendientes (bajar el PDF antes de borrar).
 
 ---
 
