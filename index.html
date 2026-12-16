@@ -364,8 +364,17 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .rc-chico small{margin-left:auto;font-size:0.7rem;color:var(--texto3);white-space:nowrap}
 .rc-chico .mas{display:none;gap:0.45rem;justify-content:flex-end;padding:0 0.6rem 0.5rem}
 .rc-chico.abierto .mas{display:flex}
-.rc-chico .mas .rc-btn{background:transparent;box-shadow:none;border-color:color-mix(in srgb,var(--borde) 60%,transparent);font-size:0.72rem;padding:0.28rem 0.6rem;font-weight:500;color:var(--suave)}
-.rc-chico .mas .rc-btn.rojo{color:color-mix(in srgb,var(--rojo) 80%,var(--suave))}
+.rc-chico .mas .rc-btn{font-size:0.74rem;padding:0.3rem 0.7rem;font-weight:500;color:var(--texto);border-color:color-mix(in srgb,var(--borde) 60%,transparent);
+  background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--blanco) 94%,#fff) 0%,color-mix(in srgb,var(--blanco) 70%,transparent) 70%);
+  box-shadow:0 1px 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.08)}
+.rc-chico .mas .rc-btn.rojo{color:var(--rojo)}
+/* Relieve leve en los botones de toda la app (1.33): el mismo de los del Resumen, encima del
+   color propio de cada botón (luz arriba, sombra abajo); al tocar se hunden apenas */
+.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn{
+  background-image:radial-gradient(ellipse 90% 26px at 45% 0%,rgba(255,255,255,.12),transparent),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.07))!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 -1px 2px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,box-shadow .1s,background-color .2s,color .2s}
+:is(.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn):active{transform:scale(.97);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.btn,.pd-btn,.pd-back,.kebab-btn{border-radius:9px}
 .rc-chico.abierto{background:color-mix(in srgb,var(--verde) 12%,transparent)}
 .rc-proy>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:0.5rem}
 .rc-proy>summary::-webkit-details-marker{display:none}
@@ -2561,7 +2570,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.32 · 16/12/2026';
+const VERSION_APP = '1.33 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;

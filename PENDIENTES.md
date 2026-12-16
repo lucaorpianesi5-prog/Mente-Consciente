@@ -17,9 +17,9 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - Publicado: **App 1.31 · Proxy 1.6**. En esta sesión: Alumnos en la compu (1.29), ventana del alumno nueva + Cobros → Precios (1.30), Alumnos en el celu y el "+" que quedaba en Resumen (1.31). Detalle en HISTORIAL.
 - **Luca trabaja en dos sesiones**: una para lo de **escritorio** (compu, 1366 px) y otra para lo del **celu** (390 px). Ojo con pisarse: las dos tocan `index.html`; antes de publicar, `git fetch` y partir de lo último de `main`, y subir `VERSION_APP` por encima de la última publicada.
 
-## Resumen más liviano (1.32, 16/12)
+## Resumen más liviano (1.32) y botones con relieve (1.33), 16/12
 - Que Luca lo pruebe en el celu (que diga App 1.32): marcar una asistencia (baja a "Ya vinieron"), tocar la línea y Deshacer, Datos faltantes plegado, proyecto plegado. Probado solo con datos de prueba.
-- Si le gusta el estilo de botones del Resumen (relieve leve tipo burbuja, cuadrados), ver de llevarlo al resto de la app (Cobros, ficha…), así no conviven dos estilos.
+- Relieve leve en los botones de toda la app (1.33): que Luca lo mire en el celu (que diga App 1.33), también en el portal de un alumno.
 - Sugerencia que quedó para más adelante: marcar la asistencia y el día del plan en un solo paso.
 
 ## Cobros en la compu — maqueta mostrada, FALTA el OK de Luca (16/12)
