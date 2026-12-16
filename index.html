@@ -339,6 +339,42 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
 .rc-pleg>summary::after{content:'›';font-size:1.1rem;transition:transform .15s}
 .rc-pleg[open]>summary::after{transform:rotate(90deg)}
 .rc-pleg[open]>summary{margin-bottom:0.4rem}
+/* Resumen (1.32, 16/12): botones burbuja (convexos, por tonalidad), los que ya vinieron abajo
+   en una línea chica con Deshacer, datos faltantes plegados y el proyecto plegado en el celu */
+.rc-ib:not(.ok){border:1px solid color-mix(in srgb,var(--borde) 70%,transparent);border-radius:12px;color:var(--texto);
+  background:radial-gradient(ellipse at 40% 20%,color-mix(in srgb,var(--blanco) 90%,#fff) 0%,var(--blanco) 60%,color-mix(in srgb,var(--blanco) 94%,#000) 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 -1px 2px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,box-shadow .1s}
+.rc-ib.asis{color:var(--verde);border-color:color-mix(in srgb,var(--verde) 30%,transparent);
+  background:radial-gradient(ellipse at 40% 20%,color-mix(in srgb,var(--verde) 16%,var(--blanco)) 0%,color-mix(in srgb,var(--verde) 9%,var(--blanco)) 60%,color-mix(in srgb,var(--verde) 9%,color-mix(in srgb,var(--blanco) 94%,#000)) 100%)}
+.rc-ib:not(.ok):active{transform:scale(.95);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.rc-btn{border:1px solid color-mix(in srgb,var(--borde) 70%,transparent);border-radius:9px;
+  background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--blanco) 90%,#fff) 0%,var(--blanco) 60%,color-mix(in srgb,var(--blanco) 94%,#000) 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),inset 0 -1px 2px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,box-shadow .1s}
+.rc-btn:active{transform:scale(.96);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.rc-btn.ok{color:var(--verde)}
+.rc-btn.rojo{color:var(--rojo)}
+.rc-hoy-prog{height:5px;border-radius:3px;background:var(--borde);overflow:hidden;margin:-0.35rem 0 0.8rem}
+.rc-hoy-prog i{display:block;height:100%;background:var(--verde);border-radius:3px}
+.rc-chico{border-radius:9px;margin-bottom:0.25rem;background:color-mix(in srgb,var(--verde) 7%,transparent)}
+.rc-chico>.fila{display:flex;align-items:center;gap:0.55rem;padding:0.38rem 0.6rem;cursor:pointer}
+.rc-chico .ok{width:20px;height:20px;border-radius:50%;background:var(--verde);color:var(--sobre-acento);display:grid;place-items:center;flex:none}
+.rc-chico .ok svg{width:12px;height:12px}
+.rc-chico .h{font-size:0.74rem;color:var(--texto3);font-variant-numeric:tabular-nums;width:2.6rem;flex:none}
+.rc-chico b{font-size:0.84rem;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-chico small{margin-left:auto;font-size:0.7rem;color:var(--texto3);white-space:nowrap}
+.rc-chico .mas{display:none;gap:0.45rem;justify-content:flex-end;padding:0 0.6rem 0.5rem}
+.rc-chico.abierto .mas{display:flex}
+.rc-chico .mas .rc-btn{background:transparent;box-shadow:none;border-color:color-mix(in srgb,var(--borde) 60%,transparent);font-size:0.72rem;padding:0.28rem 0.6rem;font-weight:500;color:var(--suave)}
+.rc-chico .mas .rc-btn.rojo{color:color-mix(in srgb,var(--rojo) 80%,var(--suave))}
+.rc-chico.abierto{background:color-mix(in srgb,var(--verde) 12%,transparent)}
+.rc-proy>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:0.5rem}
+.rc-proy>summary::-webkit-details-marker{display:none}
+.rc-proy>summary h3{margin:0;white-space:nowrap}
+.rc-proy:not([open])>summary h3 small{display:none}
+.rc-proy>summary .res{margin-left:auto;font-size:0.8rem;color:var(--suave);white-space:nowrap}
+.rc-proy>summary .res::after{content:' ›';font-size:1rem}
+.rc-proy[open]>summary{margin-bottom:0.75rem}
+.rc-proy[open]>summary .res{display:none}
 .apphead-m .head-acc{display:flex;gap:0.45rem}
 
 /* AGENDA */
@@ -2525,7 +2561,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.31 · 15/12/2026';
+const VERSION_APP = '1.32 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -4380,13 +4416,17 @@ function _rcAtender(activos, fz, finde){
     }
     if(e.modalidad && e.modalidad!==figura) items.push(`<div class="rc-item"><span class="dot" style="background:var(--amarillo)"></span><div><b>${escaparHTML(a.nombre)} · respondió ${e.modalidad} pero figura ${figura}</b><small>Revisá la modalidad en su ficha</small></div><button class="rc-btn" onclick="abrirModalAlumno('${a.id}')">Editar</button></div>`);
   });
+  const faltan=[];
   activos.forEach(a=>{
     const falta=[];
     if(!(a.carpetaDrive||'').trim()) falta.push('sin link de Fuerza');
     if(!(parseFloat(a.monto)>0)) falta.push('sin monto de cuota');
-    if(falta.length) items.push(`<div class="rc-item"><span class="dot" style="background:var(--suave)"></span><div><b>${escaparHTML(a.nombre)} · ${falta.join(' y ')}</b><small>Dato faltante</small></div><button class="rc-btn" onclick="abrirModalAlumno('${a.id}')">Editar</button></div>`);
+    if(falta.length) faltan.push(`<div class="rc-item"><span class="dot" style="background:var(--suave)"></span><div><b>${escaparHTML(a.nombre)}</b><small>${escaparHTML(falta.join(' y ').replace(/^./,c=>c.toUpperCase()))}</small></div><button class="rc-btn" onclick="abrirModalAlumno('${a.id}')">Editar</button></div>`);
   });
-  return `<div class="rc-card"><h3>Para atender <small>${items.length||''}</small></h3>${items.join('')||'<p class="rc-vacio">Nada pendiente ✓</p>'}</div>`;
+  // Los datos faltantes (link de Fuerza, monto) van juntos y plegados: no tapan lo urgente (1.32)
+  const pleg=faltan.length?`<details class="rc-pleg"><summary>Datos faltantes (${faltan.length})</summary>${faltan.join('')}</details>`:'';
+  const n=items.length+faltan.length;
+  return `<div class="rc-card"><h3>Para atender <small>${n||''}</small></h3>${items.join('')}${pleg}${n?'':'<p class="rc-vacio">Nada pendiente ✓</p>'}</div>`;
 }
 
 function _rcProyecto(){
@@ -4402,7 +4442,10 @@ function _rcProyecto(){
   const alto=v=>Math.max(v>0?3:0,Math.min(100,Math.round(v/tope*100)));
   const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const cortados=meses.filter(m=>m.gastos>tope).map(m=>`${MES[+m.mkey.slice(5)-1]}: ${_$corto(m.gastos)}`);
-  return `<div class="rc-card"><h3>Cómo viene el proyecto <small>últimos 6 meses</small></h3>
+  // En el celu va plegado: una línea con los ingresos del mes, se abre al tocarla (1.32)
+  const tit=`<h3>Cómo viene el proyecto <small>últimos 6 meses</small></h3>`;
+  const cab=_esCompu()?tit:`<summary>${tit}<span class="res">${MES[hoy.getMonth()]} ${_$(act.ingresos)}</span></summary>`;
+  return `<${_esCompu()?'div':'details'} class="rc-card rc-proy">${cab}
     <div class="rc-nums">
       <div><small>Ingresos ${MES[hoy.getMonth()]}</small><b>${_$(act.ingresos)}</b><em class="${varPct==null?'':varPct>=0?'sube':'baja'}">${varPct==null?'—':`${varPct>=0?'↑':'↓'} ${Math.abs(varPct)}% vs ${MES[(hoy.getMonth()+11)%12]}`}</em></div>
       <div><small>Inversión ${MES[hoy.getMonth()]}</small><b>${_$(act.gastos)}</b><em>${gMes.length?escaparHTML(gMes[0].desc||''):'sin gastos'}</em></div>
@@ -4410,7 +4453,7 @@ function _rcProyecto(){
     </div>
     <div class="rc-graf">${meses.map((m,i)=>`<div class="m${i===5?' sel':''}" title="${MES[+m.mkey.slice(5)-1]}: ingresos ${_$(m.ingresos)} · gastos ${_$(m.gastos)}"><div class="bars"><i class="in" style="height:${alto(m.ingresos)}%"></i><i class="ga${m.gastos>tope?' tope':''}" style="height:${alto(m.gastos)}%"></i></div><small>${MES[+m.mkey.slice(5)-1]}</small></div>`).join('')}</div>
     <div class="rc-ley"><span><i class="in" style="background:var(--verde)"></i>Ingresos (cuotas y nutrición)</span><span><i style="background:color-mix(in srgb,var(--rojo) 70%,transparent)"></i>Gastos de inversión</span>${cortados.length?`<span style="margin-left:auto">${cortados.join(' · ')}</span>`:''}</div>
-  </div>`;
+  </${_esCompu()?'div':'details'}>`;
 }
 
 const _RC_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -4421,18 +4464,23 @@ function _rcHoy(activos, fz){
   const turnos=activos.filter(a=>a.dias.includes(nombreHoy)).map(a=>({a,r:_rangoHora(stringToHorariosPorDia(a.horario)[nombreHoy])}))
     .sort((x,y)=>((x.r?x.r.ini:9999)-(y.r?y.r.ini:9999))||x.a.nombre.localeCompare(y.a.nombre,'es'));
   const con=turnos.filter(t=>_rcAsistio(t.a.id,fechaDMY)).length;
-  const filas=turnos.map(({a,r})=>{
-    const vino=_rcAsistio(a.id,fechaDMY);
+  // Línea chica de los que ya vinieron / terminaron: al tocarla, Ver perfil y (si es asistencia de Luca) Deshacer
+  const chico=(a,izq,extra,deshacer)=>`<div class="rc-chico"><div class="fila" onclick="this.parentNode.classList.toggle('abierto')" role="button" aria-label="${escaparHTML(a.nombre)}: opciones"><span class="ok">${_RC_CHECK}</span><span class="h">${escaparHTML(izq)}</span><b>${escaparHTML(a.nombre)}</b><small>${escaparHTML(extra)}</small></div>
+    <div class="mas">${deshacer?`<button class="rc-btn rojo" onclick="_rcDeshacer('${a.id}',this)">Deshacer asistencia</button>`:''}<button class="rc-btn" onclick="verAlumno('${a.id}')">Ver perfil</button></div></div>`;
+  const diaDe=aid=>{ const x=asistencias.find(r=>r[0]===aid && r[1]===fechaDMY && r[3]); const m=x&&String(x[3]).match(/D[ií]a (\d+)\s*·\s*Semana (\d+)/i); return m?`Día ${m[1]} · Sem ${m[2]}`:''; };
+  const esAsistLuca=aid=>asistencias.some(r=>r[0]===aid && r[1]===fechaDMY && (!r[2]||r[2]==='asistencia'));
+  const vinieron=turnos.filter(t=>_rcAsistio(t.a.id,fechaDMY)).map(({a,r})=>chico(a,r?r.txt:'—',diaDe(a.id),esAsistLuca(a.id))).join('');
+  const filas=turnos.filter(t=>!_rcAsistio(t.a.id,fechaDMY)).map(({a,r})=>{
     const fin=r?(r.fin??r.ini+60):null, enCurso=r&&r.ini<=min&&min<fin;
     const f=fz.info[a.id]; let plan='', tag='';
     if(f){ const sel=_planSelDe(a,f.d); plan=`Fuerza · Semana ${sel.sem} · Día ${sel.dia}`; if(f.act===f.ult) tag='<span class="rc-tag">última semana</span>'; }
     else if(!(a.carpetaDrive||'').trim()) plan='Sin link de Fuerza';
     else plan=fz.leyendo?'Leyendo su Fuerza…':'Fuerza';
     const finTxt=r&&r.fin!=null?`${Math.floor(r.fin/60)}:${String(r.fin%60).padStart(2,'0')}`:'';
-    return `<div class="rc-turno toca${vino?' hecho':''}${enCurso&&!vino?' ahora':''}" onclick="verAlumno('${a.id}')" role="button" title="Abrir el perfil de ${escaparHTML(a.nombre)}">
+    return `<div class="rc-turno toca${enCurso?' ahora':''}" onclick="verAlumno('${a.id}')" role="button" title="Abrir el perfil de ${escaparHTML(a.nombre)}">
       <div class="h">${r?escaparHTML(r.txt):'—'}<small>${finTxt}</small></div>
       <div class="n"><b>${escaparHTML(a.nombre)}</b>${tag}<small>${escaparHTML(plan)}${enCurso?' · ahora':''}</small></div>
-      <div class="rc-acc" onclick="event.stopPropagation()">${(a.carpetaDrive||'').trim()?`<button class="rc-ib" onclick="_rcFuerza('${a.id}')" title="Abrir su Fuerza" aria-label="Abrir la Fuerza de ${escaparHTML(a.nombre)}">${ic('dumbbell')}</button>`:''}${vino?`<span class="rc-ib ok" title="Asistencia tomada" aria-label="Asistencia tomada">${_RC_CHECK}</span>`:`<button class="rc-ib${enCurso?' v':''}" onclick="_rcAsistencia('${a.id}')" title="Marcar asistencia" aria-label="Marcar la asistencia de ${escaparHTML(a.nombre)}">${_RC_CHECK}</button>`}</div>
+      <div class="rc-acc" onclick="event.stopPropagation()">${(a.carpetaDrive||'').trim()?`<button class="rc-ib" onclick="_rcFuerza('${a.id}')" title="Abrir su Fuerza" aria-label="Abrir la Fuerza de ${escaparHTML(a.nombre)}">${ic('dumbbell')}</button>`:''}<button class="rc-ib asis" onclick="_rcAsistencia('${a.id}')" title="Marcar asistencia" aria-label="Marcar la asistencia de ${escaparHTML(a.nombre)}">${_RC_CHECK}</button></div>
     </div>`;
   }).join('');
   // Online (26/11): quién terminó un día hoy, quién esta semana y quién todavía no marcó nada
@@ -4440,20 +4488,23 @@ function _rcHoy(activos, fz){
   const DSEM=['dom','lun','mar','mié','jue','vie','sáb'];
   const online=activos.filter(_esOnline).map(a=>{ const H=_rcHechosSemana(a.id,lunes); const hoyH=H.filter(h=>_mismoDia(h.fecha,ahora)); return {a,H,hoyH,orden:hoyH.length?0:H.length?1:2}; })
     .sort((x,y)=>(x.orden-y.orden)||x.a.nombre.localeCompare(y.a.nombre,'es'));
-  const filasOn=online.map(({a,H,hoyH})=>{
+  const onHoy=online.filter(x=>x.hoyH.length).map(({a,hoyH})=>{ const u=hoyH[hoyH.length-1]; return chico(a,'hoy',`Día ${u.dia} · Sem ${u.sem}`,false); }).join('');
+  const filasOn=online.filter(x=>!x.hoyH.length).map(({a,H})=>{
     const f=fz.info[a.id];
-    let izq='—', txt='', ok=false;
-    if(hoyH.length){ const u=hoyH[hoyH.length-1]; izq='hoy'; ok=true; txt=`Terminó Día ${u.dia} · Semana ${u.sem}`; }
-    else if(H.length){ const u=H[H.length-1]; izq=DSEM[u.fecha.getDay()]; txt=`Esta semana: Día ${u.dia} · Semana ${u.sem}`; }
+    let izq='—', txt='';
+    if(H.length){ const u=H[H.length-1]; izq=DSEM[u.fecha.getDay()]; txt=`Esta semana: Día ${u.dia} · Semana ${u.sem}`; }
     else txt=`Todavía no marcó esta semana${f?` · cargada hasta la Semana ${f.act}`:''}`;
-    return `<div class="rc-turno toca${ok?' hecho-on':''}" onclick="verAlumno('${a.id}')" role="button" title="Abrir el perfil de ${escaparHTML(a.nombre)}">
+    return `<div class="rc-turno toca" onclick="verAlumno('${a.id}')" role="button" title="Abrir el perfil de ${escaparHTML(a.nombre)}">
       <div class="h">${izq}</div>
       <div class="n"><b>${escaparHTML(a.nombre)}</b><small>${escaparHTML(txt)}</small></div>
-      <div class="rc-acc" onclick="event.stopPropagation()">${ok?`<span class="rc-ib ok" title="Terminó un día hoy">${_RC_CHECK}</span>`:(a.carpetaDrive||'').trim()?`<button class="rc-ib" onclick="_rcFuerza('${a.id}')" title="Abrir su Fuerza" aria-label="Abrir la Fuerza de ${escaparHTML(a.nombre)}">${ic('dumbbell')}</button>`:''}</div>
+      <div class="rc-acc" onclick="event.stopPropagation()">${(a.carpetaDrive||'').trim()?`<button class="rc-ib" onclick="_rcFuerza('${a.id}')" title="Abrir su Fuerza" aria-label="Abrir la Fuerza de ${escaparHTML(a.nombre)}">${ic('dumbbell')}</button>`:''}</div>
     </div>`;
   }).join('');
-  const seccionOnline=online.length?`<div class="rc-grupo rc-on-tit">Online · hoy</div>${filasOn}`:'';
-  return `<div class="rc-card"><h3>Hoy <small>${turnos.length?`${con} de ${turnos.length} con asistencia`:''}</small>${turnos.length?'<small class="rc-ayuda">Tocá un alumno para abrir su perfil</small>':''}</h3>${filas||'<p class="rc-vacio">Hoy no tenés turnos presenciales.</p>'}${seccionOnline}</div>`;
+  const seccionOnline=online.length?`<div class="rc-grupo rc-on-tit">Online · hoy</div>${filasOn}${onHoy?`<div class="rc-grupo">✓ Terminaron hoy (${online.filter(x=>x.hoyH.length).length})</div>${onHoy}`:''}`:'';
+  const prog=turnos.length?`<div class="rc-hoy-prog"><i style="width:${Math.round(con/turnos.length*100)}%"></i></div>`:'';
+  const pres=!turnos.length?'<p class="rc-vacio">Hoy no tenés turnos presenciales.</p>'
+    :(filas||'<p class="rc-vacio">✓ Ya vinieron todos los de hoy.</p>')+(con?`<div class="rc-grupo">✓ Ya vinieron (${con})</div>${vinieron}`:'');
+  return `<div class="rc-card"><h3>Hoy <small>${turnos.length?`${con} de ${turnos.length} vinieron`:''}</small></h3>${prog}${pres}${seccionOnline}</div>`;
 }
 
 function _rcPlanes(activos, fz){
@@ -5263,6 +5314,15 @@ async function marcarAsistenciaFicha(id){
 }
 // Deshacer la asistencia de hoy (p. ej. se tocó por error): se vacía su fila en Asistencias
 async function deshacerAsistenciaFicha(id,btn){
+  if(await _deshacerAsistenciaHoy(id,btn)){
+    document.getElementById('perfil-asist-atajo').style.display='none';
+    renderRachaAccion(id);
+  }
+}
+// Resumen → "Ya vinieron" → Deshacer asistencia (1.32)
+async function _rcDeshacer(id,btn){ if(await _deshacerAsistenciaHoy(id,btn)) renderResumenCompu(); }
+// Vacía en Asistencias la fila de la asistencia de hoy (la de Luca, no la del portal). true si la quitó
+async function _deshacerAsistenciaHoy(id,btn){
   const fecha=_fechaHoyAR();
   const esAsist=r=>r[0]===id && r[1]===fecha && (!r[2]||r[2]==='asistencia');
   const loc=asistencias.filter(esAsist), conDia=loc.find(r=>r[3]);
@@ -5276,12 +5336,12 @@ async function deshacerAsistenciaFicha(id,btn){
     await sheetsUpdate(`Asistencias!A${k+2}:E${k+2}`,[['','','','','']]);
     for(let i=asistencias.length-1;i>=0;i--){ const r=asistencias[i]; if(esAsist(r)&&(r[3]||'')===(quitada[3]||'')){ asistencias.splice(i,1); break; } }
     _cacheGuardar();
-    document.getElementById('perfil-asist-atajo').style.display='none';
     toast('Asistencia de hoy deshecha');
-    renderRachaAccion(id);
+    return true;
   }catch(e){
     toast('No se pudo deshacer');
     if(btn) btn.disabled=false;
+    return false;
   }
 }
 
