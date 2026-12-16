@@ -2840,7 +2840,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.39 · 16/12/2026';
+const VERSION_APP = '1.40 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -6946,7 +6946,7 @@ function renderCobrosPage(){
   _syncToggleCobrosDOM();
   if(vistaCobros==='vencimientos') renderVencimientos();
   else if(vistaCobros==='precios') renderPrecios();
-  else renderHistorial();
+  else renderCobrosHistorial();
 }
 
 // ── COBROS → PRECIOS (1.30) ──
@@ -7442,7 +7442,7 @@ function _hiResumen(a,meses){
   if(pag.length>=2) suele=!tarde?'suele pagar a tiempo':tarde*2>pag.length?`suele pagar tarde (${prom} días en promedio)`:'a veces paga tarde';
   return {total:E.length, pagos:pag.length, suele, prom, cobrado:pag.reduce((s,e)=>s+(e.monto||0),0)};
 }
-function renderHistorial(){
+function renderCobrosHistorial(){
   const el=document.getElementById('cobros-historial'); if(!el) return;
   if(_hi.id && alumnos.some(a=>a.id===_hi.id)) return _hiDetalle(el);
   _hi.id=null;
@@ -7451,7 +7451,7 @@ function renderHistorial(){
   const fila=a=>{
     const r=_hiResumen(a,_hiMeses(12));
     const tira=meses.map(mk=>{ const e=_hiEstado(a,mk); return `<i class="${e.tipo}" title="${_cqMesTxt(mk)}: ${e.tipo==='ok'?'pagó a tiempo':e.tipo==='tarde'?`pagó ${e.dias} días tarde`:e.tipo==='debe'?'sin pago':e.tipo==='pend'?'todavía no vence':'sin datos'}"></i>`; }).join('');
-    return `<button type="button" class="hi-fila" onclick="_hi.id='${a.id}';_hi.edit=null;renderHistorial()">
+    return `<button type="button" class="hi-fila" onclick="_hi.id='${a.id}';_hi.edit=null;renderCobrosHistorial()">
       <span class="hi-n"><b>${escaparHTML(a.nombre)}</b><small>${r.total?`pagó ${r.pagos} de ${r.total}${r.suele?' · '+r.suele:''}`:'sin pagos todavía'}</small></span>
       <span class="hi-tira">${tira}</span></button>`;
   };
@@ -7478,7 +7478,7 @@ function _hiDetalle(el){
     return `<div class="cq-form">
       <label>Fecha del pago<input type="date" id="hi-fecha" value="${iso}"/></label>
       <label>Monto cobrado<span class="cq-pesos"><i>$</i><input type="text" inputmode="numeric" id="hi-monto" value="${monto==='0'?'':monto}" oninput="this.value=this.value.replace(/[^\\d]/g,'').replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')"/></span></label>
-      <div class="bts">${pagado?`<button type="button" class="btn btn-danger" onclick="_hiDeshacer('${mk}')">Deshacer pago</button>`:''}<button type="button" class="btn btn-secondary" onclick="_hi.edit=null;renderHistorial()">Cancelar</button><button type="button" class="btn btn-primary" onclick="_hiGuardar('${mk}',this)">${pagado?'Guardar':'Registrar pago'}</button></div>
+      <div class="bts">${pagado?`<button type="button" class="btn btn-danger" onclick="_hiDeshacer('${mk}')">Deshacer pago</button>`:''}<button type="button" class="btn btn-secondary" onclick="_hi.edit=null;renderCobrosHistorial()">Cancelar</button><button type="button" class="btn btn-primary" onclick="_hiGuardar('${mk}',this)">${pagado?'Guardar':'Registrar pago'}</button></div>
     </div>`;
   };
   const filaMes=mk=>{
@@ -7488,14 +7488,14 @@ function _hiDetalle(el){
       : e.tipo==='pend'?'Todavía no vence':'Sin pago';
     const abierto=_hi.edit===mk;
     return `<div class="hi-mes ${e.tipo}${abierto?' abierto':''}">
-      <button type="button" class="hi-mes-top" onclick="_hi.edit=${abierto?'null':`'${mk}'`};renderHistorial()">
-        <i class="pt ${e.tipo}"></i><span class="hi-n"><b>${_cqMesTxt(mk)} ${mk.slice(0,4)}</b><small>${txt}</small>${n&&n.monto?`<small class="hi-nu">${ic('apple')} Nutrición ${_cq$(n.monto)}${n.fecha?' · '+escaparHTML(n.fecha):''} <span role="button" class="hi-nu-x" onclick="event.stopPropagation();_eliminarPagoNutriBase('${mk}','${a.id}','Pago de Nutrición eliminado',renderHistorial)">Quitar</span></small>`:''}</span>
+      <button type="button" class="hi-mes-top" onclick="_hi.edit=${abierto?'null':`'${mk}'`};renderCobrosHistorial()">
+        <i class="pt ${e.tipo}"></i><span class="hi-n"><b>${_cqMesTxt(mk)} ${mk.slice(0,4)}</b><small>${txt}</small>${n&&n.monto?`<small class="hi-nu">${ic('apple')} Nutrición ${_cq$(n.monto)}${n.fecha?' · '+escaparHTML(n.fecha):''} <span role="button" class="hi-nu-x" onclick="event.stopPropagation();_eliminarPagoNutriBase('${mk}','${a.id}','Pago de Nutrición eliminado',renderCobrosHistorial)">Quitar</span></small>`:''}</span>
         <span class="cq-m">${e.monto!=null?_cq$(e.monto):''}</span><span class="hi-ed">${ic('edit')}</span></button>
       ${abierto?form(mk,e):''}
     </div>`;
   };
   el.innerHTML=`<div class="cq">
-    <button type="button" class="pd-back hi-volver" onclick="_hi.id=null;_hi.edit=null;renderHistorial()">${ic('chev-l')} Todos los alumnos</button>
+    <button type="button" class="pd-back hi-volver" onclick="_hi.id=null;_hi.edit=null;renderCobrosHistorial()">${ic('chev-l')} Todos los alumnos</button>
     <div class="cq-res hi-res">
       <div class="hi-tit"><b>${escaparHTML(a.nombre)}</b><small>${_esOnline(a)?'Online':`${escaparHTML(String(a.frecuencia||'?'))}x semana`}${_diaPagoDia(a.diaPago)?` · paga el ${escaparHTML(String(_diaPagoDia(a.diaPago)))}`:''}${a.estado!=='activo'?` · ${escaparHTML(a.estado)}`:''}</small></div>
       <div class="cq-mini">
@@ -7520,13 +7520,13 @@ async function _hiGuardar(mk,btn){
   cobros[mk][a.id]={...(cobros[mk][a.id]||{}),estado:'pagado',fecha:`${+m[3]}/${+m[2]}/${m[1]}`,monto};
   try{ await guardarCobroFila(mk,a.id); _hi.edit=null; toast(era?'Pago corregido ✓':`Pago de ${_cqMesTxt(mk).toLowerCase()} registrado ✓`); await asegurarDiaPago(a); }
   catch(e){ toast('No se pudo guardar'); if(btn) btn.disabled=false; }
-  renderHistorial(); renderDashboard();
+  renderCobrosHistorial(); renderDashboard();
 }
 async function _hiDeshacer(mk){
   const a=alumnos.find(x=>x.id===_hi.id); if(!a) return;
   if(!confirm(`¿Deshacer el pago de ${_cqMesTxt(mk).toLowerCase()} de ${a.nombre}?`)) return;
   _hi.edit=null;
-  await _marcarCobroEstado(mk,a.id,'pendiente',renderHistorial);
+  await _marcarCobroEstado(mk,a.id,'pendiente',renderCobrosHistorial);
 }
 
 // Corrección manual del día de pago desde la propia tarjeta de Vencimientos
