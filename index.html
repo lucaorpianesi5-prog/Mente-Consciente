@@ -64,7 +64,7 @@ html[data-tema="nocturno"]{
   --f1:#62B2DE; --f2:#B39AEA; --f3:#C3D45A; --f4:#F2B45C; --f5:#E688B6; --f-alpha:14%;
   --sombra:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
 }
-html[data-tema="nocturno"] #perfil-dark, html[data-tema="nocturno"] #plan-vista, html[data-tema="nocturno"] #nutri-vista, html[data-tema="nocturno"] #portal-alumno, html[data-tema="nocturno"] #yo-dark, html[data-tema="nocturno"] #entrevista, html[data-tema="nocturno"] .ct-ov, html[data-tema="nocturno"] .ct-fest{
+html[data-tema="nocturno"] #perfil-dark, html[data-tema="nocturno"] #plan-vista, html[data-tema="nocturno"] #nutri-vista, html[data-tema="nocturno"] #portal-alumno, html[data-tema="nocturno"] #yo-dark, html[data-tema="nocturno"] #entrevista, html[data-tema="nocturno"] .ct-ov, html[data-tema="nocturno"] .ct-fest, html[data-tema="nocturno"] .vp-ov{
   --pd-bg:#0B1310; --pd-bg2:#121C17; --pd-bg3:#19251F; --pd-card:#121C17; --pd-card2:#19251F;
   --pd-border:rgba(140,200,160,0.09); --pd-border2:rgba(140,200,160,0.16);
   --pd-verde:#5BBE7E; --pd-verde-d:#3E9A5E; --pd-verde-dim:rgba(91,190,126,0.13);
@@ -91,7 +91,7 @@ html[data-tema="calma"]{
   --f1:#5E8397; --f2:#86874A; --f3:#2E7D4F; --f4:#A07A2A; --f5:#A65A3E; --f-alpha:12%;
   --sombra:0 1px 2px rgba(20,40,30,.06),0 6px 20px rgba(20,40,30,.07);
 }
-html[data-tema="calma"] #perfil-dark, html[data-tema="calma"] #plan-vista, html[data-tema="calma"] #nutri-vista, html[data-tema="calma"] #portal-alumno, html[data-tema="calma"] #yo-dark, html[data-tema="calma"] #entrevista, html[data-tema="calma"] .ct-ov, html[data-tema="calma"] .ct-fest{
+html[data-tema="calma"] #perfil-dark, html[data-tema="calma"] #plan-vista, html[data-tema="calma"] #nutri-vista, html[data-tema="calma"] #portal-alumno, html[data-tema="calma"] #yo-dark, html[data-tema="calma"] #entrevista, html[data-tema="calma"] .ct-ov, html[data-tema="calma"] .ct-fest, html[data-tema="calma"] .vp-ov{
   --pd-bg:#F5F5F0; --pd-bg2:#FFFFFF; --pd-bg3:#EEF0EA; --pd-card:#FFFFFF; --pd-card2:#EEF0EA;
   --pd-border:rgba(20,50,35,0.08); --pd-border2:rgba(20,50,35,0.15);
   --pd-verde:#2E7D4F; --pd-verde-d:#1F5C3A; --pd-verde-dim:rgba(46,125,79,0.09);
@@ -715,7 +715,7 @@ i.antes{background:transparent!important}
    que reutiliza las clases pd-* / dias-pilares / racha-accion / stats-*; sin
    esto los var(--pd-...) del portal resolverían a vacío y quedarían fondos y
    bordes sin color) */
-#perfil-dark, #portal-alumno, #plan-vista, #nutri-vista, #yo-dark, #entrevista, .ct-ov, .ct-fest{
+#perfil-dark, #portal-alumno, #plan-vista, #nutri-vista, #yo-dark, #entrevista, .ct-ov, .ct-fest, .vp-ov{
   --pd-bg:       #111B16;
   --pd-bg2:       #1C2B20;
   --pd-bg3:       #223527;
@@ -1464,6 +1464,27 @@ button.bq-pl.off{cursor:pointer} button.bq-pl.off .ab{color:var(--pd-verde)}
 .bq-3{display:flex;margin-top:12px;border-top:1px solid var(--pd-border);padding-top:11px}
 .bq-3 div{flex:1;text-align:center} .bq-3 div+div{border-left:1px solid var(--pd-border)}
 .bq-3 b{display:block;font-size:1.05rem;color:var(--pd-text)} .bq-3 small{font-size:0.62rem;color:var(--pd-text3)}
+/* ── VISTA DE ALUMNO (1.39) ── */
+#portal-alumno.vista-prev{position:fixed;inset:0;z-index:290;overflow-y:auto;min-height:0}
+.pv-banda{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:-1rem -1rem 0.6rem;background:var(--pd-crema);color:#1d1a12;font-size:0.8rem}
+.pv-banda .i{width:16px;height:16px;flex-shrink:0}
+.pv-banda span{flex:1;min-width:0;line-height:1.3}
+.pv-banda b{display:block;font-size:0.84rem}
+.pv-banda button{background:rgba(0,0,0,.14);border:none;border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;color:#1d1a12;cursor:pointer}
+.vp-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:flex-end;justify-content:center}
+.vp-hoja{width:100%;max-width:520px;background:var(--pd-card);border:0.5px solid var(--pd-border2);border-bottom:none;border-radius:18px 18px 0 0;padding:16px 0 calc(22px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;color:var(--pd-text)}
+.vp-tit{display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 18px}
+.vp-hoja h3{margin:0 0 2px;font-size:1.05rem;color:var(--pd-text)}
+.vp-x{background:none;border:none;color:var(--pd-text3);font-size:1rem;padding:6px;cursor:pointer}
+.vp-hoja p{margin:0 18px 10px;font-size:0.78rem;color:var(--pd-text3)}
+.vp-al{display:flex;align-items:center;gap:12px;width:100%;padding:11px 18px;background:none;border:none;border-top:0.5px solid var(--pd-border);font:inherit;text-align:left;color:var(--pd-text);cursor:pointer}
+.vp-al .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;color:var(--pd-verde);background:var(--pd-verde-dim);border:1.5px solid var(--pd-verde);flex-shrink:0}
+.vp-al span{flex:1;min-width:0}.vp-al b{display:block;font-size:0.88rem}.vp-al small{display:block;font-size:0.72rem;color:var(--pd-text3)}
+.vp-al.off{opacity:.45;cursor:default}
+.vp-al .i{width:14px;height:14px;color:var(--pd-text3)}
+@media(min-width:769px){.vp-ov{align-items:center}.vp-hoja{border-radius:18px;border-bottom:0.5px solid var(--pd-border2)}}
+.fc-verp{align-self:flex-start;display:flex;align-items:center;gap:5px;background:none;border:0.5px solid var(--pd-border2);border-radius:999px;padding:5px 10px;font:inherit;font-size:0.72rem;color:var(--pd-text2);cursor:pointer;flex-shrink:0}
+.fc-verp .i{width:13px;height:13px}
 /* ── ÁRBOL Y CONSTANCIA (1.37) ── tarjeta de constancia (portal, Mi perfil y ficha), ventana de etapas,
    festejo al cambiar de etapa y árbol en el botón "Yo". Luz de arriba a la izquierda en todos los dibujos. */
 .bq-planes.c1{grid-template-columns:1fr}
@@ -2819,7 +2840,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.38 · 16/12/2026';
+const VERSION_APP = '1.39 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3373,6 +3394,7 @@ function _pintarPortal(el,data){
 
     el.innerHTML = `
       <div class="portal-wrap">
+        ${_vistaAlumno?_vistaBanda(a.nombre||nombre1):''}
         <div class="bq-head">
           <img src="Logo_App.png" alt="Mente Consciente"/>
           <div class="bq-sal"><small>${_saludoHora()},</small><b>${escaparHTML(nombre1)}</b></div>
@@ -3381,7 +3403,7 @@ function _pintarPortal(el,data){
             ${_portalMenuAbierto?`<div class="bq-menu">
               <button type="button" onclick="alternarTema();_portalMenuAbierto=false;_portalRepintar()">${ic(document.documentElement.dataset.tema==='calma'?'luna':'sol')} Cambiar tema</button>
               ${_esStandalone()?'':`<button type="button" onclick="_portalMenuAbierto=false;abrirInstalar()">${ic('download')} Instalar como app</button>`}
-              <button type="button" onclick="_portalSalir()">${ic('logout')} Salir</button>
+              <button type="button" onclick="${_vistaAlumno?'cerrarVistaAlumno()':'_portalSalir()'}">${ic('logout')} Salir</button>
             </div>`:''}
           </div>
         </div>
@@ -3411,11 +3433,62 @@ function _pintarPortal(el,data){
     }
     _sincronizarTemaUI();
     _portalAlumnoActual=a; _portalDatosActual=data;
-    if(a.estado==='activo' && !_entPendiente(a)) arbolFestejo(String(_portalToken||'').slice(0,16), constanciaDatos(a,rowsAs).et);
-    if(_entPendiente(a) && !document.getElementById('entrevista')?.innerHTML) setTimeout(()=>abrirEntrevista(a,false),500);
+    if(!_vistaAlumno && a.estado==='activo' && !_entPendiente(a)) arbolFestejo(String(_portalToken||'').slice(0,16), constanciaDatos(a,rowsAs).et);
+    if(!_vistaAlumno && _entPendiente(a) && !document.getElementById('entrevista')?.innerHTML) setTimeout(()=>abrirEntrevista(a,false),500);
 }
 let _portalDatosActual=null;
 function _portalRepintar(){ const el=document.getElementById('portal-alumno'); if(el&&_portalDatosActual) _pintarPortal(el,_portalDatosActual); }
+
+// ── VISTA DE ALUMNO (1.39) ── Luca ve el portal de un alumno tal como lo ve él (lee el proxy con su
+// token), en una capa sobre la app. Solo para mirar: _vistaSoloMirar() frena todo lo que el portal
+// guarda (entrevista, Terminé el día, RIR, comidas, favoritas) y no salta el festejo ni la entrevista.
+let _vistaAlumno=null;
+function _vistaSoloMirar(){ if(!_vistaAlumno) return false; toast('Vista de alumno: es solo para mirar, no se guarda nada'); return true; }
+function _vistaLimpiarPortal(){
+  _portalToken=''; _portalAlumnoActual=null; _portalDatosActual=null; _portalMenuAbierto=false; _portalCuotaAbierta=false;
+  delete planCache[PORTAL_ID]; delete planListos[PORTAL_ID]; delete nutriCache[PORTAL_ID];
+}
+function elegirVistaAlumno(){
+  const lista=alumnos.filter(a=>a.estado!=='inactivo').sort((x,y)=>(x.nombre||'').localeCompare(y.nombre||'','es'));
+  const filas=lista.map(a=>{
+    const ini=(a.nombre||'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const sub=!a.portalToken?'Sin acceso al portal (falta el email)':[_esOnline(a)?'Online':(a.frecuencia||a.dias.length)+'x/sem',a.estado==='pausado'?'Pausado':''].filter(Boolean).join(' · ');
+    return `<button type="button" class="vp-al${a.portalToken?'':' off'}" ${a.portalToken?`onclick="this.closest('.vp-ov').remove();abrirVistaAlumno('${escaparHTML(a.id)}')"`:'disabled'}><div class="av">${escaparHTML(ini)}</div><span><b>${escaparHTML(a.nombre)}</b><small>${escaparHTML(sub)}</small></span>${a.portalToken?ic('chev','i'):''}</button>`;
+  }).join('')||'<p>No hay alumnos activos.</p>';
+  const d=document.createElement('div'); d.className='vp-ov';
+  d.onclick=e=>{ if(e.target===d) d.remove(); };
+  d.innerHTML=`<div class="vp-hoja"><div class="vp-tit"><h3>¿El portal de quién?</h3><button type="button" class="vp-x" aria-label="Cerrar" onclick="this.closest('.vp-ov').remove()">✕</button></div><p>Lo ves igual que el alumno, sin poder cambiar nada.</p>${filas}</div>`;
+  document.body.appendChild(d);
+}
+function _vistaBanda(nombre){
+  return `<div class="pv-banda">${ic('users')}<span><b>Así lo ve ${escaparHTML(nombre)}</b>Solo para mirar: no se guarda nada</span><button type="button" onclick="cerrarVistaAlumno()">Cerrar</button></div>`;
+}
+async function abrirVistaAlumno(id){
+  const a=alumnos.find(x=>x.id===id); if(!a||!a.portalToken){ toast('Este alumno todavía no tiene acceso al portal'); return; }
+  _vistaLimpiarPortal();
+  _vistaAlumno=id; _portalToken=a.portalToken;
+  const el=document.getElementById('portal-alumno');
+  el.classList.add('vista-prev'); el.style.display='block'; el.scrollTop=0;
+  el.innerHTML=`<div class="portal-wrap">${_vistaBanda(a.nombre)}<div class="esq" style="height:56px;width:60%"></div><div class="esq" style="height:170px"></div><div class="esq" style="height:130px"></div></div>`;
+  try{
+    const res=await fetch(`${PORTAL_API_URL}?alumno=${encodeURIComponent(a.portalToken)}`);
+    if(!res.ok) throw new Error('red');
+    const data=await res.json();
+    if(_vistaAlumno!==id) return;   // la cerró (o abrió otra) mientras cargaba
+    if(data.error) throw new Error(data.error);
+    _pintarPortal(el,data);
+  }catch(e){
+    if(_vistaAlumno!==id) return;
+    el.innerHTML=`<div class="portal-wrap">${_vistaBanda(a.nombre)}<div class="portal-error">${e.message==='not_found'?'El portal no encontró a este alumno. Probá Renovar accesos del portal.':'No se pudo abrir su portal. Revisá la conexión y probá de nuevo.'}</div></div>`;
+  }
+}
+function cerrarVistaAlumno(){
+  if(!_vistaAlumno) return;
+  _vistaAlumno=null;
+  const el=document.getElementById('portal-alumno');
+  el.classList.remove('vista-prev'); el.style.display='none'; el.innerHTML='';
+  _vistaLimpiarPortal();
+}
 
 let _portalAlumnoActual=null;
 
@@ -3554,6 +3627,7 @@ function entElegir(campo,valor){
   _entRender();
 }
 async function _entGuardar(){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const d=_ent.d, sk=_ent.saltados, datos={};
   if(!sk.has('fecha')&&d.fechaNac) datos.fechaNac=d.fechaNac;
   if(!sk.has('altura')&&d.estatura) datos.estatura=String(d.estatura).replace(',','.');
@@ -4075,7 +4149,7 @@ function _autoOcupado(){
   if(document.getElementById('cq-capa') || (typeof _cq!=='undefined' && (_cq.form||_cq.nutri) && vistaCobros==='vencimientos' && document.getElementById('page-cobros').classList.contains('active'))) return true;
   if(typeof _hi!=='undefined' && _hi.edit && vistaCobros==='pormes' && document.getElementById('page-cobros').classList.contains('active')) return true;   // Historial: mes en edición   // Cobros → Cuotas: menú ⋯ o pago a medio cargar
   if(document.body.classList.contains('fc-abierta')) return true;          // hoja Datos de la ficha
-  if(document.querySelector('.ct-ov,.ct-fest')) return true;              // etapas del árbol / festejo (1.37)
+  if(document.querySelector('.ct-ov,.ct-fest,.vp-ov') || _vistaAlumno) return true;              // etapas del árbol / festejo (1.37)
   for(const id of ['plan-vista','nutri-vista']){                            // visor de Fuerza/Mapeo y Nutrición (tienen su propia relectura)
     const v=document.getElementById(id); if(v && v.style.display && v.style.display!=='none') return true;
   }
@@ -4105,6 +4179,7 @@ async function _autoActualizar(minMs){
 // mostrando la copia guardada, los cambios quedan bloqueados para no pisar
 // datos más nuevos con una versión vieja. La navegación no se frena.
 function _escrituraPermitida(){
+  if(_vistaAlumno){ _avisoBloqueo('Vista de alumno: es solo para mirar, no se guarda nada'); return false; }
   // Sesión de Google vencida: avisar ANTES de intentar (si no, falla con un error genérico)
   if(!accessToken || tokenExp<=Date.now()){ _avisoBloqueo(MSG_SESION); _trasFalloEscritura(); return false; }
   if(datosFrescos) return true;
@@ -5560,6 +5635,7 @@ function _fcCabecera(a){
       <div class="fc-n"><h2 class="pd-nombre">${escaparHTML(a.nombre)}</h2>
         <div class="fc-sub"><span class="fc-est ${est}"><i></i>${estTxt}</span>${_esOnline(a)?'<span class="fc-sep">·</span><span>Online</span>':''}<span class="fc-sep">·</span><span>${escaparHTML(a.frecuencia)}x/sem</span>${a.dias.length?`<span class="fc-sep">·</span><span>${escaparHTML(diasTxt)}</span>`:''}</div>
       </div>
+      ${a.portalToken?`<button type="button" class="fc-verp" onclick="abrirVistaAlumno('${id}')">${ic('users')} Ver su portal</button>`:''}
     </div>
     <div class="fc-acc">
       <button type="button" class="fc-b cuota ${cuotaCls}" onclick="${cuotaClick}"><span class="r">${ic('cash')} Cuota</span><small>${escaparHTML(cuotaTxt)}</small></button>
@@ -7699,6 +7775,7 @@ function renderMiPerfil(){
     <button type="button" class="yo-dato" onclick="cargarDatos()">${ic('sync')}<span>Sincronizar datos</span>${ic('chev','i chev')}</button>
     <button type="button" class="yo-dato" onclick="sincronizarTodosCalendar()">${ic('cal')}<span>Exportar a Calendar</span>${ic('chev','i chev')}</button>
     <button type="button" class="yo-dato" onclick="renovarAccesosPortal()">${ic('sync')}<span>Renovar accesos del portal</span>${ic('chev','i chev')}</button>
+    <button type="button" class="yo-dato destacado" onclick="elegirVistaAlumno()">${ic('users')}<span>Ver cómo lo ve un alumno</span>${ic('chev','i chev')}</button>
     <button type="button" class="yo-dato peligro" onclick="cerrarSesion()">${ic('logout')}<span>Cerrar sesión</span></button>`;
 
   cont.innerHTML=`
@@ -8012,6 +8089,7 @@ function _pvConfirmar(titulo,texto,si,no){
   });
 }
 async function _portalTerminarDia(btn,deshacer){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const e=planEntrada(PORTAL_ID,'fuerza'); if(!e||e.estado!=='ok') return;
   const sel=_planSelDe(_portalComoAlumno(),e.datos), det=_planDetalle(e.datos.mes,sel.dia,sel.sem);
   // 03/12: si puede marcar RIR y le faltan, un recordatorio (no lo frena: "Terminar igual")
@@ -8844,6 +8922,7 @@ function _pvCapaPintar(){
   c.innerHTML=e&&e.estado==='ok'?_pvCapaHTML(a,e):'';
 }
 async function _pvGuardarRirPortal(v){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const a=_planAlumno(PORTAL_ID), e=a&&planEntrada(PORTAL_ID,'fuerza'); if(!e||e.estado!=='ok'||planVista.rirGuardando) return;
   const d=e.datos, sel=_planSelDe(a,d), dia=d.dias.find(x=>x.n===sel.dia), ej=dia&&dia.ejercicios[planVista.rirEi];
   if(!ej) return;
@@ -9703,6 +9782,7 @@ function _nvComidaDe(clave){
   return c?{e,fecha,c}:null;
 }
 async function _nvGuardarComida(clave){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const x=_nvComidaDe(clave); if(!x||nutriVista.guardando) return;
   const cont=document.getElementById('nutri-vista');
   const texto=(cont.querySelector('[data-nv-campo="txt"]')||{}).value||'', alc=!!(cont.querySelector('[data-nv-campo="alc"]')||{}).checked;
@@ -9731,6 +9811,7 @@ async function _nvGuardarComida(clave){
 }
 // ☆/★ en una comida revisada: el proxy la guarda (o la saca) de las favoritas de esa comida del día
 async function _nvMarcarFav(clave){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const x=_nvComidaDe(clave); if(!x||nutriVista.guardando) return;
   nutriVista.guardando=true; nutriRender();
   try{
@@ -9754,6 +9835,7 @@ async function _nvMarcarFav(clave){
   nutriVista.guardando=false; nutriRender();
 }
 async function _nvQuitarFav(i,etapa){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const e=nutriCache[nutriVista.alumnoId], favs=e&&e.datos&&e.datos.favs, f=favs&&favs[i];
   if(!f||nutriVista.guardando) return;
   nutriVista.guardando=true; nutriRender();
