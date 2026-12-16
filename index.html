@@ -368,12 +368,81 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
   background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--blanco) 94%,#fff) 0%,color-mix(in srgb,var(--blanco) 70%,transparent) 70%);
   box-shadow:0 1px 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.08)}
 .rc-chico .mas .rc-btn.rojo{color:var(--rojo)}
+/* COBROS → CUOTAS (1.34) */
+.cq{max-width:760px}
+.cq-res{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;padding:0.9rem 0.95rem;margin-bottom:0.4rem}
+.cq-res .t{font-size:0.78rem;color:var(--suave)}
+.cq-res .t b{display:block;font-size:1.35rem;color:var(--texto);font-weight:700;margin-top:0.1rem;white-space:nowrap}
+.cq-res .t b small{font-size:0.82rem;color:var(--texto3);font-weight:500}
+.cq-bar{height:6px;border-radius:3px;background:var(--borde);margin:0.55rem 0 0.75rem;overflow:hidden}.cq-bar i{display:block;height:100%;background:var(--verde);border-radius:3px}
+.cq-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.45rem}
+.cq-mini div{background:var(--crema);border-radius:9px;padding:0.45rem 0.6rem;min-width:0}
+.cq-mini b{display:block;font-size:1.1rem}.cq-mini small{font-size:0.68rem;color:var(--texto3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cq-mini .r b{color:var(--rojo)}.cq-mini .a b{color:var(--amarillo)}.cq-mini .v b{color:var(--ok)}
+.cq-sec{font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--texto3);margin:1.1rem 0.15rem 0.45rem;display:flex;gap:0.4rem;align-items:center}
+.cq-sec.r{color:var(--rojo)}.cq-sec.a{color:var(--amarillo)}
+.cq-fila{background:var(--blanco);border:1px solid var(--borde);border-left:3px solid var(--borde);border-radius:12px;padding:0.65rem 0.75rem;margin-bottom:0.45rem}
+.cq-fila.r{border-left-color:var(--rojo)}.cq-fila.a{border-left-color:var(--amarillo)}
+.cq-top{display:flex;align-items:flex-start;gap:0.6rem}
+.cq-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:0.74rem;font-weight:700;flex:none;background:var(--crema);color:var(--suave)}
+.cq-fila.r .cq-av{background:var(--rojo-bg);color:var(--rojo)}.cq-fila.a .cq-av{background:var(--amarillo-bg);color:var(--amarillo)}
+.cq-n{flex:1;min-width:0}.cq-n b{font-size:0.9rem;display:block}
+.cq-n small{display:block;font-size:0.73rem;color:var(--suave);margin-top:0.05rem}
+.cq-n .est{font-weight:600}.cq-fila.r .est{color:var(--rojo)}.cq-fila.a .est{color:var(--amarillo)}.cq-fila.g .est{color:var(--texto3);font-weight:500}
+.cq-m{font-weight:700;font-size:0.88rem;white-space:nowrap;margin-top:0.1rem}
+.cq-acc{display:flex;gap:0.4rem;margin-top:0.5rem;justify-content:flex-end;align-items:center}
+.cq-acc .btn{padding:0.45rem 1rem}
+.cq-mas{width:36px;height:32px;flex:none;border-radius:9px;border:1px solid var(--borde);background:var(--blanco);color:var(--suave);font-size:1.05rem;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;padding:0}
+.cq-mas.ch{width:30px;height:28px;font-size:0.95rem}
+.cq-nutri{white-space:nowrap;display:inline-flex;gap:0.3rem;align-items:center;font-size:0.68rem;color:var(--verde);background:color-mix(in srgb,var(--verde) 10%,transparent);border:none;border-radius:6px;padding:0.15rem 0.45rem;margin-top:0.3rem;font-weight:600;font-family:inherit;cursor:pointer}
+.cq-nutri.pagada{color:var(--texto3);background:color-mix(in srgb,var(--suave) 10%,transparent);cursor:default;font-weight:500}
+.cq-nutri svg{width:12px;height:12px}
+.cq-nutri-in{display:flex;gap:0.35rem;align-items:center;margin-top:0.35rem;color:var(--verde)}
+.cq-nutri-in svg{width:14px;height:14px;flex:none}
+.cq-nutri-in input{flex:1;min-width:0;max-width:9rem;padding:0.35rem 0.5rem;border-radius:8px;border:1px solid var(--borde);background:var(--blanco);color:var(--texto);font:inherit;font-size:0.8rem}
+.cq-x{background:none;border:none;color:var(--texto3);font-size:1.1rem;cursor:pointer;padding:0 0.3rem}
+.cq-chico{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 0.55rem 0.45rem 0.65rem;background:var(--blanco);border:1px solid var(--borde);border-radius:10px;margin-bottom:0.3rem}
+.cq-chico .nm{flex:1;min-width:0;overflow:hidden}
+.cq-chico .nm b{display:block;font-size:0.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cq-chico .nm .cq-nutri{margin-top:0.15rem}
+.cq-chico small{font-size:0.7rem;color:var(--texto3);white-space:nowrap}
+.cq-chico .cq-m{font-size:0.8rem;font-weight:600;color:var(--suave);min-width:4.4rem;text-align:right;margin:0}
+.cq-chico>.ok{width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);display:grid;place-items:center;flex:none}
+.cq-chico>.ok svg{width:11px;height:11px}
+.cq-form{margin-top:0.6rem;padding:0.7rem;border-radius:10px;background:var(--crema);display:grid;grid-template-columns:1fr 1fr;gap:0.55rem}
+.cq-form label{font-size:0.68rem;color:var(--texto3);display:flex;flex-direction:column;gap:0.25rem;min-width:0}
+.cq-form select,.cq-form input{width:100%;min-width:0;box-sizing:border-box;background:var(--blanco);border:1px solid var(--borde);border-radius:8px;padding:0.5rem 0.6rem;font:inherit;font-size:0.88rem;color:var(--texto);height:2.4rem}
+.cq-form select{font-size:0.82rem;padding-left:0.5rem;padding-right:0.3rem}
+.cq-form input[type=date]{font-size:0.82rem}
+.cq-pesos{display:flex;align-items:center;background:var(--blanco);border:1px solid var(--borde);border-radius:8px;padding-left:0.6rem}
+.cq-pesos i{font-style:normal;color:var(--suave);font-size:0.88rem}
+.cq-pesos input{border:none!important;background:transparent!important}
+.cq-form .full{grid-column:1/-1}
+.cq-form p{grid-column:1/-1;font-size:0.68rem;color:var(--texto3);margin:0}
+.cq-form .bts{grid-column:1/-1;display:flex;gap:0.5rem}.cq-form .bts .btn{flex:1;justify-content:center;white-space:nowrap}
+.cq-vacio{color:var(--suave);font-size:0.85rem}
+.cq-hoja .cv-sub{margin-bottom:0.6rem}
+.cq-op{display:flex;align-items:center;gap:0.75rem;width:100%;padding:0.8rem 0.2rem;border:none;border-top:1px solid var(--borde);background:none;color:var(--texto);font:inherit;font-size:0.92rem;text-align:left;cursor:pointer}
+.cq-op small{display:block;font-size:0.72rem;color:var(--texto3);margin-top:0.1rem}
+.cq-op svg{width:18px;height:18px;flex:none;color:var(--suave)}
+.cq-op.rojo,.cq-op.rojo svg{color:var(--rojo)}
+.cq-op:hover{background:color-mix(in srgb,var(--verde) 5%,transparent)}
+#page-cobros .venc-toggle-row{margin-bottom:1rem}
+@media(min-width:769px){
+  .cq-fila{display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem}
+  .cq-fila .cq-top{flex:1;min-width:0}
+  .cq-fila .cq-acc{margin-top:0}
+  .cq-fila .cq-form{flex-basis:100%;grid-template-columns:1fr 1fr 1fr}
+  .cq-fila .cq-form .full{grid-column:auto}
+  .cq-fila .cq-form .bts{grid-column:3;justify-content:flex-end}
+  .cq-fila .cq-form p{grid-column:1/3;align-self:center}
+}
 /* Relieve leve en los botones de toda la app (1.33): el mismo de los del Resumen, encima del
    color propio de cada botón (luz arriba, sombra abajo); al tocar se hunden apenas */
-.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn{
+.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn,.cq-mas{
   background-image:radial-gradient(ellipse 90% 26px at 45% 0%,rgba(255,255,255,.12),transparent),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.07))!important;
   box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 -1px 2px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,box-shadow .1s,background-color .2s,color .2s}
-:is(.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn):active{transform:scale(.97);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+:is(.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn,.cq-mas):active{transform:scale(.97);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
 .btn,.pd-btn,.pd-back,.kebab-btn{border-radius:9px}
 .rc-chico.abierto{background:color-mix(in srgb,var(--verde) 12%,transparent)}
 .rc-proy>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:0.5rem}
@@ -2164,8 +2233,8 @@ div.pv-mf.ro{cursor:default}
     <div class="page-header"><h2>Cobros</h2><p>Seguimiento de pagos mensuales</p></div>
 
     <div class="venc-toggle-row">
-      <button class="venc-toggle-btn active" id="cobros-tab-vencimientos" onclick="cambiarVistaCobros('vencimientos')">Vencimientos</button>
-      <button class="venc-toggle-btn" id="cobros-tab-pormes" onclick="cambiarVistaCobros('pormes')">Por mes (historial)</button>
+      <button class="venc-toggle-btn active" id="cobros-tab-vencimientos" onclick="cambiarVistaCobros('vencimientos')">Cuotas</button>
+      <button class="venc-toggle-btn" id="cobros-tab-pormes" onclick="cambiarVistaCobros('pormes')">Historial por mes</button>
       <button class="venc-toggle-btn" id="cobros-tab-precios" onclick="cambiarVistaCobros('precios')">Precios</button>
     </div>
 
@@ -2570,7 +2639,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.33 · 16/12/2026';
+const VERSION_APP = '1.34 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3727,6 +3796,7 @@ function _autoOcupado(){
   if(_actualizando || _escrEnCurso>0) return true;
   if(document.querySelector('.overlay.open')) return true;                 // alumno, gasto, nutrición, agenda…
   if(document.getElementById('cv-capa')) return true;                      // correr vencimiento
+  if(document.getElementById('cq-capa') || (typeof _cq!=='undefined' && (_cq.form||_cq.nutri) && vistaCobros==='vencimientos' && document.getElementById('page-cobros').classList.contains('active'))) return true;   // Cobros → Cuotas: menú ⋯ o pago a medio cargar
   if(document.body.classList.contains('fc-abierta')) return true;          // hoja Datos de la ficha
   for(const id of ['plan-vista','nutri-vista']){                            // visor de Fuerza/Mapeo y Nutrición (tienen su propia relectura)
     const v=document.getElementById(id); if(v && v.style.display && v.style.display!=='none') return true;
@@ -6571,7 +6641,7 @@ function _syncToggleCobrosDOM(){
   document.getElementById('cobros-precios').style.display = vistaCobros==='precios'?'':'none';
 }
 function cambiarVistaCobros(vista){
-  vistaCobros=vista;
+  vistaCobros=vista; _cq.form=null; _cq.nutri=null;
   renderCobrosPage();
 }
 function renderCobrosPage(){
@@ -6875,78 +6945,159 @@ function calcularVencimiento(alumno, hoy, pagos=_pagosDeAlumno(alumno.id)){
   return {alumno, categoria:'alDia', diaPago, fechaUltimoPago, proximoVencimiento};
 }
 
+// ── COBROS → CUOTAS (1.34) ──
+// Reemplaza a Vencimientos (maqueta aprobada por Luca, compu y celu): arriba lo cobrado en el
+// mes y cuántos deben / vencen pronto / están al día; Deben y Vencen pronto con "Marcar pagado"
+// (abre un formulario debajo del alumno: mes de la cuota, monto y fecha) y ⋯; Al día en una
+// línea chica por alumno (ordenados por el próximo vencimiento) y al final "Sin pagos todavía".
+// El ⋯ abre una hoja con Correr vencimiento, Cambiar día de pago, Ver ficha y Deshacer el
+// último pago. Nutrición: etiqueta en el alumno ("Nutrición dic · registrar").
+let _cq={form:null, nutri:null};   // form: {id, mk, monto, fecha (yyyy-mm-dd)}; nutri: id con el monto de Nutri abierto
+const _cqMkDe=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const _cqMesTxt=mk=>MESES[parseInt(mk.split('-')[1])-1];
+const _cq$=n=>'$ '+(Math.round(parseFloat(n)||0)).toLocaleString('es-AR');
+function _cqIni(n){ const p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p[1]?p[1].charAt(0):'')).toUpperCase(); }
+const _cqPagado=(mk,id)=>!!(cobros[mk]&&cobros[mk][id]&&cobros[mk][id].estado==='pagado');
+// Mes que se está pagando: el del vencimiento que debe (o el que viene); si ya está pago, el siguiente libre
+function _cqMesSugerido(r){
+  const d=r.categoria==='vencido'?r.enMoraDesde:r.categoria==='vencePronto'?r.proximoVencimiento:new Date();
+  let x=new Date(d.getFullYear(),d.getMonth(),1);
+  for(let i=0;i<12 && _cqPagado(_cqMkDe(x),r.alumno.id);i++) x.setMonth(x.getMonth()+1);
+  return _cqMkDe(x);
+}
+function _cqUltimoPago(id){ return Object.keys(cobros).filter(mk=>_cqPagado(mk,id)).sort().pop()||null; }
+
 async function renderVencimientos(){
   const activos=alumnos.filter(a=>a.estado==='activo');
-  // Retrofit: alumnos con pagos previos ya cargados pero sin diaPago (columna
-  // nueva) — se completa solo la primera vez que se abre esta vista.
+  // Retrofit: alumnos con pagos previos ya cargados pero sin diaPago — se completa solo la primera vez
   await Promise.all(activos.filter(a=>!a.diaPago).map(a=>asegurarDiaPago(a)));
-
   const hoy=new Date(); hoy.setHours(0,0,0,0);
-  const resultados=activos.map(a=>calcularVencimiento(a, hoy));
+  const R=activos.map(a=>calcularVencimiento(a, hoy));
+  const deben=R.filter(r=>r.categoria==='vencido').sort((a,b)=>b.ciclosAdeudados-a.ciclosAdeudados||a.enMoraDesde-b.enMoraDesde);
+  const pronto=R.filter(r=>r.categoria==='vencePronto').sort((a,b)=>a.diasParaVencer-b.diasParaVencer);
+  const alDia=R.filter(r=>r.categoria==='alDia').sort((a,b)=>a.proximoVencimiento-b.proximoVencimiento);
+  const sinPagos=R.filter(r=>r.categoria==='sinFecha').sort((a,b)=>a.alumno.nombre.localeCompare(b.alumno.nombre,'es'));
 
-  const vencidos=resultados.filter(r=>r.categoria==='vencido').sort((a,b)=>b.ciclosAdeudados-a.ciclosAdeudados);
-  const vencenPronto=resultados.filter(r=>r.categoria==='vencePronto').sort((a,b)=>a.diasParaVencer-b.diasParaVencer);
-  const alDia=resultados.filter(r=>r.categoria==='alDia').sort((a,b)=>a.proximoVencimiento-b.proximoVencimiento);
-  const sinFecha=resultados.filter(r=>r.categoria==='sinFecha').sort((a,b)=>a.alumno.nombre.localeCompare(b.alumno.nombre,'es'));
+  const mk=mesKey(), mesNom=_cqMesTxt(mk);
+  let cobrado=0, esperado=0;
+  activos.forEach(a=>{ const c=(cobros[mk]||{})[a.id]; esperado+=parseFloat(a.monto||0); if(c&&c.estado==='pagado') cobrado+=montoCobro(a,c); });
+  const adeudado=deben.reduce((s,r)=>s+r.ciclosAdeudados*(parseFloat(r.alumno.monto)||0),0);
+  const pct=esperado>0?Math.min(100,Math.round(cobrado/esperado*100)):0;
 
-  const ciclosTotal=vencidos.reduce((s,r)=>s+r.ciclosAdeudados,0);
-
-  // El "Día de pago" siempre es editable inline (ícono de editar): el autocompletado toma
-  // el día del PRIMER pago digitalizado, que puede no reflejar el ciclo real
-  // si ese primer pago fue atípico (alta tardía, corrección puntual, etc.) —
-  // solo Luca sabe cuál es el día correcto de cada alumno.
-  function tarjetaVencimiento(r, color){
-    const a=r.alumno;
-    const inicial=(a.nombre.trim().charAt(0)||'?').toUpperCase();
-    const diaPagoTxt=r.categoria==='sinFecha' ? 'sin definir' : escaparHTML(String(r.diaPago));
-    let resto, badge;
-    if(r.categoria==='vencido'){
-      resto=`último pago ${fmtFecha(r.fechaUltimoPago)} · en mora desde ${fmtFecha(r.enMoraDesde)}`;
-      badge=`Debe ${r.ciclosAdeudados} ciclo${r.ciclosAdeudados!==1?'s':''}`;
-    } else if(r.categoria==='vencePronto'){
-      resto=`último pago ${fmtFecha(r.fechaUltimoPago)}`;
-      badge=r.diasParaVencer<=0?'Vence hoy':(r.diasParaVencer===1?'Vence mañana':`Vence en ${r.diasParaVencer} días`);
-    } else if(r.categoria==='alDia'){
-      resto=`último pago ${fmtFecha(r.fechaUltimoPago)}`;
-      badge=`Al día hasta el ${fmtFecha(r.proximoVencimiento)}`;
-    } else {
-      resto='sin pagos registrados todavía';
-      badge='Nuevo';
-    }
-    return `<div class="venc-card">
-      <div class="venc-avatar ${color}">${escaparHTML(inicial)}</div>
-      <div class="venc-info">
-        <div class="venc-nombre">${escaparHTML(a.nombre)}</div>
-        <div class="venc-detalle">Día de pago: ${diaPagoTxt}<button type="button" class="venc-edit-dia" data-alumno-id="${escaparHTML(a.id)}" title="Corregir día de pago"><svg class="i s"><use href="#i-edit"/></svg></button> · ${escaparHTML(resto)}</div>
-        ${r.categoria==='sinFecha'?'':`<button type="button" class="venc-correr" data-alumno-id="${escaparHTML(a.id)}">${ic('cal')} Correr vencimiento</button>`}
-      </div>
-      <span class="venc-badge ${color}">${escaparHTML(badge)}</span>
+  const det=a=>`${_esOnline(a)?'Online':`${escaparHTML(String(a.frecuencia||'?'))}x semana`}${_diaPagoDia(a.diaPago)?` · paga el ${escaparHTML(String(_diaPagoDia(a.diaPago)))}`:''}`;
+  const mas=(a,chico)=>`<button type="button" class="cq-mas${chico?' ch':''}" onclick="_cqMenu('${a.id}')" aria-label="Más opciones de ${escaparHTML(a.nombre)}">⋯</button>`;
+  const nutriTag=a=>{
+    const p=cobrosNutri[mk]&&cobrosNutri[mk][a.id];
+    if(p&&p.monto) return `<span class="cq-nutri pagada" title="Nutrición ${mesNom.toLowerCase()} pagada: ${_cq$(p.monto)}">${ic('apple')} Nutri ✓</span>`;
+    if(!_tieneNutri(a)) return '';
+    if(_cq.nutri===a.id) return `<span class="cq-nutri-in">${ic('apple')}<input type="number" inputmode="numeric" id="nutri-pago-${a.id}" placeholder="Monto Nutrición"/><button type="button" class="btn btn-primary btn-sm" onclick="_cqNutriRegistrar('${a.id}')">Registrar</button><button type="button" class="cq-x" onclick="_cq.nutri=null;renderVencimientos()" aria-label="Cancelar">×</button></span>`;
+    return `<button type="button" class="cq-nutri" onclick="_cq.nutri='${a.id}';renderVencimientos()">${ic('apple')} Nutrición ${mesNom.slice(0,3).toLowerCase()} · registrar</button>`;
+  };
+  const form=a=>{
+    const f=_cq.form; const meses=[];
+    const base=new Date(hoy.getFullYear(),hoy.getMonth()-3,1);
+    for(let i=0;i<7;i++){ const d=new Date(base.getFullYear(),base.getMonth()+i,1), k=_cqMkDe(d); meses.push(k); }
+    if(!meses.includes(f.mk)) meses.push(f.mk);
+    const opts=meses.sort().map(k=>{ const pg=_cqPagado(k,a.id); return `<option value="${k}"${k===f.mk?' selected':''}${pg?' disabled':''}>${+k.slice(0,4)!==hoy.getFullYear()?_cqMesTxt(k).slice(0,3)+' '+k.slice(0,4):_cqMesTxt(k)}${pg?' · pagada':''}</option>`; }).join('');
+    return `<div class="cq-form">
+      <label>Cuota de<select id="cq-mes">${opts}</select></label>
+      <label>Fecha del pago<input type="date" id="cq-fecha" value="${escaparHTML(f.fecha)}"/></label>
+      <label class="full">Monto cobrado<span class="cq-pesos"><i>$</i><input type="text" inputmode="numeric" id="cq-monto" value="${escaparHTML(f.monto)}" oninput="this.value=this.value.replace(/[^\\d]/g,'').replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')"/></span></label>
+      <p>Si después cambiás el precio del alumno, este pago no cambia.</p>
+      <div class="bts"><button type="button" class="btn btn-secondary" onclick="_cq.form=null;renderVencimientos()">Cancelar</button><button type="button" class="btn btn-primary" onclick="_cqRegistrar('${a.id}',this)">Registrar pago</button></div>
     </div>`;
-  }
+  };
+  const fila=(r,c)=>{
+    const a=r.alumno; let est;
+    if(r.categoria==='vencido') est=`Debe ${r.ciclosAdeudados} cuota${r.ciclosAdeudados!==1?'s':''} · desde el ${fmtFecha(r.enMoraDesde)}`;
+    else if(r.categoria==='vencePronto') est=`${r.diasParaVencer<=0?'Vence hoy':r.diasParaVencer===1?'Vence mañana':`Vence en ${r.diasParaVencer} días`} · último pago ${fmtFecha(r.fechaUltimoPago)}`;
+    else est='Todavía no registraste ningún pago';
+    const abierto=_cq.form&&_cq.form.id===a.id;
+    return `<div class="cq-fila ${c}"><div class="cq-top">
+        <span class="cq-av">${escaparHTML(_cqIni(a.nombre))}</span>
+        <div class="cq-n"><b>${escaparHTML(a.nombre)}</b><small>${det(a)}</small><small class="est">${escaparHTML(est)}</small>${nutriTag(a)}</div>
+        <span class="cq-m">${_cq$(a.monto)}</span></div>
+      ${abierto?form(a):`<div class="cq-acc"><button type="button" class="btn btn-primary btn-sm" onclick="_cqAbrirForm('${a.id}')">Marcar pagado</button>${mas(a)}</div>`}
+    </div>`;
+  };
+  const chico=r=>{
+    const a=r.alumno, n=nutriTag(a);
+    return `<div class="cq-chico"><span class="ok">${_RC_CHECK}</span><div class="nm"><b>${escaparHTML(a.nombre)}</b>${n?`<div>${n}</div>`:''}</div><small>hasta ${fmtFecha(r.proximoVencimiento)}</small><span class="cq-m">${_cq$(a.monto)}</span>${mas(a,true)}</div>`;
+  };
+  const sec=(tit,n,cls)=>`<div class="cq-sec ${cls||''}">${tit} <span class="n">${n}</span></div>`;
 
-  const seccion=(titulo,emoji,color,lista)=>`
-    <div class="seccion-label">${emoji} ${titulo} <span class="venc-count ${color}">${lista.length}</span></div>
-    ${lista.length?lista.map(r=>tarjetaVencimiento(r,color)).join(''):'<p style="color:var(--suave);font-size:0.82rem;margin-bottom:0.5rem">Ninguno.</p>'}
-  `;
-
-  document.getElementById('vencimientos-lista').innerHTML=`
-    <div class="venc-resumen">
-      <div class="venc-resumen-item"><div class="venc-resumen-num rojo">${vencidos.length}</div><div class="venc-resumen-label">Alumnos vencidos</div></div>
-      <div class="venc-resumen-item"><div class="venc-resumen-num rojo">${ciclosTotal}</div><div class="venc-resumen-label">Ciclos adeudados</div></div>
-      <div class="venc-resumen-item"><div class="venc-resumen-num amarillo">${vencenPronto.length}</div><div class="venc-resumen-label">Vencen pronto</div></div>
-      <div class="venc-resumen-item"><div class="venc-resumen-num verde">${alDia.length}</div><div class="venc-resumen-label">Al día</div></div>
+  document.getElementById('vencimientos-lista').innerHTML=`<div class="cq">
+    <div class="cq-res">
+      <div class="t">Cobrado en ${mesNom.toLowerCase()}<b>${_cq$(cobrado)} <small>de ${_cq$(esperado)}</small></b></div>
+      <div class="cq-bar"><i style="width:${pct}%"></i></div>
+      <div class="cq-mini">
+        <div class="r"><b>${deben.length}</b><small>Deben</small>${adeudado?`<small>${_cq$(adeudado)}</small>`:''}</div>
+        <div class="a"><b>${pronto.length}</b><small>Vencen pronto</small></div>
+        <div class="v"><b>${alDia.length}</b><small>Al día de ${activos.length}</small></div>
+      </div>
     </div>
-    ${seccion('Vencidos','<i class="dot-estado rojo"></i>','rojo',vencidos)}
-    ${seccion('Vencen pronto','<i class="dot-estado amarillo"></i>','amarillo',vencenPronto)}
-    ${seccion('Al día','<i class="dot-estado verde"></i>','verde',alDia)}
-    ${sinFecha.length?seccion('Nuevos, sin fecha de cobro fijada','<i class="dot-estado"></i>','gris',sinFecha):''}
-  `;
-  document.getElementById('vencimientos-lista').querySelectorAll('.venc-edit-dia').forEach(btn=>{
-    btn.addEventListener('click', ()=>editarDiaPagoVencimiento(btn.dataset.alumnoId));
-  });
-  document.getElementById('vencimientos-lista').querySelectorAll('.venc-correr').forEach(btn=>{
-    btn.addEventListener('click', ()=>abrirCorrerVencimiento(btn.dataset.alumnoId));
-  });
+    ${deben.length?sec('Deben',deben.length,'r')+deben.map(r=>fila(r,'r')).join(''):''}
+    ${pronto.length?sec('Vencen pronto',pronto.length,'a')+pronto.map(r=>fila(r,'a')).join(''):''}
+    ${alDia.length?sec('Al día',alDia.length)+alDia.map(chico).join(''):''}
+    ${sinPagos.length?sec('Sin pagos todavía',sinPagos.length)+sinPagos.map(r=>fila(r,'g')).join(''):''}
+    ${activos.length?'':'<p class="cq-vacio">No hay alumnos activos.</p>'}
+  </div>`;
+}
+
+function _cqAbrirForm(id){
+  const a=alumnos.find(x=>x.id===id); if(!a) return;
+  const hoy=new Date(); hoy.setHours(0,0,0,0);
+  const r=calcularVencimiento(a,hoy);
+  const monto=String(Math.round(parseFloat(a.monto)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  _cq.form={id, mk:_cqMesSugerido(r), monto:monto==='0'?'':monto, fecha:_hoyISOLocal()};
+  renderVencimientos();
+}
+async function _cqRegistrar(id,btn){
+  const a=alumnos.find(x=>x.id===id); if(!a) return;
+  const mk=document.getElementById('cq-mes').value;
+  const iso=document.getElementById('cq-fecha').value;
+  const monto=document.getElementById('cq-monto').value.replace(/\./g,'').trim();
+  if(!/^\d{4}-\d{2}$/.test(mk)){ toast('Elegí el mes de la cuota'); return; }
+  if(!monto || isNaN(monto) || parseFloat(monto)<=0){ toast('Ingresá el monto cobrado'); return; }
+  const m=iso.match(/^(\d{4})-(\d{2})-(\d{2})$/); if(!m){ toast('Elegí la fecha del pago'); return; }
+  const fecha=`${+m[3]}/${+m[2]}/${m[1]}`;   // mismo formato que toLocaleDateString('es-AR')
+  if(_cqPagado(mk,id)){ toast(`La cuota de ${_cqMesTxt(mk).toLowerCase()} ya está paga`); return; }
+  if(btn) btn.disabled=true;
+  if(!cobros[mk]) cobros[mk]={};
+  cobros[mk][id]={...(cobros[mk][id]||{}),estado:'pagado',fecha,monto};
+  try{
+    await guardarCobroFila(mk,id);
+    _cq.form=null;
+    toast(`Pago de ${_cqMesTxt(mk).toLowerCase()} registrado ✓`);
+    await asegurarDiaPago(a);
+  }catch(e){ toast('No se pudo guardar el pago'); if(btn) btn.disabled=false; }
+  renderVencimientos(); renderDashboard();
+}
+async function _cqNutriRegistrar(id){
+  await _registrarPagoNutriBase(mesKey(),id,(document.getElementById(`nutri-pago-${id}`)?.value||'').trim(),()=>{ _cq.nutri=null; renderVencimientos(); });
+}
+// Hoja del ⋯ (misma hoja de abajo que Correr vencimiento)
+function _cqMenu(id){
+  const a=alumnos.find(x=>x.id===id); if(!a) return;
+  const ult=_cqUltimoPago(id), c=ult?cobros[ult][id]:null;
+  const cap=document.createElement('div'); cap.id='cq-capa';
+  cap.innerHTML=`<div class="cv-velo" onclick="_cqMenuCerrar()"></div><div class="cv-hoja cq-hoja" role="dialog" aria-label="Opciones de ${escaparHTML(a.nombre)}">
+    <div class="cv-asa"></div>
+    <h3>${escaparHTML(a.nombre)}</h3>
+    <p class="cv-sub">${_esOnline(a)?'Online':`${escaparHTML(String(a.frecuencia||'?'))}x semana`}${_diaPagoDia(a.diaPago)?` · paga el ${escaparHTML(String(_diaPagoDia(a.diaPago)))}`:''}${c&&c.fecha?` · último pago ${escaparHTML(c.fecha)}`:''}</p>
+    ${a.diaPago&&ult?`<button type="button" class="cq-op" onclick="_cqMenuCerrar();abrirCorrerVencimiento('${a.id}')">${ic('cal')}<span>Correr vencimiento<small>Viaje o pausa: +1 o +2 semanas u otro día</small></span></button>`:''}
+    <button type="button" class="cq-op" onclick="_cqMenuCerrar();editarDiaPagoVencimiento('${a.id}')">${ic('edit')}<span>Cambiar día de pago<small>${_diaPagoDia(a.diaPago)?`Hoy paga el ${escaparHTML(String(_diaPagoDia(a.diaPago)))}`:'Sin día fijado'}</small></span></button>
+    <button type="button" class="cq-op" onclick="_cqMenuCerrar();verAlumno('${a.id}')">${ic('users')}<span>Ver ficha</span></button>
+    ${ult?`<button type="button" class="cq-op rojo" onclick="_cqDeshacer('${a.id}','${ult}')">${ic('trash')}<span>Deshacer pago de ${_cqMesTxt(ult).toLowerCase()}<small>Si lo registraste por error${c&&c.fecha?` · pagado el ${escaparHTML(c.fecha)}`:''}</small></span></button>`:''}
+  </div>`;
+  _cqMenuCerrar(); document.body.appendChild(cap);
+}
+function _cqMenuCerrar(){ const c=document.getElementById('cq-capa'); if(c) c.remove(); }
+async function _cqDeshacer(id,mk){
+  const a=alumnos.find(x=>x.id===id);
+  if(!confirm(`¿Deshacer el pago de ${_cqMesTxt(mk).toLowerCase()} de ${a?a.nombre:'este alumno'}?\n\nLa cuota vuelve a quedar sin pagar.`)) return;
+  _cqMenuCerrar();
+  await _marcarCobroEstado(mk,id,'pendiente',renderVencimientos);
 }
 
 // Corrección manual del día de pago desde la propia tarjeta de Vencimientos

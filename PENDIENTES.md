@@ -22,15 +22,11 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 - Relieve leve en los botones de toda la app (1.33): que Luca lo mire en el celu (que diga App 1.33), también en el portal de un alumno.
 - Sugerencia que quedó para más adelante: marcar la asistencia y el día del plan en un solo paso.
 
-## Cobros en la compu — maqueta mostrada, FALTA el OK de Luca (16/12)
-Respuestas de Luca: lo que más hace en Cobros es **registrar un pago** y **ver quién debe**; **unir** Vencimientos y Por mes en una sola pantalla; los **al día compactos**. La maqueta (scratchpad, se perdió) era así — rearmarla, mostrársela y preguntar "¿lo aplico?":
-- Pestañas: **Cuotas** (nueva, reemplaza a Vencimientos) · **Historial por mes** (el "Por mes" de hoy, igual, para mirar/corregir meses) · **Precios** (igual).
-- Arriba una tarjeta: "Cobrado en <mes>" $ cobrado de $ esperado con barra · **Deben** N (cuotas y $ adeudado) · **Vencen pronto** N · **Al día** N de M activos.
-- **Deben** (borde rojo) y **Vencen pronto** (borde ámbar, solo si hay): fila con iniciales, nombre, "3x semana · paga el 1", estado ("Debe 1 cuota" / "en mora desde 1/12 · último pago 1/11"), monto por mes, botón **Marcar pagado** y **⋯**. Marcar pagado abre una línea debajo de la fila (no ventana ni `prompt`): **Cuota de** (mes, por defecto el actual) · **Monto cobrado** (completo con su monto, editable) · **Fecha del pago** (hoy) · Cancelar / Registrar pago. Nota: "Si después corregís el precio del alumno, este pago no cambia".
-- **Al día** (filas más chicas, ordenadas por próximo vencimiento): "Al día hasta el 25/12 · pagó el 03/12", monto; al pasar el mouse "Correr vencimiento" y ⋯.
-- Menú **⋯**: Correr vencimiento · Cambiar día de pago · Ver ficha · Deshacer pago de <mes> (rojo). El lápiz del día de pago y el botón grande "Correr vencimiento" de cada tarjeta pasan a este menú.
-- Nutrición: etiqueta chica en la fila del alumno ("Nutrición dic · registrar"), en vez de la línea de Por mes.
-- A definir al implementar: qué pasa con "Sin fecha" (alumnos sin pagos todavía) — hoy son una sección de Vencimientos. Después, la versión del celu de Cobros (sesión del celu).
+## Cobros → Cuotas (1.34, 16/12) — hecho para compu y celu
+- El diseño de Cobros de la compu que esperaba el OK quedó hecho en la 1.34 (la sesión del celu lo hizo para los dos tamaños): **no rehacerlo**.
+- Que Luca lo pruebe con sus datos (que diga App 1.34): registrar un pago, deshacerlo, Nutrición, Correr vencimiento desde el ⋯.
+- Mejoras propuestas a Luca, para una tanda aparte (con maqueta): (1) que el "✓ Pagó" del Resumen use el formulario de Cuotas (hoy sigue con `prompt`); (2) botón de WhatsApp en Deben con mensaje de recordatorio; (3) último pago (fecha y monto) a la vista en el ⋯ de Al día; (4) registrar varias cuotas juntas cuando alguien debe más de una.
+- El CSS viejo de las tarjetas de Vencimientos (`.venc-card`, `.venc-resumen`, `.venc-correr`…) quedó sin uso salvo lo que use el portal/ficha: revisar y limpiar.
 
 ## Alumnos (1.29) y ventana del alumno + Precios (1.30, 15/12)
 - Que Luca cargue sus precios en Cobros → Precios y pruebe la ventana del alumno (que diga App 1.30). Probado solo con datos de prueba, no con la planilla real.
