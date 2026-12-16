@@ -25,7 +25,9 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 ## Cobros → Cuotas (1.34, 16/12) — hecho para compu y celu
 - El diseño de Cobros de la compu que esperaba el OK quedó hecho en la 1.34 (la sesión del celu lo hizo para los dos tamaños): **no rehacerlo**.
 - Que Luca lo pruebe con sus datos (que diga App 1.34): registrar un pago, deshacerlo, Nutrición, Correr vencimiento desde el ⋯.
-- Mejoras propuestas a Luca, para una tanda aparte (con maqueta): (1) que el "✓ Pagó" del Resumen use el formulario de Cuotas (hoy sigue con `prompt`); (2) botón de WhatsApp en Deben con mensaje de recordatorio; (3) último pago (fecha y monto) a la vista en el ⋯ de Al día; (4) registrar varias cuotas juntas cuando alguien debe más de una.
+- Mejoras (1) ✓ Pagó del Resumen → formulario de Cuotas y (3) último pago en el ⋯: hechas en la 1.35. (4) varias cuotas juntas: descartada por Luca (las registra de a una).
+- **Idea a futuro** (Luca: "por ahora no me sirve"): botón de WhatsApp en Deben con mensaje de recordatorio de la cuota.
+- **Historial (1.35)**: Luca dijo que "tiene potencial, habría que ver si realmente lo uso". En unas semanas preguntarle si lo usa; si no, simplificarlo o sacarlo. Probado solo con datos de prueba.
 - El CSS viejo de las tarjetas de Vencimientos (`.venc-card`, `.venc-resumen`, `.venc-correr`…) quedó sin uso salvo lo que use el portal/ficha: revisar y limpiar.
 
 ## Alumnos (1.29) y ventana del alumno + Precios (1.30, 15/12)

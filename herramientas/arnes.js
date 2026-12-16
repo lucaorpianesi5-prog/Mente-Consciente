@@ -80,7 +80,7 @@ async function abrirEntrenador(page, datos = {}) {
     cobros = d.cobros || {}; asistencias = d.asistencias || []; gastos = d.gastos || [];
     cobrosNutri = d.cobrosNutri || {};
     miPerfil = d.miPerfil || { nombre: 'Luca' };
-    try { initFinAnios(); initMeses(); } catch (e) {}
+    try { initFinAnios(); } catch (e) {}
     _renderPaginaActual();
   }, datos);
 }
