@@ -436,6 +436,12 @@ tr:hover td{background:color-mix(in srgb,var(--verde) 4%,transparent)}
   .cq-fila .cq-form .full{grid-column:auto}
   .cq-fila .cq-form .bts{grid-column:3;justify-content:flex-end}
   .cq-fila .cq-form p{grid-column:1/3;align-self:center}
+  /* 1.36: en la compu, Cobros (título, pestañas, Cuotas, Historial y Precios) centrado al ancho de .cq,
+     y el monto a la altura de "Marcar pagado" */
+  .cq,#page-cobros>.page-header,#page-cobros>.venc-toggle-row,#cobros-precios{max-width:760px;margin-left:auto;margin-right:auto}
+  .cq-fila .cq-m{align-self:center;margin-top:0}
+  #cobros-precios .pr-h,#cobros-precios .pr-f{grid-template-columns:140px 140px minmax(0,1fr) 125px;gap:1rem;padding:0 1rem}
+  #cobros-precios .pr-f{padding-top:0.55rem;padding-bottom:0.55rem}
 }
 /* COBROS → HISTORIAL (1.35) y extras de Cuotas */
 .cq-ult{background:var(--crema);border-radius:10px;padding:0.6rem 0.75rem;margin-bottom:0.7rem;display:grid;grid-template-columns:1fr auto;column-gap:0.6rem}
@@ -2690,7 +2696,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.35 · 16/12/2026';
+const VERSION_APP = '1.36 · 16/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
