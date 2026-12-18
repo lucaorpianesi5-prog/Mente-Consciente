@@ -1610,6 +1610,24 @@ button.bq-pl.off{cursor:pointer} button.bq-pl.off .ab{color:var(--pd-verde)}
 .ag-deshacer button{display:block;margin-top:6px;background:none;border:none;padding:0;color:var(--suave);text-decoration:underline;font:inherit;font-size:0.76rem;cursor:pointer}
 .aq-mover{display:inline-flex;align-items:center;gap:6px}
 .aq-mover svg{width:15px;height:15px}
+.ag-ddt{margin-bottom:2px}
+.ag-dd.libre i{color:var(--pd-verde);font-size:.5rem}
+.ag-dd.cerr{cursor:default}
+.ag-dd.sel{border-color:var(--pd-verde);background:var(--pd-verde-dim);outline:none}
+/* Agenda del portal: esta semana / la que viene (1.42) */
+.ag-semnav{display:flex;align-items:center;gap:.5rem}
+.ag-semnav>div{flex:1;text-align:center}
+.ag-semnav h2{font-size:1.5rem;line-height:1.15}
+.ag-fl{width:36px;height:36px;border-radius:50%;border:1px solid var(--pd-border2);background:var(--pd-card);color:var(--pd-text);font-size:1.35rem;line-height:1;cursor:pointer;flex:none}
+.ag-fl:disabled{opacity:.25;cursor:default}
+.ag-pts{display:flex;justify-content:center;gap:5px;margin-top:6px}
+.ag-pts i{width:6px;height:6px;border-radius:50%;background:var(--pd-text3);opacity:.5}
+.ag-pts i.on{background:var(--pd-verde);opacity:1;width:16px;border-radius:3px}
+.ag-desl{touch-action:pan-y}
+.ag-in-d{animation:agInD .22s ease-out}
+.ag-in-i{animation:agInI .22s ease-out}
+@keyframes agInD{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes agInI{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
 /* ── VISTA DE ALUMNO (1.39) ── */
 #portal-alumno.vista-prev{position:fixed;inset:0;z-index:290;overflow-y:auto;min-height:0}
 .pv-banda{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:-1rem -1rem 0.6rem;background:var(--pd-crema);color:#1d1a12;font-size:0.8rem}
@@ -2987,7 +3005,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.41 · 16/12/2026';
+const VERSION_APP = '1.42 · 18/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -3616,10 +3634,24 @@ function _portalRepintar(){ const el=document.getElementById('portal-alumno'); i
 // Agenda: la semana (domingo a sábado) en una tira de 7 días + el detalle del día tocado. El alumno
 // presencial ve cuántos lugares quedan en cada hora de las franjas de Luca (nunca quiénes van) y pide
 // pasar UN turno de esta semana a otro horario (pedirCambio en el proxy); Luca lo acepta o lo rechaza.
-// Las reglas (24 h, cupo, un pedido a la vez, no a un día que ya entrena) son las del bloque TURNOS y las
+// 1.42: también las dos semanas siguientes (deslizando la tira o con las flechas; proxy 1.8 manda turnos.semanas).
+// Las reglas (12 h, cupo, un pedido a la vez, no a un día que ya entrena, dentro de la misma semana) son las del bloque TURNOS y las
 // valida el proxy de nuevo. Si el proxy no manda "turnos" (versión vieja, online, pausado), solo se ve la semana.
-let _ptab='inicio', _agSel=null, _agHoja=null, _agEnviando=false;
-function _ptIr(t){ _ptab=t; _agHoja=null; document.getElementById('ag-pedir')?.remove(); _portalRepintar(); window.scrollTo(0,0); }
+let _ptab='inicio', _agSel=null, _agHoja=null, _agEnviando=false, _agSem=0, _agAnim='', _agTx=null;
+// Semana que se ve en la Agenda: 0 esta, 1 la que viene, 2 en dos semanas (deslizando la tira o con las flechas)
+function _agNSem(T){ return T&&Array.isArray(T.semanas)?Math.min(3,T.semanas.filter(s=>Array.isArray(s)&&s.length===7).length)||1:1; }
+function _agIrSem(n){
+  const T=_portalDatosActual&&_portalDatosActual.turnos;
+  if(n===_agSem||n<0||n>=_agNSem(T)) return;
+  _agAnim=n>_agSem?'ag-in-d':'ag-in-i'; _agSem=n; _agSel=null; _portalRepintar();
+}
+function _agTs(e){ const t=e.touches&&e.touches[0]; _agTx=t?{x:t.clientX,y:t.clientY}:null; }
+function _agTe(e){
+  const t=e.changedTouches&&e.changedTouches[0]; if(!_agTx||!t) return;
+  const dx=t.clientX-_agTx.x, dy=t.clientY-_agTx.y; _agTx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) _agIrSem(_agSem+(dx<0?1:-1));
+}
+function _ptIr(t){ _ptab=t; _agHoja=null; _agSem=0; document.getElementById('ag-pedir')?.remove(); _portalRepintar(); window.scrollTo(0,0); }
 function _ptNav(ini){
   const it=[['inicio','home','Inicio'],['agenda','cal','Agenda'],['registro','leaf','Registro'],['perfil','','Perfil']];
   return `<nav class="pt-nav">${it.map(([k,i,l])=>k==='registro'
@@ -3637,9 +3669,10 @@ function _agConfirmar(titulo,texto,si,no){
   });
 }
 // La semana del alumno: qué le toca cada día con los cambios aplicados
-function _agModelo(a,rowsAs,data){
+function _agModelo(a,rowsAs,data,semIdx){
   const T=(data&&data.turnos)||null;
-  const sem=(T&&Array.isArray(T.semana)&&T.semana.length===7)?T.semana.map(_dmyFecha):_tSemana();
+  const nSem=_agNSem(T), idx=Math.min(nSem-1,Math.max(0,semIdx!=null?semIdx:_agSem));
+  const sem=nSem>1?T.semanas[idx].map(_dmyFecha):(T&&Array.isArray(T.semana)&&T.semana.length===7)?T.semana.map(_dmyFecha):_tSemana();
   const ahora=new Date(), h0=new Date(ahora); h0.setHours(0,0,0,0);
   const nowMin=ahora.getHours()*60+ahora.getMinutes();
   const cambios=(T&&Array.isArray(T.cambios))?T.cambios:[];
@@ -3660,17 +3693,19 @@ function _agModelo(a,rowsAs,data){
     const o=dias.find(x=>x.f===fv), dd=dias.find(x=>x.f===f);
     if(!T) return 'Todavía no se pueden pedir cambios';
     if(pend) return 'Ya tenés un pedido esperando respuesta';
-    if(!o||!o.cambiable) return 'No tenés turnos para cambiar esta semana';
+    if(!o||!o.cambiable) return `No tenés turnos para cambiar ${idx?'esa':'esta'} semana`;
     if(!dd||!dd.horas.includes(h)) return 'Ese horario no tiene turno';
     if(f===fv&&h===o.hFijo) return 'Ese ya es tu turno';
     if(f!==fv&&dd.turno) return 'Ese día ya entrenás';
-    if((+dd.d-+h0)/60000+h*60-nowMin<1440) return 'Tiene que ser con 24 h de anticipación';
+    if((+dd.d-+h0)/60000+h*60-nowMin<720) return 'Tiene que ser con 12 h de anticipación';
     if(((oc[f]||{})[h]||0)>=cupo) return 'Ese horario está completo';
     return '';
   };
-  return {T,dias,pend,cambios,oc,cupo,motivo,h0,nowMin};
+  return {T,dias,pend,cambios,oc,cupo,motivo,h0,nowMin,idx,nSem,dos:nSem>1};
 }
 const _agRango=h=>h>=0?`${h} a ${h+1}`:'tu horario';
+// "Esta semana" / "La semana que viene" / "En dos semanas" según la fecha (semanas de domingo a sábado)
+function _agSemTxt(f){ const k=_tSemRel(f); return k===1?'La semana que viene':k===2?'En dos semanas':'Esta semana'; }
 function _agCuando(d,h0){ const dif=Math.round((d-h0)/86400000); return dif===0?'Hoy':dif===1?'Mañana':dif===2?'Pasado mañana':dif<0?'Ya pasó':''; }
 // Tarjeta de estado del pedido (arriba de la tira)
 function _agEstadoHTML(M){
@@ -3683,7 +3718,7 @@ function _agEstadoHTML(M){
   if(x.estado==='aceptado'){
     const f=_dmyFecha(x.fn); if(f&&f<M.h0) return '';
     const quien=x.origen==='luca'?'Tu entrenador movió un turno':'✓ Cambio confirmado';
-    return `<div class="ag-estado ok">${cerrar}<b>${quien}</b><small>Esta semana venís el ${escaparHTML(_tDiaTxt(x.fn))} de ${_agRango(x.hn)} en lugar del ${escaparHTML(_tDiaTxt(x.fv))}${x.fn===x.fv?` de ${_agRango(x.hv)}`:''}. La que viene, tu horario de siempre.</small></div>`;
+    return `<div class="ag-estado ok">${cerrar}<b>${quien}</b><small>${_agSemTxt(x.fn)} venís el ${escaparHTML(_tDiaTxt(x.fn))} de ${_agRango(x.hn)} en lugar del ${escaparHTML(_tDiaTxt(x.fv))}${x.fn===x.fv?` de ${_agRango(x.hv)}`:''}. Después, tu horario de siempre.</small></div>`;
   }
   if(x.estado==='rechazado') return `<div class="ag-estado no">${cerrar}<b>Tu entrenador no pudo confirmar el cambio</b><small>Seguís con tu turno del ${escaparHTML(_tDiaTxt(x.fv))} de ${_agRango(x.hv)}. Si necesitás otra opción, escribile.</small>${wa?'<br>'+wa:''}</div>`;
   return `<div class="ag-estado no">${cerrar}<b>Tu pedido venció sin respuesta</b><small>El ${escaparHTML(_tDiaTxt(x.fn))} de ${_agRango(x.hn)} llegó sin que tu entrenador lo confirme. Seguís con tu turno de siempre.</small>${wa?'<br>'+wa:''}</div>`;
@@ -3694,11 +3729,12 @@ function _agSlots(M,x){
     const n=(M.oc[x.f]||{})[h]||0, lib=M.cupo-n, hh=_tHH(h);
     if(x.turno&&x.turno.h===h) return `<button type="button" class="ag-s tuyo" disabled><b>${hh}</b><small>tu turno</small></button>`;
     if(lib<=0) return `<button type="button" class="ag-s lleno" disabled><b>${hh}</b><small>completo</small></button>`;
-    if((+x.d-+M.h0)/60000+h*60-M.nowMin<1440) return `<button type="button" class="ag-s lleno" disabled><b>${hh}</b><small>ya no</small></button>`;
+    if((+x.d-+M.h0)/60000+h*60-M.nowMin<720) return `<button type="button" class="ag-s lleno" disabled><b>${hh}</b><small>ya no</small></button>`;
     return `<button type="button" class="ag-s${lib===1?' poco':''}" onclick="_agDesdeSlot('${x.f}',${h})"${quiero?'':' aria-disabled="true"'}><b>${hh}</b><small>${lib===1?'1 lugar':lib+' lugares'}</small></button>`;
   }).join('')}</div>`;
 }
 function _agPortalHTML(a,rowsAs,data){
+  if(a.estado!=='activo'||_esOnline(a)) _agSem=0;   // online y en pausa: solo esta semana
   const M=_agModelo(a,rowsAs,data), d0=M.dias[0].d, d6=M.dias[6].d;
   const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const rangoTxt=d0.getMonth()===d6.getMonth()?`${d0.getDate()} al ${d6.getDate()} de ${MES[d6.getMonth()]}`:`${d0.getDate()} de ${MES[d0.getMonth()]} al ${d6.getDate()} de ${MES[d6.getMonth()]}`;
@@ -3738,34 +3774,41 @@ function _agPortalHTML(a,rowsAs,data){
   let mio='';
   if(x.ok) mio=`<div class="sa-mio"><div><b>Entrenaste ✓</b><small>Se suma a tu constancia</small></div></div>`;
   else if(x.esp) mio=`<div class="sa-mio esp"><div><b>De ${_agRango(x.hFijo)}</b><small>Pediste pasarlo ${x.esp.fn===x.f?'a':'al '+escaparHTML(_tDiaTxt(x.esp.fn))+' de'} ${_agRango(x.esp.hn)}</small></div><button type="button" class="lnk" onclick="_agCancelar('${escaparHTML(x.esp.id)}')">Cancelar</button></div>`;
-  else if(x.llega) mio=`<div class="sa-mio camb"><div><b>De ${_agRango(x.llega.hn)}</b><small>Solo esta semana · en lugar ${x.llega.fv===x.f?`de ${_agRango(x.llega.hv)}`:`del ${escaparHTML(_tDiaTxt(x.llega.fv))}`}</small></div></div>`;
-  else if(x.mov) mio=`<div class="sa-mio mov"><div><b>De ${_agRango(x.hFijo)}</b><small>Esta semana ${x.mov.origen==='luca'?'tu entrenador lo pasó':'lo pasaste'} al ${escaparHTML(_tDiaTxt(x.mov.fn))} de ${_agRango(x.mov.hn)}</small></div></div>`;
+  else if(x.llega) mio=`<div class="sa-mio camb"><div><b>De ${_agRango(x.llega.hn)}</b><small>Solo ${M.idx?'esa':'esta'} semana · en lugar ${x.llega.fv===x.f?`de ${_agRango(x.llega.hv)}`:`del ${escaparHTML(_tDiaTxt(x.llega.fv))}`}</small></div></div>`;
+  else if(x.mov) mio=`<div class="sa-mio mov"><div><b>De ${_agRango(x.hFijo)}</b><small>${M.idx?'Esa':'Esta'} semana ${x.mov.origen==='luca'?'tu entrenador lo pasó':'lo pasaste'} al ${escaparHTML(_tDiaTxt(x.mov.fn))} de ${_agRango(x.mov.hn)}</small></div></div>`;
   else if(x.turno) mio=`<div class="sa-mio"><div><b>De ${_agRango(x.turno.h)}</b><small>${x.pasado?'Ya pasó':'Tu turno'}</small></div>${x.cambiable?`<button type="button" onclick="_agAbrir('${x.f}')">Cambiar</button>`:''}</div>`;
   let resto='';
   if(x.horas.length&&!x.pasado&&M.T){
     resto=`${x.turno||x.mov?'':`<p class="sa-nota">No entrenás este día · tocá un horario con lugar para pasar un turno acá</p>`}<div class="sa-eti">${x.turno?'Otros horarios ese día':'Horarios con lugar'}</div>${_agSlots(M,x)}`;
   } else if(!x.turno&&!x.mov&&!x.ok) resto=`<p class="sa-vacio">${x.pasado?'':'Este día no hay turnos.'}</p>`;
   const nota=M.pend&&!x.esp&&x.horas.length&&!x.pasado?'<p class="sa-nota">Mientras esperás la respuesta no podés pedir otro cambio.</p>':M.pend&&x.esp?'<p class="sa-nota">Mientras esperás la respuesta no podés pedir otro cambio.</p>':'';
-  return `<div class="pt-tit"><h2>Tu semana</h2><small>${rangoTxt}</small></div>
+  const anim=_agAnim; _agAnim='';
+  const tit=M.dos?`<div class="pt-tit ag-semnav"><button type="button" class="ag-fl" aria-label="Semana anterior" onclick="_agIrSem(${M.idx-1})"${M.idx?'':' disabled'}>‹</button><div><h2>${d0.getMonth()===d6.getMonth()?rangoTxt:`${d0.getDate()} ${MES[d0.getMonth()].slice(0,3)} al ${d6.getDate()} ${MES[d6.getMonth()].slice(0,3)}`}</h2><span class="ag-pts">${[...Array(M.nSem)].map((_,i)=>`<i class="${i===M.idx?'on':''}"></i>`).join('')}</span></div><button type="button" class="ag-fl" aria-label="Semana siguiente" onclick="_agIrSem(${M.idx+1})"${M.idx>=M.nSem-1?' disabled':''}>›</button></div>`
+    :`<div class="pt-tit"><h2>Tu semana</h2><small>${rangoTxt}</small></div>`;
+  return `${tit}
     ${_agEstadoHTML(M)}
+    <div class="ag-desl${anim?' '+anim:''}" ontouchstart="_agTs(event)" ontouchend="_agTe(event)">
     <div class="sa-tira">${tira}</div>
     <div class="sa-det"><h4>${escaparHTML(x.n)} ${x.d.getDate()}</h4>${cuando?`<p>${cuando}</p>`:''}${mio}${resto}${nota}</div>
+    </div>
+    ${M.dos&&!M.idx&&!M.pend&&!M.dias.some(d=>d.cambiable)?'<p class="sa-nota ag-desl-nota">Deslizá la semana hacia la izquierda (o tocá ›) para pedir un cambio en las próximas semanas.</p>':''}
     ${M.T?'':'<p class="sa-nota">Pronto vas a poder pedir cambios de horario desde acá.</p>'}`;
 }
 // Atajo en Inicio: debajo del próximo entrenamiento
 function _agAtajoHTML(a,rowsAs,data){
   if(!data||!data.turnos||_esOnline(a)||a.estado!=='activo') return '';
-  const M=_agModelo(a,rowsAs,data);
+  const M=_agModelo(a,rowsAs,data,0);
   if(M.pend) return `<button type="button" class="ag-cambiar esp" onclick="_ptIr('agenda')">${ic('cal')}Pediste un cambio · esperando respuesta</button>`;
-  if(!M.dias.some(d=>d.cambiable)) return '';
-  return `<button type="button" class="ag-cambiar" onclick="_ptab='agenda';_agAbrir()">${ic('cal')}Cambiar un turno de esta semana</button>`;
+  if(M.dias.some(d=>d.cambiable)) return `<button type="button" class="ag-cambiar" onclick="_ptab='agenda';_agSem=0;_agAbrir()">${ic('cal')}Cambiar un turno de esta semana</button>`;
+  for(let k=1;k<M.nSem;k++) if(_agModelo(a,rowsAs,data,k).dias.some(d=>d.cambiable)) return `<button type="button" class="ag-cambiar" onclick="_ptab='agenda';_agSem=${k};_agSel=null;_agAbrir()">${ic('cal')}Cambiar un turno ${k===1?'de la semana que viene':'de las próximas semanas'}</button>`;
+  return '';
 }
 // ── Hoja para pedir el cambio ──
 function _agModeloActual(){ const d=_portalDatosActual, a=_portalAlumnoActual; return d&&a?_agModelo(a,d.asistencias||[],d):null; }
 function _agAbrir(fv,fn,hn){
   const M=_agModeloActual(); if(!M) return;
   const fuentes=M.dias.filter(d=>d.cambiable);
-  if(!fuentes.length){ toast(M.pend?'Ya tenés un pedido esperando respuesta':'No tenés turnos para cambiar esta semana'); _portalRepintar(); return; }
+  if(!fuentes.length){ toast(M.pend?'Ya tenés un pedido esperando respuesta':`No tenés turnos para cambiar ${M.idx?'esa':'esta'} semana`); _portalRepintar(); return; }
   _agHoja={fv:(fuentes.find(d=>d.f===fv)||fuentes[0]).f,fn:fn||'',hn:hn==null?-1:hn,msg:(_agHoja&&_agHoja.msg)||''};
   if(_agHoja.fn&&M.motivo(_agHoja.fv,_agHoja.fn,_agHoja.hn)){ _agHoja.fn=''; _agHoja.hn=-1; }
   if(_ptab!=='agenda'){ _ptab='agenda'; _portalRepintar(); }
@@ -3785,29 +3828,41 @@ function _agPintarHoja(){
   const el=document.querySelector('#ag-pedir .ag-hoja'), M=_agModeloActual(); if(!el||!M||!_agHoja) return;
   const H=_agHoja, o=M.dias.find(d=>d.f===H.fv);
   const fuentes=M.dias.filter(d=>d.cambiable);
-  const destinos=M.dias.filter(d=>!d.pasado&&d.horas.length).map(d=>{
-    // Se muestran las horas posibles, las completas (para que se vea por qué no) y su propio turno
-    const hs=d.horas.filter(h=>{ const m=M.motivo(H.fv,d.f,h); return !m||m==='Ese horario está completo'||(d.f===H.fv&&h===o.hFijo); });
-    if(!hs.some(h=>!M.motivo(H.fv,d.f,h))) return '';
-    return `<div class="ag-dia"><div>${escaparHTML(d.n)} ${d.d.getDate()}</div><div class="ag-grid">${hs.map(h=>{
-      const n=(M.oc[d.f]||{})[h]||0, lib=M.cupo-n, hh=_tHH(h);
-      if(d.f===H.fv&&h===o.hFijo) return `<button type="button" class="ag-s tuyo" disabled><b>${hh}</b><small>tu turno</small></button>`;
-      if(lib<=0) return `<button type="button" class="ag-s lleno" disabled><b>${hh}</b><small>completo</small></button>`;
-      return `<button type="button" class="ag-s${lib===1?' poco':''}${H.fn===d.f&&H.hn===h?' on':''}" onclick="_agHoja.fn='${d.f}';_agHoja.hn=${h};_agPintarHoja()"><b>${hh}</b><small>${lib===1?'1 lugar':lib+' lugares'}</small></button>`;
-    }).join('')}</div></div>`;
+  // 1.42: primero el día (una tira de 7, como en la Agenda) y después solo los horarios de ese día
+  const libres=d=>d.horas.filter(h=>!M.motivo(H.fv,d.f,h));
+  const dias=M.dias.map(d=>{
+    const n=d.pasado||!d.horas.length?-1:libres(d).length;
+    const va=d.f!==H.fv&&!!d.turno;
+    return {d,n,va};
+  });
+  if(!H.dia||!dias.some(x=>x.d.f===H.dia&&x.n>0)) H.dia=(dias.find(x=>x.d.f===H.fn&&x.n>0)||dias.find(x=>x.n>0)||{d:{}}).d.f||'';
+  const COR=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const tira=dias.map((x,i)=>{
+    const ok=x.n>0, sub=ok?'':x.va?'ya vas':'';
+    return `<button type="button" class="sa-d ag-dd${ok?' libre':' cerr'}${x.d.f===H.dia?' sel':''}"${ok?` onclick="_agHoja.dia='${x.d.f}';_agPintarHoja()"`:' disabled'}><small>${COR[i]}</small><b>${x.d.d.getDate()}</b><i>${ok?'●':sub}</i></button>`;
   }).join('');
+  const sel=M.dias.find(d=>d.f===H.dia);
+  const horas=sel?`<div class="ag-grid">${sel.horas.map(h=>{
+    const n=(M.oc[sel.f]||{})[h]||0, lib=M.cupo-n, hh=_tHH(h), m=M.motivo(H.fv,sel.f,h);
+    if(sel.f===H.fv&&h===o.hFijo) return `<button type="button" class="ag-s tuyo" disabled><b>${hh}</b><small>tu turno</small></button>`;
+    if(m==='Ese horario está completo') return `<button type="button" class="ag-s lleno" disabled><b>${hh}</b><small>completo</small></button>`;
+    if(m) return `<button type="button" class="ag-s lleno" disabled><b>${hh}</b><small>ya no</small></button>`;
+    return `<button type="button" class="ag-s${lib===1?' poco':''}${H.fn===sel.f&&H.hn===h?' on':''}" onclick="_agHoja.fn='${sel.f}';_agHoja.hn=${h};_agPintarHoja()"><b>${hh}</b><small>${lib===1?'1 lugar':lib+' lugares'}</small></button>`;
+  }).join('')}</div>`:`<p class="sub">${M.idx?'Esa':'Esta'} semana ya no quedan horarios con lugar para ese turno (tiene que ser con 12 h de anticipación y a un día que no entrenes).</p>`;
   const listo=H.fn&&H.hn>=0&&!M.motivo(H.fv,H.fn,H.hn);
   el.innerHTML=`<div class="ag-asa"></div><h3>Cambiar un turno</h3>
-    <p class="sub">Solo para esta semana: la que viene volvés a tu horario de siempre. Tu entrenador lo tiene que confirmar.</p>
+    <p class="sub">${M.idx?'Solo para esa semana: después':'Solo para esta semana: la que viene'} volvés a tu horario de siempre. Tu entrenador lo tiene que confirmar.</p>
     <div class="ag-eti">Turno que querés mover</div>
-    <div class="ag-mio">${fuentes.map(d=>`<button type="button" class="${d.f===H.fv?'on':''}" onclick="_agHoja.fv='${d.f}';_agHoja.fn='';_agHoja.hn=-1;_agPintarHoja()">${escaparHTML(d.n)} ${d.d.getDate()} · ${_agRango(d.hFijo)}</button>`).join('')}</div>
-    <div class="ag-eti">A dónde</div>
-    ${destinos||'<p class="sub">Esta semana ya no quedan horarios con lugar para ese turno (tiene que ser con 24 h de anticipación y a un día que no entrenes).</p>'}
+    <div class="ag-mio">${fuentes.map(d=>`<button type="button" class="${d.f===H.fv?'on':''}" onclick="_agHoja.fv='${d.f}';_agHoja.fn='';_agHoja.hn=-1;_agHoja.dia='';_agPintarHoja()">${escaparHTML(d.n)} ${d.d.getDate()} · ${_agRango(d.hFijo)}</button>`).join('')}</div>
+    <div class="ag-eti">¿Qué día?</div>
+    <div class="sa-tira ag-ddt">${tira}</div>
+    ${sel?`<div class="ag-eti">¿A qué hora? · ${escaparHTML(sel.n.toLowerCase())} ${sel.d.getDate()}</div>`:''}
+    ${horas}
     ${listo?`<div class="ag-res"><s>${escaparHTML(o.n)} ${o.d.getDate()} · ${_agRango(o.hFijo)}</s> → <b>${escaparHTML(_SEM_NOMBRES[_dmyFecha(H.fn).getDay()])} ${_dmyFecha(H.fn).getDate()} · ${_agRango(H.hn)}</b></div>`:''}
     <textarea class="ag-msg" maxlength="200" placeholder="Mensaje para tu entrenador (opcional)" oninput="_agHoja.msg=this.value">${escaparHTML(H.msg||'')}</textarea>
     <div class="ag-bts"><button type="button" class="no" onclick="_agCerrarHoja()">Cancelar</button><button type="button" class="si" id="ag-pedir-ok" onclick="_agPedir()"${listo&&!_agEnviando?'':' disabled'}>${_agEnviando?'Enviando…':'Pedir el cambio'}</button></div>`;
 }
-const _AG_ERR={'24h':'Tiene que ser con 24 h de anticipación','lleno':'Ese horario se llenó recién: elegí otro','pendiente':'Ya tenés un pedido esperando respuesta','ya_entrena':'Ese día ya entrenás','ya_movido':'Ese turno ya se movió esta semana','pasado':'Ese turno ya pasó','franja':'Ese horario no tiene turno','semana':'Solo se puede cambiar un turno de esta semana','mismo':'Ese ya es tu turno','sin_turno':'Ese día no tenías turno'};
+const _AG_ERR={'24h':'Tiene que ser con 12 h de anticipación','12h':'Tiene que ser con 12 h de anticipación','lleno':'Ese horario se llenó recién: elegí otro','pendiente':'Ya tenés un pedido esperando respuesta','ya_entrena':'Ese día ya entrenás','ya_movido':'Ese turno ya se movió esta semana','pasado':'Ese turno ya pasó','franja':'Ese horario no tiene turno','semana':'El cambio tiene que ser dentro de la misma semana','mismo':'Ese ya es tu turno','sin_turno':'Ese día no tenías turno'};
 async function _agRecargar(){
   try{
     const r=await fetch(`${PORTAL_API_URL}?alumno=${encodeURIComponent(_portalToken)}`); const d=await r.json();
@@ -7352,6 +7407,8 @@ const _tHH=h=>h>=0?`${String(h).padStart(2,'0')}:00`:'';
 const _tDmy=d=>d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const _tRango=h=>h>=0?`${h} a ${h+1}`:'sin horario';
 const _tDiaTxt=f=>{ const d=_dmyFecha(f); return d?`${_SEM_NOMBRES[d.getDay()].toLowerCase()} ${d.getDate()}`:String(f||''); };
+// 0 esta semana (domingo a sábado), 1 la que viene, 2 en dos semanas, -1 antes
+function _tSemRel(f){ const d=_dmyFecha(f); return d?Math.floor((d-_tSemana()[0])/(7*864e5)):0; }
 const _tDiaCorto=f=>{ const d=_dmyFecha(f); return d?`${['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()]} ${d.getDate()}`:String(f||''); };
 function _cambiosDesdeFilas(rows){
   return (rows||[]).map(r=>({id:r[0]||'',al:r[1]||'',fv:r[2]||'',hv:parseInt(r[3],10),fn:r[4]||'',hn:parseInt(r[5],10),estado:r[6]||'',msg:r[7]||'',pedido:r[8]||'',resp:r[9]||'',origen:r[10]||'',cal:r[11]||''}))
@@ -7404,7 +7461,7 @@ const _tOcupa=(f,h)=>((_tOcupacion([_dmyFecha(f)])[f]||{})[h])||0;
 function _tPlazo(c){
   const f=_dmyFecha(c.fn); if(!f) return '';
   const h0=new Date(); h0.setHours(0,0,0,0); const dif=Math.round((f-h0)/86400000);
-  return dif===0?`hoy antes de las ${c.hn}`:dif===1?`antes de mañana a las ${c.hn}`:`antes del ${_SEM_NOMBRES[f.getDay()].toLowerCase()} a las ${c.hn}`;
+  return dif===0?`hoy antes de las ${c.hn}`:dif===1?`antes de mañana a las ${c.hn}`:`antes del ${_SEM_NOMBRES[f.getDay()].toLowerCase()}${dif>=6||_tSemRel(c.fn)>=1?' '+f.getDate():''} a las ${c.hn}`;
 }
 // Texto del cambio: "jueves 17 de 19 a 20 → viernes 18 de 16 a 17" (mismo día: "jueves 17: de 19 a 20 → de 16 a 17")
 function _tCambioTxt(c){ return c.fv===c.fn?`${_tDiaTxt(c.fv)}: de ${_tRango(c.hv)} → de ${_tRango(c.hn)}`:`${_tDiaTxt(c.fv)} de ${_tRango(c.hv)} → ${_tDiaTxt(c.fn)} de ${_tRango(c.hn)}`; }
@@ -7461,8 +7518,9 @@ let _tAvisos=[];   // [{id, tipo:'ok'|'no'|'mov'}] solo en memoria: la tarjeta c
 function _tWaTexto(c,tipo){
   const a=alumnos.find(x=>x.id===c.al), n=a?(a.nombre||'').trim().split(/\s+/)[0]:'';
   const nuevo=c.fv===c.fn?`el ${_tDiaTxt(c.fn)} venís de ${_tRango(c.hn)} en lugar de ${_tRango(c.hv)}`:`venís el ${_tDiaTxt(c.fn)} de ${_tRango(c.hn)} en lugar del ${_tDiaTxt(c.fv)}`;
-  if(tipo==='no') return `¡Hola ${n}! Esta semana no puedo pasarte al ${_tDiaTxt(c.fn)} de ${_tRango(c.hn)}. Seguís con tu turno del ${_tDiaTxt(c.fv)} de ${_tRango(c.hv)}. Si necesitás, buscamos otra opción.`;
-  return `¡Hola ${n}! Listo, esta semana ${nuevo}. La que viene, tu horario de siempre 💪`;
+  const k=_tSemRel(c.fn), sem=k===1?'la semana que viene':k===2?'en dos semanas':'esta semana';
+  if(tipo==='no') return `¡Hola ${n}! No puedo pasarte al ${_tDiaTxt(c.fn)} de ${_tRango(c.hn)}. Seguís con tu turno del ${_tDiaTxt(c.fv)} de ${_tRango(c.hv)}. Si necesitás, buscamos otra opción.`;
+  return `¡Hola ${n}! Listo, ${sem} ${nuevo}. Después, tu horario de siempre 💪`;
 }
 function _tWhatsApp(id){
   const av=_tAvisos.find(x=>x.id===id), c=cambiosTurno.find(x=>x.id===id); if(!av||!c) return;
@@ -7484,8 +7542,9 @@ function _tAtender(){
   cambiosTurno.filter(c=>c.estado==='pendiente'&&!_tVencido(c,ahora)).sort((x,y)=>(_dmyFecha(x.fn)-_dmyFecha(y.fn))||(x.hn-y.hn)).forEach(c=>{
     const a=alumnos.find(x=>x.id===c.al); if(!a) return;
     const oc=_tOcupa(c.fn,c.hn), lib=cupo-oc;
-    const lugar=lib>0?`<small class="ag-sub">Solo esta semana · ${lib===1?'queda 1 lugar':`quedan ${lib} lugares`} a esa hora</small>`
-      :`<small class="ag-sub">Solo esta semana</small><span class="ag-aviso">⚠ Ese horario ya tiene ${oc} de ${cupo}: si aceptás, quedan ${oc+1}</span>`;
+    const k=_tSemRel(c.fn), sl=k===1?'Semana que viene, solo esa':k===2?'En dos semanas, solo esa':'Solo esta semana';
+    const lugar=lib>0?`<small class="ag-sub">${sl} · ${lib===1?'queda 1 lugar':`quedan ${lib} lugares`} a esa hora</small>`
+      :`<small class="ag-sub">${sl}</small><span class="ag-aviso">⚠ Ese horario ya tiene ${oc} de ${cupo}: si aceptás, quedan ${oc+1}</span>`;
     out.push(`<div class="rc-item ag-item"><span class="dot" style="background:var(--f1)"></span><div class="ag-cuerpo"><b>${escaparHTML(a.nombre)} · pide cambiar un turno</b>
       <div class="ag-cmb"><s>${escaparHTML(_tDiaCorto(c.fv))} · ${_tRango(c.hv)}</s> → <em>${escaparHTML(_tDiaCorto(c.fn))} · ${_tRango(c.hn)}</em></div>${lugar}
       <span class="ag-vence">⏱ Respondé ${escaparHTML(_tPlazo(c))}</span>
@@ -7497,7 +7556,7 @@ function _tAtender(){
 function _tAhoraTxt(){ const d=new Date(); return `${_tDmy(d)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 async function _tSeguimiento(c){
   const desde=c.origen==='portal'?` Lo pidió desde el portal${c.msg?`: "${c.msg}"`:''}.`:' Lo moviste vos desde la Agenda.';
-  try{ await agregarEntradaSeguimiento(c.al,`Esta semana: ${_tCambioTxt(c)}.${desde}`,null,['Cambio de turno'],'turno'); }catch(e){ console.warn('Seguimiento (cambio de turno):',e); }
+  try{ await agregarEntradaSeguimiento(c.al,`Solo por esa semana: ${_tCambioTxt(c)}.${desde}`,null,['Cambio de turno'],'turno'); }catch(e){ console.warn('Seguimiento (cambio de turno):',e); }
 }
 async function _tResponder(id,aceptar,btn){
   if(!_escrituraPermitida()){ toast('Esperá a que se actualicen los datos'); return; }
@@ -7536,7 +7595,7 @@ async function _tDeshacer(id){
   try{ await _tGuardarCambio(c); }
   catch(e){ Object.assign(c,antes); toast('No se pudo guardar. Probá de nuevo'); return; }
   const calOk=await _tCalVolver(c);
-  try{ await agregarEntradaSeguimiento(c.al,`Se deshizo el cambio de turno de esta semana: vuelve al ${_tDiaTxt(c.fv)} de ${_tRango(c.hv)}.`,null,['Cambio de turno'],'turno'); }catch(e){}
+  try{ await agregarEntradaSeguimiento(c.al,`Se deshizo el cambio de turno: vuelve al ${_tDiaTxt(c.fv)} de ${_tRango(c.hv)}.`,null,['Cambio de turno'],'turno'); }catch(e){}
   _tAvisos=_tAvisos.filter(x=>x.id!==id);
   _cacheGuardar();
   toast(calOk?'Cambio deshecho ✓':'Cambio deshecho. Revisá la clase en Calendar');

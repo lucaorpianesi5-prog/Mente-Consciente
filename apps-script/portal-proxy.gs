@@ -49,11 +49,13 @@
 //      cantidad de alumnos por hora de la semana —nunca nombres— y SUS cambios de la semana) y
 //      agenda:true. Acciones "pedirCambio" y "cancelarCambio" (ver pedirCambio_() al final): escriben
 //      solo en la pestaña Cambios, solo filas de ese alumno. Luca acepta o rechaza desde la app.
+//  13. [18/12, v1.8] Agenda: esta semana y las dos siguientes (turnos.semanas, ocupación y cambios de las
+//      tres); el cambio tiene que quedar dentro de la misma semana. Anticipación mínima: 12 h (antes 24 h).
 // ═══════════════════════════════════════════════════════════════════════
 
 // Versión del proxy: el portal la muestra al pie ("Proxy 1.0 · 25/11/2026") para saber si ya se publicó.
 // SUBIRLA CADA VEZ QUE SE CAMBIA ESTE ARCHIVO.
-const VERSION_PROXY = '1.7 · 16/12/2026';
+const VERSION_PROXY = '1.8 · 18/12/2026';
 
 const SHEET_ID_PORTAL = '1mHE-llV4vVZqwS-_mKjOmse_sOGJJaeO81jT6wOsUSY';
 
@@ -888,7 +890,7 @@ function guardarRir_(cuerpo) {
 //   · turnos de 1 h, contados por la HORA DE INICIO del turno (18:00-19:15 cuenta a las 18);
 //   · franjas y cupo en la pestaña Perfil (claves "franjas" y "cupoTurno"); si no están, las de abajo;
 //   · un pedido pendiente no ocupa lugar; se ocupa cuando Luca acepta;
-//   · el horario nuevo, como mínimo 24 h después de pedirlo; solo la semana actual;
+//   · el horario nuevo, como mínimo 12 h después de pedirlo; esta semana o las dos siguientes (dentro de la misma);
 //   · no a un día en que el alumno ya entrena (sí a otra hora del mismo día de ese turno);
 //   · un pedido pendiente por alumno; vence solo si llega la hora pedida sin respuesta.
 const CAMBIOS_TIT_ = ['Id', 'Alumno', 'Fecha vieja', 'Hora vieja', 'Fecha nueva', 'Hora nueva', 'Estado', 'Mensaje', 'Pedido', 'Respondido', 'Origen', 'Calendar'];
@@ -970,11 +972,13 @@ function _ocupacion_(al, cambios, semana) {
 }
 // Lo que ve el portal: franjas, cupo, ocupación de la semana (solo cantidades) y SUS cambios de la semana
 function _turnosPortal_(ss, al, fila) {
-  const ahora = _ahora_(), semana = _semana_(ahora.ms), fechas = semana.map(_dmy_);
+  const ahora = _ahora_(), semana = _semana_(ahora.ms);
+  const semanas = [0, 1, 2].map(k => semana.map(ms => ms + k * 7 * 864e5));   // esta y las dos siguientes
+  const fechasS = semanas.map(s => s.map(_dmy_)), todas = [].concat.apply([], fechasS);
   const cfg = _turnosConfig_(ss), cambios = _cambiosLeer_(ss), id = String(fila[0]);
-  const mios = cambios.filter(c => c.al === id && (fechas.indexOf(c.fv) >= 0 || fechas.indexOf(c.fn) >= 0) && c.estado !== 'deshecho')
+  const mios = cambios.filter(c => c.al === id && (todas.indexOf(c.fv) >= 0 || todas.indexOf(c.fn) >= 0) && c.estado !== 'deshecho')
     .map(c => ({ id: c.id, fv: c.fv, hv: c.hv, fn: c.fn, hn: c.hn, estado: c.estado === 'pendiente' && _vencido_(c, ahora) ? 'vencido' : c.estado, msg: c.msg, origen: c.origen }));
-  return { franjas: cfg.franjas, cupo: cfg.cupo, tel: cfg.tel, semana: fechas, ocupacion: _ocupacion_(al, cambios, semana), cambios: mios, hoy: _dmy_(ahora.ms), min: ahora.min };
+  return { franjas: cfg.franjas, cupo: cfg.cupo, tel: cfg.tel, semana: fechasS[0], semanas: fechasS, ocupacion: _ocupacion_(al, cambios, [].concat.apply([], semanas)), cambios: mios, hoy: _dmy_(ahora.ms), min: ahora.min };
 }
 function pedirCambio_(cuerpo) {
   try {
@@ -996,23 +1000,25 @@ function pedirCambio_(cuerpo) {
       try { CacheService.getScriptCache().remove('portal_' + token); } catch (e) {}   // si algo cambió, que el portal relea fresco
       const id = String(fila[0]), ahora = _ahora_(), semana = _semana_(ahora.ms), fechas = semana.map(_dmy_);
       const msV = _msDe_(fv), msN = _msDe_(fn), fV = _dmy_(msV), fN = _dmy_(msN);
-      if (fechas.indexOf(fV) < 0 || fechas.indexOf(fN) < 0) return _jsonOut({ ok: false, error: 'semana' });
+      // Esta semana o una de las dos siguientes, y el turno nuevo en la MISMA semana que el que deja
+      const misma = [0, 1, 2].some(k => { const f = semana.map(ms => _dmy_(ms + k * 7 * 864e5)); return f.indexOf(fV) >= 0 && f.indexOf(fN) >= 0; });
+      if (!misma) return _jsonOut({ ok: false, error: 'semana' });
       const cambios = _cambiosLeer_(ss), acept = cambios.filter(c => c.estado === 'aceptado');
       // El turno que deja: uno suyo de ese día, que no se movió ya y que todavía no pasó
       const hv = _turnoDia_(fila, _diaDe_(msV));
       if (hv == null) return _jsonOut({ ok: false, error: 'sin_turno' });
       if (acept.some(c => c.al === id && c.fv === fV)) return _jsonOut({ ok: false, error: 'ya_movido' });
       if (msV < ahora.ms || (msV === ahora.ms && hv >= 0 && hv * 60 <= ahora.min)) return _jsonOut({ ok: false, error: 'pasado' });
-      // A dónde: una hora de las franjas, con 24 h de anticipación
+      // A dónde: una hora de las franjas, con 12 h de anticipación
       if (_horasDia_(_turnosConfig_(ss).franjas, _diaDe_(msN)).indexOf(hn) < 0) return _jsonOut({ ok: false, error: 'franja' });
-      if ((msN - ahora.ms) / 60000 + hn * 60 - ahora.min < 1440) return _jsonOut({ ok: false, error: '24h' });
+      if ((msN - ahora.ms) / 60000 + hn * 60 - ahora.min < 720) return _jsonOut({ ok: false, error: '12h' });
       if (fN === fV && hn === hv) return _jsonOut({ ok: false, error: 'mismo' });
       if (fN !== fV) {
         const fijo = _turnoDia_(fila, _diaDe_(msN)) != null && !acept.some(c => c.al === id && c.fv === fN);
         if (fijo || acept.some(c => c.al === id && c.fn === fN)) return _jsonOut({ ok: false, error: 'ya_entrena' });
       }
       if (cambios.some(c => c.al === id && c.estado === 'pendiente' && !_vencido_(c, ahora))) return _jsonOut({ ok: false, error: 'pendiente' });
-      const cfg = _turnosConfig_(ss), oc = _ocupacion_(al, cambios, semana);
+      const cfg = _turnosConfig_(ss), oc = _ocupacion_(al, cambios, [msN]);
       if ((oc[fN][hn] || 0) >= cfg.cupo) return _jsonOut({ ok: false, error: 'lleno' });
 
       const h = _cambiosHoja_(ss, true), n = h.getLastRow() + 1;
