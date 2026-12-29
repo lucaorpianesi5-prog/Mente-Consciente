@@ -51,11 +51,16 @@
 //      solo en la pestaña Cambios, solo filas de ese alumno. Luca acepta o rechaza desde la app.
 //  13. [18/12, v1.8] Agenda: esta semana y las dos siguientes (turnos.semanas, ocupación y cambios de las
 //      tres); el cambio tiene que quedar dentro de la misma semana. Anticipación mínima: 12 h (antes 24 h).
+//  14. [29/12, v1.9] Nutrición, cerrar la semana (ver cerrarSemana_()): con la semana terminada y completa, la
+//      acción "cerrarSemana" copia la semana a la pestaña "Historial" de SU planilla de Nutri (la crea el proxy),
+//      verifica la copia y recién ahí vacía el Track y corre las fechas. plan=nutri devuelve también semana,
+//      proxima, historial y cierre:true; plan=nutriSemana&desde=dd/mm/aaaa, una semana guardada. La acción
+//      "comida" acepta noComi:true ("No comí", todo en 0; el alumno la puede corregir).
 // ═══════════════════════════════════════════════════════════════════════
 
 // Versión del proxy: el portal la muestra al pie ("Proxy 1.0 · 25/11/2026") para saber si ya se publicó.
 // SUBIRLA CADA VEZ QUE SE CAMBIA ESTE ARCHIVO.
-const VERSION_PROXY = '1.8 · 18/12/2026';
+const VERSION_PROXY = '1.9 · 29/12/2026';
 
 const SHEET_ID_PORTAL = '1mHE-llV4vVZqwS-_mKjOmse_sOGJJaeO81jT6wOsUSY';
 
@@ -78,6 +83,7 @@ function doGet(e) {
       return _jsonOut({ error: 'missing_id' });
     }
     if (e.parameter.plan === 'nutri') return nutriPortal_(token);   // [27/11]
+    if (e.parameter.plan === 'nutriSemana') return nutriSemana_(token, e.parameter.desde);   // [29/12]
     if (e.parameter.plan) return planPortal_(token, String(e.parameter.plan));   // [24/11]
 
     // Cache por token: solo se usa para respuestas ya exitosas (ver más abajo)
@@ -207,6 +213,7 @@ function doPost(e) {
     if (body.accion === 'perfil') return guardarPerfilAlumno_(body);   // [24/11]
     if (body.accion === 'terminarDia' || body.accion === 'deshacerDia') return terminarDia_(body);   // [26/11]
     if (body.accion === 'comida') return guardarComida_(body);   // [27/11]
+    if (body.accion === 'cerrarSemana') return cerrarSemana_(body);   // [29/12]
     if (body.accion === 'favorita') return favorita_(body);   // [favoritas 27/11]
     if (body.accion === 'rir') return guardarRir_(body);   // [03/12] RIR del alumno online
     if (body.accion === 'quitarFavorita') return quitarFavorita_(body);
@@ -600,6 +607,9 @@ function _nutriValor_(v) {
 }
 const NUTRI_MAC_ = ['kcal', 'prot', 'carb', 'grasa', 'fibra'];
 const _esFavHoja_ = h => _nNorm_(h.getName()) === 'favoritas';
+const _esHistHoja_ = h => _nNorm_(h.getName()) === 'historial';
+// "No comí" cargado por el alumno (todo en 0): lo puede corregir, y no es favorita
+const _noComio_ = (txt, kcal) => _nNorm_(txt) === 'no comi' && _nutriValor_(kcal) === 0;
 // Pestañas de la planilla de Nutri del alumno: { ss, track:{hoja, filas, cols}, datos:filas|null, favs:hoja|null } o { error }
 function _nutriHojas_(fila) {
   const url = String(fila[17] || '').trim();
@@ -610,7 +620,8 @@ function _nutriHojas_(fila) {
   try { ss = SpreadsheetApp.openById(m[1]); } catch (err) { return { error: 'acceso' }; }
   const tracks = [], datos = [];
   let favs = null;
-  ss.getSheets().filter(h => !h.isSheetHidden()).slice(0, 15).forEach(h => {
+  const hist = ss.getSheets().find(_esHistHoja_) || null;   // [29/12] aunque Luca la oculte
+  ss.getSheets().filter(h => !h.isSheetHidden() && !_esHistHoja_(h)).slice(0, 15).forEach(h => {
     if (_esFavHoja_(h)) { favs = h; return; }   // [favoritas] nunca es el Track (también tiene Comida/Kcal…)
     const nf = Math.min(h.getLastRow(), 200), nc = Math.min(h.getLastColumn(), 14);
     if (nf < 1 || nc < 1) return;
@@ -622,7 +633,7 @@ function _nutriHojas_(fila) {
   // Nunca adivinar entre varias pestañas: podrían ser de otros alumnos
   const track = (gid != null && tracks.find(t => String(t.hoja.getSheetId()) === gid)) || (tracks.length === 1 ? tracks[0] : null);
   if (!track) return { error: tracks.length ? 'pestana' : 'formato' };
-  return { ss: ss, track: track, datos: datos.length === 1 ? datos[0] : null, favs: favs };
+  return { ss: ss, track: track, datos: datos.length === 1 ? datos[0] : null, favs: favs, hist: hist };
 }
 function _alumnoPorToken_(ss, token) {
   const al = ss.getSheetByName('Alumnos').getDataRange().getValues();
@@ -674,7 +685,12 @@ function nutriPortal_(token) {
     if (!fila || String(fila[8]).trim() === 'inactivo') return _jsonOut({ error: 'not_found' });
     const n = _nutriHojas_(fila);
     if (n.error) return _jsonOut({ error: n.error });
-    const res = { track: { hoja: n.track.hoja.getName(), filas: n.track.filas }, datos: n.datos, favoritas: _favFilas_(n.favs), hoy: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy') };
+    const semanas = _histSemanas_(n.hist), dias = _nutriDias_(n.track), sem = _histActual_(n.hist);
+    const extra = {
+      cierre: true, semana: sem, proxima: dias.length ? _semProxima_(dias, sem) : null,
+      historial: semanas.map(s => ({ mes: s.mes, sem: s.sem, desde: s.desde, hasta: s.hasta, kcal: s.kcal })).reverse()
+    };
+    const res = { ...extra, track: { hoja: n.track.hoja.getName(), filas: n.track.filas }, datos: n.datos, favoritas: _favFilas_(n.favs), hoy: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy') };
     const str = JSON.stringify(res);
     if (str.length < 95000) { try { cache.put(cacheKey, str, 60); } catch (e) {} }
     return ContentService.createTextOutput(str).setMimeType(ContentService.MimeType.JSON);
@@ -727,10 +743,13 @@ function guardarComida_(cuerpo) {
   return _nutriEscribir_(cuerpo, n => {
     const t = n.track, c = t.cols, r = _nutriFila_(t, fecha, etapa);
     if (r < 0) return { ok: false, error: 'sin_fila' };
-    const conEstrella = /^⭐/.test(String(t.filas[r][c.comida] || '').trim());
+    const conEstrella = /^⭐/.test(String(t.filas[r][c.comida] || '').trim()) || _noComio_(t.filas[r][c.comida], t.filas[r][c.kcal]);
     if (String(t.filas[r][c.kcal] || '').trim() && !conEstrella) return { ok: false, error: 'revisada' };
     let comida = texto, macros = null;
-    if (pedidas.length) {
+    if (cuerpo.noComi === true) {   // [29/12]
+      comida = 'No comí'; macros = {};
+      NUTRI_MAC_.forEach(k => { macros[k] = 0; });
+    } else if (pedidas.length) {
       const lista = _favItems_(_favFilas_(n.favs));
       const elegidas = pedidas.map(x => lista.find(f => _nNorm_(f.nombre) === _nNorm_(x)));
       if (elegidas.some(x => !x)) return { ok: false, error: 'favoritas' };
@@ -744,7 +763,7 @@ function guardarComida_(cuerpo) {
     // Como texto ('@'): algo que empiece con "=" queda escrito tal cual, nunca como fórmula
     t.hoja.getRange(r + 1, c.comida + 1).setNumberFormat('@').setValue(comida.slice(0, 700));
     if (macros || conEstrella) NUTRI_MAC_.forEach(k => { if (c[k] != null) t.hoja.getRange(r + 1, c[k] + 1).setValue(macros && macros[k] != null ? macros[k] : ''); });
-    if (c.alcohol != null && typeof cuerpo.alcohol === 'boolean') t.hoja.getRange(r + 1, c.alcohol + 1).setValue(cuerpo.alcohol);
+    if (c.alcohol != null && typeof cuerpo.alcohol === 'boolean') t.hoja.getRange(r + 1, c.alcohol + 1).setValue(cuerpo.noComi === true ? false : cuerpo.alcohol);
     return { ok: true, comida: comida, macros: macros };
   });
 }
@@ -759,7 +778,7 @@ function favorita_(cuerpo) {
     const t = n.track, c = t.cols, r = _nutriFila_(t, fecha, etapa);
     if (r < 0) return { ok: false, error: 'sin_fila' };
     const nombre = String(t.filas[r][c.comida] || '').trim().slice(0, 300);
-    if (!nombre || /^⭐/.test(nombre) || _nutriValor_(t.filas[r][c.kcal]) == null) return { ok: false, error: 'sin_revisar' };
+    if (!nombre || /^⭐/.test(nombre) || _nutriValor_(t.filas[r][c.kcal]) == null || _noComio_(nombre, t.filas[r][c.kcal])) return { ok: false, error: 'sin_revisar' };
     const etapaTxt = String(t.filas[r][c.etapa]).trim();
     const h = _favHoja_(n), items = _favItems_(_favFilas_(h));
     const ya = items.find(f => _nNorm_(f.nombre) === _nNorm_(nombre));
@@ -793,6 +812,144 @@ function quitarFavorita_(cuerpo) {
     if (etapas.length) n.favs.getRange(ya.fila, 2).setNumberFormat('@').setValue(etapas.join('|'));
     else n.favs.deleteRow(ya.fila);
     return { ok: true };
+  });
+}
+
+// ── [29/12] Cerrar la semana de Nutrición ───────────────────────────────────
+// Pestaña "Historial" de la planilla de Nutri: una fila por comida, las semanas una abajo de la otra.
+// La primera fila de cada semana lleva en K la pestaña Datos de ese momento (JSON): objetivos y notas quedan
+// como estaban. N1 = semana en curso ("Mes 8 · Semana 4"; la pone Luca desde la app y después avanza sola).
+// Los títulos son distintos a los del Track a propósito: así nunca se la confunde con el Track.
+// Mismas reglas que index.html (_nvHistLeer / _nvSemTxt): si se cambia una, cambiar la otra.
+const HIST_TITULOS_ = ['Semana', 'Día', 'Momento', 'Qué comió', 'Kcal', 'Proteína', 'Carbohidratos', 'Grasas', 'Fibra', 'Con alcohol', 'Datos de esa semana'];
+const _semTxt_ = s => 'Mes ' + s.mes + ' · Semana ' + s.sem;
+function _semLeer_(v) {
+  const m = _nNorm_(v).match(/mes\s*(\d+)\D+semana\s*(\d+)/);
+  return m ? { mes: +m[1], sem: +m[2] } : null;
+}
+const _semSig_ = s => s.sem >= 4 ? { mes: s.mes + 1, sem: 1 } : { mes: s.mes, sem: s.sem + 1 };   // meses de 4 semanas
+// Fechas como número de día de Sheets (sin husos horarios)
+const _fSerie_ = f => { const p = f.split('/'); return Date.UTC(+p[2], +p[1] - 1, +p[0]) / 864e5 + 25569; };
+const _fDeSerie_ = n => { const d = new Date((n - 25569) * 864e5); return ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '/' + d.getUTCFullYear(); };
+const _nutriHoy_ = () => Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy');
+
+function _histActual_(h) { return h ? _semLeer_(h.getRange(1, 14).getDisplayValues()[0][0]) : null; }
+function _histSemanas_(h) {
+  const nf = h ? h.getLastRow() : 0, res = [];
+  if (nf < 2) return res;
+  h.getRange(2, 1, nf - 1, 11).getDisplayValues().forEach(f => {
+    if (String(f[10] || '').trim()) { const s = _semLeer_(f[0]) || { mes: 0, sem: 0 }; res.push({ mes: s.mes, sem: s.sem, filas: [], datos: f[10] }); }
+    if (res.length && _nutriFecha_(f[1])) res[res.length - 1].filas.push(f.slice(0, 10));
+  });
+  res.forEach(s => {
+    const dia = {};
+    s.filas.forEach(f => { const d = _nutriFecha_(f[1]); dia[d] = (dia[d] || 0) + (_nutriValor_(f[4]) || 0); });
+    const fs = Object.keys(dia).sort((a, b) => _nutriNum_(a) - _nutriNum_(b)), con = fs.filter(d => dia[d] > 0);
+    s.desde = fs[0] || ''; s.hasta = fs[fs.length - 1] || '';
+    s.kcal = con.length ? Math.round(con.reduce((t, d) => t + dia[d], 0) / con.length) : 0;
+  });
+  return res.filter(s => s.desde);
+}
+// Días del Track: [{ fecha, filas:[índices de comidas], conFecha:[índices con la fecha escrita] }]
+function _nutriDias_(t) {
+  const c = t.cols, dias = [];
+  for (let i = c.fila + 1; i < t.filas.length; i++) {
+    const f = _nutriFecha_(t.filas[i][c.fecha]);
+    if (f && (!dias.length || dias[dias.length - 1].fecha !== f)) dias.push({ fecha: f, filas: [], conFecha: [] });
+    if (!dias.length) continue;
+    const d = dias[dias.length - 1];
+    if (f) d.conFecha.push(i);
+    if (String(t.filas[i][c.etapa] || '').trim()) d.filas.push(i);
+  }
+  return dias;
+}
+// La que sigue: arranca el mismo día de la semana; si ya pasaron semanas enteras, la que incluye a hoy
+function _semProxima_(dias, sem) {
+  const ini = _fSerie_(dias[0].fecha), largo = _fSerie_(dias[dias.length - 1].fecha) - ini + 1, hoy = _fSerie_(_nutriHoy_());
+  let d = ini + largo;
+  while (largo > 0 && hoy >= d + largo) d += largo;
+  const s = sem ? _semSig_(sem) : null;
+  return { desde: _fDeSerie_(d), hasta: _fDeSerie_(d + largo - 1), mes: s ? s.mes : null, sem: s ? s.sem : null };
+}
+
+// ?plan=nutriSemana&desde=dd/mm/aaaa → una semana guardada de SU planilla (para volver a bajar el resumen)
+function nutriSemana_(token, desde) {
+  try {
+    const fila = _alumnoPorToken_(SpreadsheetApp.openById(SHEET_ID_PORTAL), token);
+    if (!fila || String(fila[8]).trim() === 'inactivo') return _jsonOut({ error: 'not_found' });
+    const n = _nutriHojas_(fila);
+    if (n.error) return _jsonOut({ error: n.error });
+    const s = _histSemanas_(n.hist).find(x => x.desde === _nutriFecha_(desde));
+    return _jsonOut(s ? { filas: s.filas, datos: s.datos } : { error: 'sin_semana' });
+  } catch (err) {
+    Logger.log(err);
+    return _jsonOut({ error: 'server_error' });
+  }
+}
+
+// { accion:'cerrarSemana', token, desde:'dd/mm/aaaa' } — desde = primer día de la semana que cierra.
+// Solo si la semana terminó, todas las comidas tienen kcal y Luca le puso número. Orden: copiar al Historial →
+// verificar la copia → número nuevo → vaciar → fechas. Tocar dos veces no saltea una semana, y si se corta a la
+// mitad, al repetirlo sigue desde la copia ya guardada (no la duplica ni la pisa).
+function cerrarSemana_(cuerpo) {
+  const desde = _nutriFecha_(cuerpo && cuerpo.desde);
+  if (!desde) return _jsonOut({ ok: false, error: 'datos' });
+  return _nutriEscribir_(cuerpo, n => {
+    const t = n.track, c = t.cols, dias = _nutriDias_(t);
+    if (!dias.length) return { ok: false, error: 'formato' };
+    const guardada = _histSemanas_(n.hist).find(s => s.desde === desde);
+    if (dias[0].fecha !== desde) return guardada ? { ok: true, ya: true } : { ok: false, error: 'cambio' };
+    // Fechas seguidas y en orden (si no, no se sabe qué semana sigue)
+    if (dias.some((d, i) => _fSerie_(d.fecha) !== _fSerie_(desde) + i)) return { ok: false, error: 'fechas' };
+    const filas = dias.reduce((a, d) => a.concat(d.filas), []);
+    let sem = guardada ? { mes: guardada.mes, sem: guardada.sem } : _histActual_(n.hist);
+    if (!sem) return { ok: false, error: 'sin_numero' };
+    const h = n.hist;   // si hay número, la pestaña existe
+    if (!guardada) {
+      if (_nutriNum_(_nutriHoy_()) < _nutriNum_(dias[dias.length - 1].fecha)) return { ok: false, error: 'no_termino' };
+      if (!filas.length || filas.some(i => _nutriValor_(t.filas[i][c.kcal]) == null)) return { ok: false, error: 'incompleta' };
+      const copia = [];
+      dias.forEach(d => d.filas.forEach(i => {
+        const f = t.filas[i];
+        copia.push([_semTxt_(sem), d.fecha, String(f[c.etapa]).trim(), String(f[c.comida] || '').trim()]
+          .concat(NUTRI_MAC_.map(k => { const v = c[k] != null ? _nutriValor_(f[c[k]]) : null; return v == null ? '' : v; }))
+          .concat([c.alcohol != null && /^(true|verdadero|si|x|1)$/.test(_nNorm_(f[c.alcohol])) ? 'Sí' : '', '']));
+      }));
+      copia[0][10] = JSON.stringify(n.datos || []).slice(0, 45000);
+      const r0 = h.getLastRow() + 1;
+      if (r0 + copia.length > h.getMaxRows()) h.insertRowsAfter(h.getMaxRows(), copia.length + 200);
+      h.getRange(1, 1, 1, 11).setValues([HIST_TITULOS_]);
+      // Textos como texto ('@'): ni las fechas ni una comida que empiece con "=" se convierten
+      h.getRange(r0, 1, copia.length, 4).setNumberFormat('@');
+      h.getRange(r0, 10, copia.length, 2).setNumberFormat('@');
+      h.getRange(r0, 1, copia.length, 11).setValues(copia);
+      SpreadsheetApp.flush();
+      const ok = _histSemanas_(h).find(s => s.desde === desde);
+      const bien = ok && ok.filas.length === filas.length && ok.filas.every((f, j) =>
+        String(f[3]).trim() === copia[j][3] && Math.abs(_nutriValor_(f[4]) - copia[j][4]) < 1);
+      if (!bien) { h.getRange(r0, 1, copia.length, 11).clearContent(); return { ok: false, error: 'copia' }; }
+    }
+    const prox = _semProxima_(dias, sem);
+    h.getRange(1, 13, 1, 2).setNumberFormat('@').setValues([['Semana en curso', _semTxt_(prox)]]);
+    // Vaciar (sin borrar filas: las fórmulas de Datos apuntan a estas celdas)
+    const poner = (col, v) => {
+      if (col == null) return;
+      const seguidas = filas[filas.length - 1] - filas[0] === filas.length - 1;
+      if (seguidas) t.hoja.getRange(filas[0] + 1, col + 1, filas.length, 1).setValues(filas.map(() => [v]));
+      else filas.forEach(i => t.hoja.getRange(i + 1, col + 1).setValue(v));
+    };
+    poner(c.comida, '');
+    NUTRI_MAC_.forEach(k => poner(c[k], ''));
+    poner(c.alcohol, false);
+    // Fechas: la primera se escribe; las que son fórmula (anterior + 1) se corren solas; después se verifica cada una
+    const corr = _fSerie_(prox.desde) - _fSerie_(desde);
+    const escribir = (i, f) => t.hoja.getRange(i + 1, c.fecha + 1).setNumberFormat('dd/mm/yyyy').setValue(_fSerie_(f));
+    const fechas = [];
+    dias.forEach(d => d.conFecha.forEach(i => fechas.push([i, _fDeSerie_(_fSerie_(d.fecha) + corr)])));
+    fechas.forEach((x, j) => { if (!j || !t.hoja.getRange(x[0] + 1, c.fecha + 1).getFormula()) escribir(x[0], x[1]); });
+    SpreadsheetApp.flush();
+    fechas.forEach(x => { if (_nutriFecha_(t.hoja.getRange(x[0] + 1, c.fecha + 1).getDisplayValues()[0][0]) !== x[1]) escribir(x[0], x[1]); });
+    return { ok: true, proxima: prox };
   });
 }
 

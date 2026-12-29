@@ -482,10 +482,10 @@ i.antes{background:transparent!important}
 .hi-mes .bts .btn-danger{order:3;flex-basis:100%;background:none;border:none;box-shadow:none;background-image:none!important;font-size:0.78rem;padding:0.3rem}
 /* Relieve leve en los botones de toda la app (1.33): el mismo de los del Resumen, encima del
    color propio de cada botón (luz arriba, sombra abajo); al tocar se hunden apenas */
-.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn,.cq-mas,.sa-mio>button:not(.lnk),.ag-wa,.ag-avisar>button{
+.btn,.nv-bt,.nv-hb,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn,.cq-mas,.sa-mio>button:not(.lnk),.ag-wa,.ag-avisar>button{
   background-image:radial-gradient(ellipse 90% 26px at 45% 0%,rgba(255,255,255,.12),transparent),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.07))!important;
   box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 -1px 2px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,box-shadow .1s,background-color .2s,color .2s}
-:is(.btn,.nv-bt,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn,.cq-mas,.sa-mio>button:not(.lnk),.ag-wa,.ag-avisar>button):active{transform:scale(.97);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+:is(.btn,.nv-bt,.nv-hb,.fv-bt:not(.hecho),.pd-btn,.ent-btn.p,.sg-guardar:not(:disabled),.venc-correr,.pv-term:not(.hecho),.pv-fin-ir,.yo-editar,.fc-b,.al-wa,.al-nu,.pd-back,.kebab-btn,.tema-btn,.cq-mas,.sa-mio>button:not(.lnk),.ag-wa,.ag-avisar>button):active{transform:scale(.97);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
 .btn,.pd-btn,.pd-back,.kebab-btn{border-radius:9px}
 .rc-chico.abierto{background:color-mix(in srgb,var(--verde) 12%,transparent)}
 .rc-proy>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:0.5rem}
@@ -1974,6 +1974,20 @@ body.sesion-bar-on #nutri-vista{top:34px}
 .nv-bt.sec{background:var(--pd-card2);color:var(--pd-text);border:1px solid var(--pd-border2)}
 .nv-bt.cam{flex:0 0 auto;background:color-mix(in srgb,#25D366 14%,transparent);color:color-mix(in srgb,#25D366 70%,var(--pd-text));border:1px solid color-mix(in srgb,#25D366 35%,transparent)}
 .nv-bt:disabled{opacity:0.6}
+/* Cerrar la semana (1.43) */
+.nv-cs.ok{border-color:color-mix(in srgb,var(--pd-verde) 55%,transparent)}
+.nv-cs>b{display:block;font-size:0.95rem} .nv-cs>p{margin:2px 0 0;font-size:0.76rem;color:var(--pd-text2);line-height:1.45}
+.nv-cs>.nv-bt{width:100%;margin-top:11px} .nv-cs>.nv-bt small{display:block;font-weight:500;font-size:0.72rem}
+.nv-cs-l{border-top:1px solid var(--pd-border);margin-top:10px}
+.nv-cs-f{display:flex;align-items:center;gap:8px;width:100%;padding:9px 0;border:none;border-bottom:1px solid var(--pd-border);background:none;font:inherit;color:var(--pd-text);font-size:0.79rem;text-align:left}
+button.nv-cs-f{cursor:pointer} .nv-cs-f:last-child{border-bottom:none;padding-bottom:0}
+.nv-cs-f span{flex:1} .nv-cs-f em{font-style:normal;font-size:0.72rem;font-weight:700;color:var(--pd-verde)} .nv-cs-f.l em{color:var(--pd-text3);font-weight:600}
+.nv-sub{display:block;margin:8px auto 0;background:none;border:none;font:inherit;font-size:0.78rem;font-weight:600;color:var(--pd-text2);padding:7px 10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nv-hs{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--pd-border)} .nv-eti+.nv-hs{border-top:none} .nv-hs:last-child{padding-bottom:0}
+.nv-hs>div{flex:1;min-width:0;font-size:0.82rem;font-weight:700} .nv-hs small{display:block;font-weight:400;font-size:0.7rem;color:var(--pd-text2)}
+.nv-hb{border:1px solid var(--pd-border2);background-color:var(--pd-card2);color:var(--pd-text);border-radius:10px;font:inherit;font-size:0.74rem;font-weight:700;padding:9px 13px;cursor:pointer;white-space:nowrap} .nv-hb:disabled{opacity:0.6}
+.nv-hoja>.nv-bt{flex:none}
+.nv-num{display:flex;gap:10px} .nv-num label{flex:1;font-size:0.74rem;color:var(--pd-text2)} .nv-num input{width:100%;margin-top:4px;border:1px solid var(--pd-border2);border-radius:10px;background:var(--pd-bg);color:var(--pd-text);font:inherit;font-size:16px;font-weight:700;text-align:center;padding:10px}
 .nv-ayuda{font-size:0.66rem;color:var(--pd-text3);margin-top:7px;line-height:1.4}
 .nv-kpi{display:flex;align-items:baseline;gap:8px;margin-top:5px}
 .nv-kpi b{font-size:2rem;font-weight:800;letter-spacing:-0.02em}
@@ -3005,7 +3019,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.42 · 18/12/2026';
+const VERSION_APP = '1.43 · 29/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -10269,10 +10283,15 @@ function nutriParse(track,datos,favFilas){
       if(obj[k]==null && OBJ[k].test(t)){ for(let rr=r+1;rr<=r+2&&rr<D.length;rr++){ const n=_nutriValor((D[rr]||[])[c]); if(n!=null&&n>0){ obj[k]=n; break; } } }
     });
     if(!notas && /^notas/.test(t)){
-      const vistos=[]; f.slice(c+1).forEach(x=>{ x=x.trim(); if(x&&!vistos.includes(x)) vistos.push(x); });
+      // El título está combinado: los renglones de abajo con esa columna vacía también son notas ("Puntos claves")
+      const vistos=[];
+      for(let rr=r;rr<D.length&&(rr===r||!String(D[rr][c]||'').trim());rr++) D[rr].slice(c+1).forEach(x=>{ x=x.trim(); if(x&&!vistos.includes(x)) vistos.push(x); });
       notas=vistos.join('\n');
     }
   }));
+  // Datos sueltos de la pestaña Datos (para el resumen en PDF): el valor está a la derecha del título
+  const ficha={}, FI={peso:/^peso actual/, deseado:/^peso deseado/, edad:/^edad/, altura:/^altura/, sexo:/^sexo/, grasa:/grasa corporal/, actividad:/^deportes/, tmb:/^tasa metabol/, gasto:/^gasto total/, deficit:/^deficit/};
+  D.forEach(f=>f.forEach((v,c)=>{ const t=_normTxt(v); Object.keys(FI).forEach(k=>{ const x=String(f[c+1]||'').trim(); if(ficha[k]==null&&x&&FI[k].test(t)) ficha[k]=x; }); }));
   // Favoritas (pestaña "Favoritas": Comida · Etapas · Kcal · Proteína · Carbohidratos · Grasas · Fibra · Fecha)
   const favs=[];
   (favFilas||[]).slice(1).forEach(f=>{
@@ -10281,7 +10300,7 @@ function nutriParse(track,datos,favFilas){
     NUTRI_MACROS.forEach(([k],j)=>{ it[k]=_nutriValor(f[2+j]); });
     if(it.kcal!=null) favs.push(it);
   });
-  return {cols, dias, obj, notas, favs};
+  return {cols, dias, obj, notas, ficha, favs};
 }
 const _nvTiene=c=>!!(c.comida||c.kcal!=null);
 const _nvPendiente=c=>!!(c.comida&&c.kcal==null);
@@ -10318,7 +10337,7 @@ function nutriAsegurar(a,forzar){
   e.promesa=(async()=>{
     try{
       const r=a.id===PORTAL_ID ? await _nutriPedirPortal() : await _nutriLeerApi(p.id,p.gid);
-      e.datos=nutriParse(r.track,r.datos,r.favs); e.hoja=r.hoja; e.hoy=r.hoy||''; e.estado='ok'; e.error=null;
+      e.datos=nutriParse(r.track,r.datos,r.favs); e.hoja=r.hoja; e.hoy=r.hoy||''; e.cierre=!!r.cierre; e.sem=r.sem||null; e.proxima=r.proxima||null; e.hist=r.hist||[]; e.histHoja=r.histHoja||''; e.estado='ok'; e.error=null;
     }catch(err){
       if(e.estado!=='ok'){ e.estado='error'; e.error=(err&&err.tipo)||'red'; }
       if(!(err&&err.tipo)) console.warn('Nutri:',err);
@@ -10333,21 +10352,23 @@ function nutriAsegurar(a,forzar){
 // Nunca se adivina entre varias pestañas tipo Track (podrían ser de otros alumnos): sin #gid → error.
 async function _nutriLeerApi(spreadsheetId,gid){
   const meta=await _planApi(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}?fields=sheets.properties(sheetId,title,hidden)`);
-  const hojas=(meta.sheets||[]).map(x=>x.properties).filter(h=>!h.hidden).slice(0,15);
+  const props=(meta.sheets||[]).map(x=>x.properties), esHist=h=>_normTxt(h.title)==='historial', hHist=props.find(esHist);
+  const hojas=props.filter(h=>!h.hidden&&!esHist(h)).slice(0,15);
   if(!hojas.length) throw {tipo:'formato'};
-  const qs=hojas.map(h=>'ranges='+encodeURIComponent(`'${h.title.replace(/'/g,"''")}'!A1:N200`)).join('&');
+  const qs=hojas.concat(hHist?[hHist]:[]).map(h=>'ranges='+encodeURIComponent(`'${h.title.replace(/'/g,"''")}'!A1:N${esHist(h)?'':'200'}`)).join('&');
   const data=await _planApi(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}?includeGridData=true&${qs}&fields=sheets(properties(sheetId,title),data(rowData(values(formattedValue))))`);
   const tracks=[], datos=[];
-  let favs=null;
+  let favs=null, hist=null;
   (data.sheets||[]).forEach(sh=>{
     const filas=((((sh.data||[])[0]||{}).rowData)||[]).map(f=>(f.values||[]).map(c=>(c&&c.formattedValue!=null)?String(c.formattedValue):''));
+    if(esHist(sh.properties)){ hist=filas; return; }   // semanas cerradas (1.43)
     if(_normTxt(sh.properties.title)==='favoritas'){ favs=filas; return; }   // nunca es el Track (también tiene Comida/Kcal…)
     if(_nutriCols(filas)) tracks.push({id:String(sh.properties.sheetId), title:sh.properties.title, filas});
     else if(filas.slice(0,10).some(f=>f.some(v=>/optim/.test(_normTxt(v))))) datos.push(filas);
   });
   const t=(gid!=null&&tracks.find(x=>x.id===String(gid))) || (tracks.length===1?tracks[0]:null);
   if(!t) throw {tipo:tracks.length?'pestana':'formato'};
-  return {hoja:t.title, track:t.filas, datos:datos.length===1?datos[0]:null, favs};
+  return {hoja:t.title, track:t.filas, datos:datos.length===1?datos[0]:null, favs, cierre:true, hist:_nvHistLeer(hist), sem:hist?_nvSemLeer((hist[0]||[])[13]):null, histHoja:hHist?hHist.title:''};
 }
 async function _nutriPedirPortal(){
   let r;
@@ -10355,7 +10376,7 @@ async function _nutriPedirPortal(){
   if(!r.ok) throw {tipo:'red'};
   const d=await r.json();
   if(d.error) throw {tipo:{acceso:'acceso',formato:'formato',pestana:'pestana',sin_planilla:'formato'}[d.error]||'red'};
-  return {hoja:(d.track||{}).hoja||'', track:(d.track||{}).filas||[], datos:d.datos||null, favs:d.favoritas||null, hoy:d.hoy||''};
+  return {hoja:(d.track||{}).hoja||'', track:(d.track||{}).filas||[], datos:d.datos||null, favs:d.favoritas||null, hoy:d.hoy||'', cierre:!!d.cierre, sem:d.semana||null, proxima:d.proxima||null, hist:d.historial||[]};
 }
 // Comidas para pasar a PULSO (solo lo que ya está en memoria; ver nutriPrecargar)
 function nutriPendientes(id){ const e=nutriCache[id]; return e&&e.estado==='ok'?nutriResumen(e.datos).pendientes:0; }
@@ -10374,7 +10395,8 @@ let nutriVista=null, _nvAbierta=false;   // {alumnoId, tab, dia, abierta, editan
 // ── Favoritas (27/11): "⭐ …" en Comida = la cargó el alumno con favoritas y Luca todavía no la revisó ──
 const _nvEstrella=c=>/^⭐/.test(String((c&&c.comida)||''));
 const _nvSinEstrella=s=>String(s||'').replace(/^⭐\s*/,'');
-const _nvRevisada=c=>c.kcal!=null&&!_nvEstrella(c);
+const _nvNoComio=c=>_normTxt(c.comida)==='no comi'&&c.kcal===0;   // "No comí nada" (1.43): lo carga y lo corrige el alumno
+const _nvRevisada=c=>c.kcal!=null&&!_nvEstrella(c)&&!_nvNoComio(c);
 function _nvFavSoportado(){ return !!(nutriVista&&nutriVista.alumnoId===PORTAL_ID&&_portalDatosActual&&_portalDatosActual.favoritas); }
 const _nvEsDeEtapa=(f,et)=>f.etapas.some(e=>_normTxt(e)===_normTxt(et));
 const _nvEsFav=(c,favs)=>(favs||[]).some(f=>_normTxt(f.nombre)===_normTxt(c.comida)&&_nvEsDeEtapa(f,c.etapa));
@@ -10449,19 +10471,20 @@ function nutriRender(){
     const msg={formato:'No reconozco el formato de la planilla de Nutri (falta la pestaña con Fecha · Etapa del día · Comida · Kcal…).',pestana:'La planilla tiene varias pestañas de seguimiento: el link tiene que apuntar a una (con su #gid).',acceso:esPortal?'Todavía no se puede abrir tu planilla. Avisale a Luca.':'No tengo acceso a esa planilla.',sesion:'La sesión venció: volvé a entrar.',permisos:'Faltan permisos de Google.',excel:'La planilla es un Excel subido a Drive: hay que guardarla como Hoja de cálculo de Google.'}[e.error]||'No se pudo cargar. Revisá la conexión y probá de nuevo.';
     cuerpo=`<div class="pv-aviso"><div>${escaparHTML(msg)}</div>${esPortal?'':`<a href="${escaparHTML(_nvUrl(a))}" target="_blank" rel="noopener">Abrir en Sheets ↗</a>`}<button type="button" class="nv-bt sec" data-nv="reintentar">Reintentar</button></div>`;
   }
-  else if(nutriVista.tab==='semana') cuerpo=_nvSemana(e.datos,r,esPortal);
+  else if(nutriVista.tab==='semana') cuerpo=_nvSemana(e.datos,r,esPortal)+_nvHistorialHTML(e,esPortal);
   else cuerpo=esPortal?_nvHoyPortal(e.datos):_nvComidasLuca(a,e.datos,r);
   cont.innerHTML=`<div class="pv-col nv-col">
     <div class="pv-top">
       <div class="pv-fila1">
         <button type="button" class="pv-cerrar" data-nv="cerrar" aria-label="Cerrar">✕</button>
-        <div class="pv-tit"><div class="pv-nombre">${esPortal?'Nutrición':escaparHTML(a.nombre)}</div><div class="pv-meta">${esPortal?`Tu semana con Luca${semana?' · '+semana:''}`:`Nutrición${semana?' · semana '+semana:''}`}</div></div>
+        <div class="pv-tit"><div class="pv-nombre">${esPortal?'Nutrición':escaparHTML(a.nombre)}</div><div class="pv-meta">${ok&&e.sem&&semana?`${_nvSemTxt(e.sem)} · ${semana}`:esPortal?`Tu semana con Luca${semana?' · '+semana:''}`:`Nutrición${semana?' · semana '+semana:''}`}</div></div>
         ${esPortal?'':`<a class="pv-sheets" href="${escaparHTML(_nvUrl(a))}" target="_blank" rel="noopener">Abrir en Sheets ↗</a>`}
       </div>
       <div class="pv-tabs">${tabs.map(([k,l])=>`<button type="button" class="pv-tab${nutriVista.tab===k?' on':''}" data-nv="tab" data-k="${k}">${l}</button>`).join('')}</div>
     </div>
     <div class="nv-body">${cuerpo}</div>
     ${ok&&nutriVista.hojaFav?_nvHojaFav(e.datos):''}
+    ${ok&&nutriVista.hojaCierre?_nvHojaCierre(e):''}
     ${nutriVista.foto?_nvHojaFoto():nutriVista.fotoElegir?_nvHojaFotoElegir():''}
   </div>`;
   // Lo que se estaba escribiendo vuelve a su lugar
@@ -10509,20 +10532,20 @@ function _nvHoyPortal(d){
     const dt=_dmyFecha(x.fecha);
     return `<button type="button" class="nv-d${x.fecha===sel?' sel':''}${x.fecha===hoy?' hoy':''}${fut?' fut':''}" data-nv="dia" data-f="${x.fecha}">${dt?_NV_DIAS[dt.getDay()].slice(0,3):''}<small>${dt?dt.getDate():''}</small><i>${pts}</i></button>`;
   }).join('')}</div>`;
-  const aviso=fuera?'<div class="nv-nota-top">Esta semana ya terminó: Luca va a armar la próxima. Mientras, podés completar lo que te faltó.</div>':'';
+  const aviso=_nvCierreOk()?_nvTarjetaCierre(d):fuera?'<div class="nv-nota-top">Esta semana ya terminó: Luca va a armar la próxima. Mientras, podés completar lo que te faltó.</div>':'';
   const fut=_nutriNum(sel)>_nutriNum(hoy);
   return `${tira}${aviso}<div class="nv-eti">${escaparHTML(_nvDiaTxt(sel))}${sel===hoy?' · hoy':''}</div>
     ${dia.comidas.map(c=>_nvComidaPortal(c,sel,fut,d)).join('')}`;
 }
 function _nvComidaPortal(c,fecha,fut,d){
-  const estrella=_nvEstrella(c), rev=_nvRevisada(c), completa=estrella&&c.kcal!=null, esp=c.kcal==null&&c.comida, clave=fecha+'|'+c.etapa;
+  const estrella=_nvEstrella(c), nada=_nvNoComio(c), rev=_nvRevisada(c), completa=estrella&&c.kcal!=null, esp=c.kcal==null&&c.comida, clave=fecha+'|'+c.etapa;
   const abierta=!rev&&!fut&&nutriVista.abierta===clave, favOk=_nvFavSoportado(), favs=d.favs||[];
-  const est=rev?'<span class="nv-est ok">Luca lo revisó</span>':completa?'<span class="nv-est fv">⭐ Completa</span>':esp?'<span class="nv-est esp">Esperando a Luca</span>':fut?'<span class="nv-est vac">Todavía no</span>':'<span class="nv-est vac">Sin cargar</span>';
-  const sub=rev?(c.alcohol?'Con alcohol':'Revisada'):completa?'Con tus favoritas · tocá para editar':esp?(c.alcohol?'Cargada · con alcohol':'Cargada · tocá para editar'):fut?'Más adelante':'¿Qué comiste?';
+  const est=rev?'<span class="nv-est ok">Luca lo revisó</span>':completa?'<span class="nv-est fv">⭐ Completa</span>':nada?'<span class="nv-est ok">Completa</span>':esp?'<span class="nv-est esp">Esperando a Luca</span>':fut?'<span class="nv-est vac">Todavía no</span>':'<span class="nv-est vac">Sin cargar</span>';
+  const sub=rev?(c.alcohol?'Con alcohol':'Revisada'):completa?'Con tus favoritas · tocá para editar':nada?'Tocá si querés cambiarlo':esp?(c.alcohol?'Cargada · con alcohol':'Cargada · tocá para editar'):fut?'Más adelante':'¿Qué comiste?';
   let html=`<div class="nv-com${abierta?' abierta':''}">
     <button type="button" class="nv-com-h" ${rev||fut?'disabled':`data-nv="abrir" data-k="${escaparHTML(clave)}"`}><span class="nv-ic">${_nvIcono(c.etapa)}</span><div><b>${escaparHTML(c.etapa)}</b><small>${sub}</small></div>${est}</button>`;
   if(c.comida && !abierta) html+=`<div class="nv-txt">${escaparHTML(_nvSinEstrella(c.comida))}</div>`;
-  if(c.kcal!=null && !abierta){
+  if(c.kcal!=null && !nada && !abierta){
     const on=rev&&favOk&&_nvEsFav(c,favs);
     html+=`<div class="nv-chips">${NUTRI_MACROS.filter(([k])=>c[k]!=null).map(([k,l])=>`<span>${k==='kcal'?`<b>${_nvFmt(c.kcal)}</b> kcal`:`${l[0]} <b>${String(Math.round(c[k]*10)/10).replace('.',',')}</b>`}</span>`).join('')}${rev&&favOk&&c.comida?`<button type="button" class="nv-fav-bt${on?' on':''}" data-nv="fav-marcar" data-k="${escaparHTML(clave)}"${nutriVista.guardando?' disabled':''}>${on?'★':'☆'} Favorita</button>`:''}</div>`;
   }
@@ -10536,6 +10559,7 @@ function _nvComidaPortal(c,fecha,fut,d){
       ${sel.length?`<div class="nv-suma">Tus favoritas suman <b>${escaparHTML(_nvMacrosTxt(_nvSuma(sel,favs)))}</b>. Si no agregás nada más se guarda <b>completa</b>; si agregás algo, la completa Luca.</div>`:''}
       <label class="nv-chk"><input type="checkbox" data-nv-campo="alc"${c.alcohol?' checked':''}> Hubo alcohol</label>
       <div class="nv-fila"><button type="button" class="nv-bt cam" data-nv="foto" data-k="${escaparHTML(clave)}">📷 Mandar foto</button><button type="button" class="nv-bt pri" data-nv="guardar-comida" data-k="${escaparHTML(clave)}"${g?' disabled':''}>${g?'Guardando…':'Guardar'}</button></div>
+      ${_nvCierreOk()?`<button type="button" class="nv-sub" data-nv="no-comi" data-k="${escaparHTML(clave)}"${g?' disabled':''}>No comí nada</button>`:''}
       <p class="nv-ayuda">"Mandar foto": sacala o elegila de la galería, y se abre Compartir con el texto <b>"${escaparHTML(_nvDiaTxt(fecha)+' · '+c.etapa)}"</b> listo: elegí WhatsApp y el grupo con Luca.</p>`;
   }
   return html+'</div>';
@@ -10569,7 +10593,9 @@ function _nvSemana(d,r,esPortal){
 function _nvComidasLuca(a,d,r){
   if(!d.dias.length) return '<div class="pv-aviso"><div>La planilla no tiene días cargados todavía (Fecha en la primera fila de cada día).</div></div>';
   const hoy=_nvHoy();
-  const alerta=r.pendientes?`<div class="nv-alerta"><span class="n">${r.pendientes}</span><div><b>Comida${r.pendientes===1?'':'s'} para pasar a PULSO</b><small>Cargada${r.pendientes===1?'':'s'} por ${escaparHTML(a.nombre.split(' ')[0])}, todavía sin macros</small></div></div>`
+  const ce=_nvEstadoCierre(d,hoy), en=nutriCache[a.id]||{};
+  const alerta=ce.lista?`<div class="nv-alerta ok"><span class="n">✓</span><div><b>Semana completa</b><small>${en.sem?`${escaparHTML(a.nombre.split(' ')[0])} ya puede descargar el resumen y comenzar ${_nvSemTxt(_nvSemSig(en.sem))}`:'Ponele el número para que pueda comenzar la próxima'}</small></div>${en.sem?'':'<button type="button" class="nv-hb" data-nv="num-abrir">Poner n.º</button>'}</div>`
+    :r.pendientes?`<div class="nv-alerta"><span class="n">${r.pendientes}</span><div><b>Comida${r.pendientes===1?'':'s'} para pasar a PULSO</b><small>Cargada${r.pendientes===1?'':'s'} por ${escaparHTML(a.nombre.split(' ')[0])}, todavía sin macros</small></div></div>`
     :`<div class="nv-alerta ok"><span class="n">✓</span><div><b>Nada pendiente</b><small>Todas las comidas cargadas tienen sus macros</small></div></div>`;
   const dias=d.dias.filter(x=>x.comidas.some(_nvTiene)||x.fecha===hoy);
   const g=nutriVista.guardando;
@@ -10593,6 +10619,264 @@ function _nvComidasLuca(a,d,r){
   }).join('');
 }
 
+// ══ CERRAR LA SEMANA (1.43, proxy 1.9) ══
+// Con la semana terminada y completa, el alumno baja el resumen en PDF y comienza la siguiente: el proxy
+// (cerrarSemana_) la copia a la pestaña "Historial" de su planilla de Nutri y recién ahí vacía el Track.
+// Historial: Semana · Día · Momento · Qué comió · macros · Con alcohol · Datos (JSON, en la 1ª fila de cada
+// semana); N1 = semana en curso. Mismas reglas que _histSemanas_/_semLeer_/_semSig_ de portal-proxy.gs.
+const NV_HIST_TITULOS=['Semana','Día','Momento','Qué comió','Kcal','Proteína','Carbohidratos','Grasas','Fibra','Con alcohol','Datos de esa semana','','Semana en curso'];
+const _nvSemTxt=s=>`Mes ${s.mes} · Semana ${s.sem}`;
+const _nvSemSig=s=>s.sem>=4?{mes:s.mes+1,sem:1}:{mes:s.mes,sem:s.sem+1};   // meses de 4 semanas
+function _nvSemLeer(v){ const m=_normTxt(v).match(/mes\s*(\d+)\D+semana\s*(\d+)/); return m?{mes:+m[1],sem:+m[2]}:null; }
+function _nvHistLeer(filas){
+  const res=[];
+  (filas||[]).slice(1).forEach(f=>{
+    if(String(f[10]||'').trim()) res.push({...(_nvSemLeer(f[0])||{mes:0,sem:0}), filas:[], datos:f[10]});
+    if(res.length && _nutriFecha(f[1])) res[res.length-1].filas.push(f.slice(0,10));
+  });
+  return res.filter(s=>s.filas.length).map(s=>{
+    const d=_nvSemanaGuardada(s), fs=d.dias.map(x=>x.fecha);
+    return {...s, desde:fs[0], hasta:fs[fs.length-1], kcal:Math.round(nutriResumen(d).prom.kcal)};
+  }).reverse();
+}
+// Semana del Historial → lo mismo que devuelve nutriParse (con los objetivos y las notas de ese momento)
+function _nvSemanaGuardada(s){
+  let datos=null; try{ datos=JSON.parse(s.datos); }catch(e){}
+  return nutriParse([['Fecha','Etapa','Comida','Kcal','Proteína','Carbohidratos','Grasas','Fibra','Alcohol']].concat(s.filas.map(f=>f.slice(1,10))), Array.isArray(datos)?datos:null, null);
+}
+function _nvCierreOk(){ const e=nutriVista&&nutriCache[nutriVista.alumnoId]; return !!(e&&e.cierre); }
+// Qué falta para cerrar: lo que carga el alumno y lo que revisa Luca
+function _nvEstadoCierre(d,hoy){
+  if(!d.dias.length) return {fuera:false,lista:false,faltan:[]};
+  const ult=_nutriNum(d.dias[d.dias.length-1].fecha), h=_nutriNum(hoy);
+  const faltan=d.dias.flatMap(x=>x.comidas.filter(c=>c.kcal==null).map(c=>({fecha:x.fecha, etapa:c.etapa, luca:!!c.comida})));
+  return {fuera:h>ult, lista:h>=ult&&!faltan.length, faltan};
+}
+const _nvClavePdf=d=>'mc_nutri_pdf_'+d.dias[0].fecha;
+function _nvPdfBajado(d){ if(nutriVista.pdfBajado===d.dias[0].fecha) return true; try{ return localStorage.getItem(_nvClavePdf(d))==='1'; }catch(e){ return false; } }
+const _nvLargo=f=>{ const d=_dmyFecha(f); return d?`${_NV_DIAS[d.getDay()].toLowerCase()} ${f.slice(0,5)}`:f; };
+function _nvTarjetaCierre(d){
+  const e=nutriCache[nutriVista.alumnoId], c=_nvEstadoCierre(d,_nvHoy()), g=nutriVista.guardando;
+  if(!c.lista){
+    if(!c.fuera) return '';
+    const n=c.faltan.length, orden=c.faltan.filter(x=>!x.luca).concat(c.faltan.filter(x=>x.luca));
+    return `<div class="nv-card nv-cs"><b>Para cerrar la semana falta${n===1?' 1 comida':`n ${n} comidas`}</b><div class="nv-cs-l">${orden.slice(0,6).map(x=>{
+      const t=`<span>${escaparHTML(_nvDiaTxt(x.fecha))} · ${escaparHTML(x.etapa)}</span>`;
+      return x.luca?`<div class="nv-cs-f l">${t}<em>La revisa Luca</em></div>`:`<button type="button" class="nv-cs-f" data-nv="ir-comida" data-k="${escaparHTML(x.fecha+'|'+x.etapa)}">${t}<em>Cargar ›</em></button>`;
+    }).join('')}${n>6?`<div class="nv-cs-f l"><span>y ${n-6} más</span></div>`:''}</div></div>`;
+  }
+  const p=e.proxima;
+  if(!_nvPdfBajado(d)) return `<div class="nv-card nv-cs ok"><b>¡Semana completa!</b><p>Ya están todas tus comidas. Descargá el resumen y después arrancás la próxima.</p><button type="button" class="nv-bt pri" data-nv="pdf"${g?' disabled':''}>${g?'Preparando…':'Descargar resumen (PDF)'}</button></div>`;
+  const sig=e.sem&&p&&p.mes?`<button type="button" class="nv-bt pri" data-nv="cierre-abrir"${g?' disabled':''}>Comenzar ${_nvSemTxt(p)}<small>${_nvLargo(p.desde)} al ${_nvLargo(p.hasta)}</small></button>`:'';
+  return `<div class="nv-card nv-cs ok"><b>Resumen descargado</b><p>Guardalo en tu celu. ${sig?'Ya podés arrancar la semana que sigue.':'Para arrancar la próxima falta que Luca le ponga el número a esta semana.'}</p>${sig}<button type="button" class="nv-sub" data-nv="pdf"${g?' disabled':''}>${g?'Un momento…':'Descargar de nuevo'}</button></div>`;
+}
+function _nvHojaCierre(e){
+  const g=nutriVista.guardando, dias=e.datos.dias; if(!dias.length) return '';
+  const rango=`${dias[0].fecha.slice(0,5)} al ${dias[dias.length-1].fecha.slice(0,5)}`;
+  if(nutriVista.hojaCierre==='numero') return `<div class="nv-velo" data-nv="cierre-cancelar"></div><div class="nv-hoja" role="dialog" aria-label="Número de semana">
+    <div class="nv-hd"><b>¿Qué semana es la del ${rango}?</b></div>
+    <div class="nv-num"><label>Mes<input type="text" inputmode="numeric" maxlength="3" data-nv-campo="num-mes" value="${e.sem?e.sem.mes:''}" autocomplete="off"></label><label>Semana<input type="text" inputmode="numeric" maxlength="1" data-nv-campo="num-sem" value="${e.sem?e.sem.sem:''}" autocomplete="off"></label></div>
+    <p class="nv-ayuda" style="margin:0">Después avanza sola: cada mes tiene 4 semanas.</p>
+    <button type="button" class="nv-bt pri" data-nv="num-ok"${g?' disabled':''}>${g?'Guardando…':'Guardar'}</button><button type="button" class="nv-bt sec" data-nv="cierre-cancelar">Cancelar</button></div>`;
+  const p=e.proxima; if(!p||!p.mes) return '';
+  return `<div class="nv-velo" data-nv="cierre-cancelar"></div><div class="nv-hoja" role="dialog" aria-label="Comenzar semana">
+    <div class="nv-hd"><b>¿Comenzar ${_nvSemTxt(p)}?</b></div>
+    <p class="nv-nota" style="margin:0">Va del <b>${_nvLargo(p.desde)}</b> al <b>${_nvLargo(p.hasta)}</b>, con las comidas vacías para cargar.</p>
+    <p class="nv-nota" style="margin:0">La semana del ${rango} queda guardada en <b>Mi semana → Semanas anteriores</b>. Ya no se puede modificar.</p>
+    <button type="button" class="nv-bt pri" data-nv="cierre-ok"${g?' disabled':''}>${g?'Un momento…':'Comenzar semana'}</button><button type="button" class="nv-bt sec" data-nv="cierre-cancelar"${g?' disabled':''}>Todavía no</button></div>`;
+}
+function _nvHistorialHTML(e,esPortal){
+  if(!e.cierre) return '';
+  const g=nutriVista.guardando?' disabled':'', dias=e.datos.dias;
+  const boton=d=>`<button type="button" class="nv-hb" data-nv="pdf" data-d="${escaparHTML(d)}"${g}>PDF</button>`;
+  const actual=esPortal||!dias.length?'':`<div class="nv-card"><div class="nv-eti">Semana en curso</div><div class="nv-hs"><div>${e.sem?_nvSemTxt(e.sem):'Sin número'}<small>${dias[0].fecha.slice(0,5)} al ${dias[dias.length-1].fecha.slice(0,5)}${_nvEstadoCierre(e.datos,_nvHoy()).lista?' · completa':''}</small></div><button type="button" class="nv-hb" data-nv="num-abrir"${g}>${e.sem?'Corregir n.º':'Poner n.º'}</button>${boton('')}</div></div>`;
+  return actual+(e.hist&&e.hist.length?`<div class="nv-card"><div class="nv-eti">Semanas anteriores</div>${e.hist.map(s=>`<div class="nv-hs"><div>${s.mes?_nvSemTxt(s):'Semana'}<small>${s.desde.slice(0,5)} al ${s.hasta.slice(0,5)} · ${_nvFmt(s.kcal)} kcal por día</small></div>${boton(s.desde)}</div>`).join('')}</div>`:'');
+}
+async function _nvCerrarSemana(){
+  if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
+  const v=nutriVista, e=nutriCache[v.alumnoId]; if(!e||e.estado!=='ok'||v.guardando) return;
+  v.guardando=true; nutriRender();
+  try{
+    const r=await fetch(PORTAL_API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'cerrarSemana',token:_portalToken,desde:e.datos.dias[0].fecha})});
+    const j=await r.json();
+    if(!j||!j.ok) throw new Error((j&&j.error)||'sin_ok');
+    toast('¡Listo! Semana nueva para cargar');
+    v.dia=''; v.abierta=null; v.tab='hoy';
+  }catch(err){
+    toast({incompleta:'Falta alguna comida: te muestro cómo quedó',cambio:'La semana cambió: te la muestro como quedó',sin_numero:'Falta que Luca le ponga el número a la semana',no_termino:'La semana todavía no terminó'}[err&&err.message]
+      ||(navigator.onLine===false?'Sin conexión: probá de nuevo cuando tengas señal':/^(copia|fechas|formato|pestana)$/.test((err&&err.message)||'')?'No se pudo cerrar la semana: no se borró nada. Avisale a Luca':'No se pudo confirmar. Fijate cómo quedó y probá de nuevo'));
+  }
+  // Siempre se relee: si se cortó la conexión, puede haberse cerrado igual
+  if(e.promesa) await e.promesa;
+  e.ts=0; const a=_nvAlumno(v.alumnoId); if(a) await nutriAsegurar(a,true);
+  v.hojaCierre=null; v.guardando=false; nutriRender();
+}
+// Luca: número de la semana en curso (N1 de la pestaña Historial; si no existe, se crea)
+async function _nvGuardarNumero(){
+  const v=nutriVista, e=nutriCache[v.alumnoId]; if(!e||e.estado!=='ok'||v.guardando||v.alumnoId===PORTAL_ID) return;
+  const val=k=>(document.querySelector(`#nutri-vista [data-nv-campo="num-${k}"]`)||{}).value||'', mes=val('mes').trim(), sem=val('sem').trim();
+  if(!/^\d{1,3}$/.test(mes)||+mes<1||!/^[1-5]$/.test(sem)){ toast('Revisá: mes desde 1 y semana de 1 a 5'); return; }
+  if(!accessToken||tokenExp<=Date.now()){ toast('La sesión venció: volvé a entrar'); return; }
+  v.guardando=true; nutriRender();
+  try{
+    const api=`https://sheets.googleapis.com/v4/spreadsheets/${e.spreadsheetId}`, h={Authorization:'Bearer '+accessToken,'Content-Type':'application/json'}, nuevo={mes:+mes,sem:+sem};
+    const data=[];
+    if(!e.histHoja){
+      const c=await fetchConRenovacion(`${api}:batchUpdate`,{method:'POST',headers:h,body:JSON.stringify({requests:[{addSheet:{properties:{title:'Historial'}}}]})});
+      if(!c.ok) throw new Error(c.status);
+      e.histHoja='Historial';
+      data.push({range:'Historial!A1:M1',values:[NV_HIST_TITULOS]});
+    }
+    data.push({range:`'${e.histHoja.replace(/'/g,"''")}'!M1:N1`,values:[['Semana en curso',_nvSemTxt(nuevo)]]});
+    const r=await fetchConRenovacion(`${api}/values:batchUpdate`,{method:'POST',headers:h,body:JSON.stringify({valueInputOption:'RAW',data})});
+    if(!r.ok) throw new Error(r.status);
+    e.sem=nuevo; v.hojaCierre=null; toast(`Guardado: ${_nvSemTxt(nuevo)} ✓`);
+  }catch(err){
+    toast(navigator.onLine===false?'Sin conexión: no se guardó':'No se pudo guardar. Vuelvo a leer la planilla');
+    e.ts=0; const a=_nvAlumno(v.alumnoId); if(a) nutriAsegurar(a,true);
+  }
+  v.guardando=false; nutriRender();
+}
+// ── Resumen en PDF: se dibuja en el celu (mismo diseño para todos) y baja como archivo ──
+async function _nvBajarPdf(desde){
+  const v=nutriVista, a=_nvAlumno(v.alumnoId), e=nutriCache[v.alumnoId]; if(!a||!e||e.estado!=='ok'||v.guardando) return;
+  v.guardando=true; nutriRender();
+  try{
+    let d=e.datos, sem=e.sem;
+    if(desde){
+      let s=e.hist.find(x=>x.desde===desde); if(!s) throw new Error('sin_semana');
+      if(!s.filas){
+        const r=await fetch(`${PORTAL_API_URL}?alumno=${encodeURIComponent(_portalToken)}&plan=nutriSemana&desde=${encodeURIComponent(desde)}`), j=await r.json();
+        if(!j||!j.filas) throw new Error((j&&j.error)||'red');
+        s.filas=j.filas; s.datos=j.datos;
+      }
+      d=_nvSemanaGuardada(s); sem=s.mes?s:null;
+    }
+    const blob=await _nvPdf(d,a.nombre,sem), corto=f=>f.slice(0,5).replace('/','-');
+    const nombre=`Nutricion - ${sem?`Mes ${sem.mes} Semana ${sem.sem}`:`${corto(d.dias[0].fecha)} al ${corto(d.dias[d.dias.length-1].fecha)}`}.pdf`;
+    if(await _nvEntregar(new File([blob],nombre,{type:'application/pdf'})) && !desde && v.alumnoId===PORTAL_ID){
+      v.pdfBajado=d.dias[0].fecha; try{ localStorage.setItem(_nvClavePdf(d),'1'); }catch(x){}
+    }
+  }catch(err){ console.warn('PDF:',err); toast(navigator.onLine===false?'Sin conexión: probá de nuevo cuando tengas señal':'No se pudo armar el resumen. Probá de nuevo'); }
+  v.guardando=false; nutriRender();
+}
+// iPhone: la hoja Compartir (Guardar en Archivos, WhatsApp…); el resto, descarga directa. false = lo canceló
+async function _nvEntregar(file){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios && navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file]}); return true; }catch(e){ if(e&&e.name==='AbortError') return false; }
+  }
+  const u=URL.createObjectURL(file), l=document.createElement('a');
+  l.href=u; l.download=file.name; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+  toast('Resumen descargado ✓');
+  return true;
+}
+async function _nvPdf(d,nombre,sem){
+  try{ await Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 12px Sora`))); }catch(e){}
+  const logo=await new Promise(ok=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>ok(null); i.src='icon-192.png'; });
+  let pags=_nvPdfPaginas(d,nombre,sem,logo), jpgs;
+  const aJpg=cv=>new Promise((ok,mal)=>cv.toBlob(b=>b?b.arrayBuffer().then(x=>ok(new Uint8Array(x)),mal):mal(new Error('toBlob')),'image/jpeg',0.9));
+  try{ jpgs=await Promise.all(pags.map(aJpg)); }
+  catch(e){ if(e.name!=='SecurityError') throw e; pags=_nvPdfPaginas(d,nombre,sem,null); jpgs=await Promise.all(pags.map(aJpg)); }   // abierto como archivo suelto: sin logo
+  // PDF mínimo: una imagen A4 por página
+  const partes=[], pos=[], bin=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255); let largo=0;
+  const add=x=>{ const u=typeof x==='string'?bin(x):x; partes.push(u); largo+=u.length; };
+  const obj=(n,...xs)=>{ pos[n]=largo; add(`${n} 0 obj\n`); xs.forEach(add); add('\nendobj\n'); };
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Count ${jpgs.length} /Kids [${jpgs.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`);
+  jpgs.forEach((j,i)=>{
+    const n=3+i*3, c='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    obj(n,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /I ${n+2} 0 R >> >> /Contents ${n+1} 0 R >>`);
+    obj(n+1,`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    obj(n+2,`<< /Type /XObject /Subtype /Image /Width ${pags[i].width} /Height ${pags[i].height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`,j,'\nendstream');
+  });
+  const xref=largo;
+  add(`xref\n0 ${pos.length}\n0000000000 65535 f \n${pos.slice(1).map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${pos.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(partes,{type:'application/pdf'});
+}
+// Dibuja las hojas (A4 a 794×1123, al doble de resolución). Los colores son fijos: siempre fondo blanco
+function _nvPdfPaginas(d,nombre,sem,logo){
+  const W=794, H=1123, M=53, R=W-M, FIN=H-62, C={t:'#14201A',s:'#4D5E55',v:'#2E7D4F',vo:'#1F5C3A',l:'#e0e6e1',f:'#EEF3EE'};
+  const r=nutriResumen(d), o=d.obj||{}, fi=d.ficha||{}, ult=d.dias[d.dias.length-1].fecha, pags=[]; let g, y;
+  const fu=(px,w=400,c=C.t)=>{ g.font=`${w} ${px}px Sora, system-ui, sans-serif`; g.fillStyle=c; };
+  const tx=(s,x,yy,al='left')=>{ g.textAlign=al; g.fillText(s,x,yy); };
+  const cortar=(s,ancho)=>{ const L=[]; let a='';
+    String(s).split(/\s+/).forEach(p=>{
+      while(g.measureText(p).width>ancho){ let n=p.length; while(n>1&&g.measureText(p.slice(0,n)).width>ancho) n--; if(a){ L.push(a); a=''; } L.push(p.slice(0,n)); p=p.slice(n); }
+      const t=a?a+' '+p:p; if(a&&g.measureText(t).width>ancho){ L.push(a); a=p; } else a=t; });
+    if(a||!L.length) L.push(a); return L; };
+  const caja=(x,yy,w,h,rad,c,borde)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x,yy,w,h,rad); else g.rect(x,yy,w,h); if(borde){ g.strokeStyle=c; g.lineWidth=1; g.stroke(); } else { g.fillStyle=c; g.fill(); } };
+  const linea=(yy,c=C.l,w=1)=>{ g.fillStyle=c; g.fillRect(M,yy,R-M,w); };
+  const hoja=titulo=>{
+    const cv=document.createElement('canvas'); cv.width=W*2; cv.height=H*2; g=cv.getContext('2d'); g.scale(2,2); g.fillStyle='#fff'; g.fillRect(0,0,W,H); pags.push(cv);
+    const conLogo=logo&&pags.length===1, x=conLogo?M+54:M;
+    if(conLogo){ g.save(); g.beginPath(); if(g.roundRect) g.roundRect(M,49,42,42,11); else g.rect(M,49,42,42); g.clip(); g.drawImage(logo,M,49,42,42); g.restore(); }
+    fu(19,700); tx(titulo,x,68); fu(10.5,400,C.s); tx(cortar(nombre,360)[0],x,85);
+    if(sem){ fu(12,700); tx(_nvSemTxt(sem),R,68,'right'); }
+    fu(10.5,sem?400:600,C.s); tx(`${d.dias[0].fecha} al ${ult}`,R,sem?84:76,'right');
+    linea(101,C.v,2); y=122;
+  };
+  const seg=(alto,t)=>{ if(y+alto>FIN) hoja(t); };
+  const sub=t=>{ fu(12.5,700,C.vo); tx(t,M,y+8); y+=18; };
+  hoja('Resumen de Nutrición');
+  // Promedios contra objetivo
+  sub('Promedio por día y objetivo');
+  const N=[['kcal','Kcal','','#9A6B1F'],['prot','Proteína',' g','#5E8397'],['carb','Carbohidratos',' g','#A07A2A'],['grasa','Grasas',' g','#86874A'],['fibra','Fibra',' g','#2E7D4F']];
+  const an=(R-M-32)/5;
+  N.forEach(([k,l,u,col],i)=>{ const x=M+i*(an+8), v=r.prom[k];
+    caja(x,y,an,90,10,'#d3dbd4',true); fu(9.5,400,C.s); tx(l,x+11,y+20); fu(19,700); tx(_nvFmt(v)+u,x+11,y+43);
+    if(o[k]){ caja(x+11,y+54,an-22,6,3,'#e6ebe6'); const p=Math.round(v/o[k]*100); if(p>0) caja(x+11,y+54,Math.max(6,(an-22)*Math.min(1,p/100)),6,3,col);
+      fu(9.5,700); tx(p+'%',x+11,y+76); const w=g.measureText(p+'% ').width; fu(9,400,C.s); tx(`de ${_nvFmt(o[k])}${u}`,x+11+w,y+76); } });
+  y+=112;
+  const pares=(xs,px,sepa)=>{ let x=M; xs.filter(Boolean).forEach(([a,b,c])=>{ fu(px,400,C.s); const wa=a?g.measureText(a+' ').width:0; fu(px,700); const wb=g.measureText(b+' ').width; fu(px,400,C.s); const wc=c?g.measureText(c).width:0;
+      if(x>M&&x+wa+wb+wc>R){ x=M; y+=px*1.6; } if(a) tx(a,x,y); fu(px,700); tx(b,x+wa,y); fu(px,400,C.s); if(c) tx(c,x+wa+wb,y); x+=wa+wb+wc+sepa; }); };
+  const kg=v=>/^[\d.,]+$/.test(v)?v+' kg':v;
+  pares([['',`${r.dias.filter(t=>t.completo).length} de ${d.dias.length}`,'días completos'],['',String(r.alcohol),r.alcohol===1?'comida con alcohol':'comidas con alcohol'],fi.peso&&['Peso actual',kg(fi.peso)],fi.deseado&&['Peso deseado',kg(fi.deseado)]],10.5,18);
+  y+=30;
+  // Total de cada día
+  sub('Total de cada día');
+  const cx=[308,412,560,652,R-6];
+  fu(9,600,C.s); tx('Día',M+6,y+8); N.forEach(([k,l,u],i)=>tx(l+(u?' (g)':''),cx[i],y+8,'right')); y+=16;
+  const renglon=(t,vs,fuerte)=>{ if(fuerte){ g.fillStyle=C.f; g.fillRect(M,y,R-M,27); } linea(y); fu(10.5,fuerte?700:400); tx(t,M+6,y+17.5); vs.forEach((v,i)=>tx(v,cx[i],y+17.5,'right')); y+=27; };
+  r.dias.forEach(t=>renglon(_nvDiaTxt(t.fecha)+(t.completo?'':' · incompleto'),N.map(([k])=>_nvFmt(t[k]))));
+  renglon('Suma de la semana',N.map(([k])=>_nvFmt(r.dias.reduce((s,t)=>s+t[k],0))),true);
+  renglon('Promedio por día',N.map(([k])=>_nvFmt(r.prom[k])),true);
+  y+=24;
+  // Notas: "• …" con viñeta, "…:" como título
+  if(d.notas){
+    seg(50,'Resumen de Nutrición'); sub('Notas de Luca');
+    d.notas.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{
+      const vi=/^[•\-*]\s*/.test(s), ti=!vi&&/:$/.test(s), t=s.replace(/^[•\-*]\s*/,''); fu(10,ti?700:400);
+      cortar(t,R-M-(vi?14:0)).forEach((l,i)=>{ if(y+14>FIN) hoja('Resumen de Nutrición'); fu(10,ti?700:400); if(vi&&!i) tx('•',M+3,y+8); tx(l,M+(vi?14:0),y+8); y+=14.5; }); y+=2.5; });
+    y+=10;
+  }
+  const kc=v=>{ const n=_nutriValor(v); return n!=null?_nvFmt(n)+' kcal':v; };
+  const chi=[fi.tmb&&['Metabolismo basal',kc(fi.tmb)],fi.gasto&&['Gasto total estimado',kc(fi.gasto)],fi.deficit&&['Déficit',kc(fi.deficit)],fi.edad&&['Edad',fi.edad],fi.altura&&['Altura',/^\d+$/.test(fi.altura)?fi.altura+' cm':fi.altura],fi.sexo&&['Sexo',fi.sexo],fi.grasa&&['Grasa corporal',fi.grasa],fi.actividad&&['Actividad',fi.actividad]].filter(Boolean);
+  if(chi.length){ seg(44,'Resumen de Nutrición'); linea(y); y+=17; pares(chi,8.5,16); }
+  // Comidas
+  const T='Comidas de la semana', ex=[561,602,645,697,R-6];
+  const cab=()=>{ hoja(T); y=113; fu(8.5,600,C.s); tx('Comida',M+72,y+8); ['Kcal','Prot.','Carb.','Grasas','Fibra'].forEach((l,i)=>tx(l,ex[i],y+8,'right')); y+=16; };
+  cab();
+  const num=v=>v==null?'—':String(Math.round(v*10)/10).replace('.',',').replace(/^(\d)(\d{3})(,|$)/,'$1.$2$3');
+  d.dias.forEach((x,di)=>{
+    if(y+48>FIN) cab();
+    g.fillStyle=C.f; g.fillRect(M,y,R-M,23); fu(9.4,700); tx(_nvDiaTxt(x.fecha),M+6,y+15); N.forEach(([k],i)=>tx(_nvFmt(r.dias[di][k]),ex[i],y+15,'right')); y+=23;
+    x.comidas.forEach((c,ci)=>{
+      fu(9.4); const L=cortar(_nvSinEstrella(c.comida)||'—',400-(c.alcohol?64:0)), al=9+L.length*13;
+      if(y+al>FIN) cab();
+      if(ci) linea(y);
+      const col=c.comida&&c.kcal!==0?C.t:'#6c7871';
+      fu(9.4,400,C.s); tx(c.etapa,M+6,y+14.5); fu(9.4,400,col); L.forEach((l,i)=>tx(l,M+72,y+14.5+i*13));
+      if(c.alcohol){ const xa=M+72+g.measureText(L[L.length-1]).width+7, ya=y+(L.length-1)*13; caja(xa,ya+4.5,60,14,7,'#f6eedd'); fu(8,700,'#8a560f'); tx('con alcohol',xa+30,ya+14.5,'center'); fu(9.4,400,col); }
+      N.forEach(([k],i)=>tx(num(c[k]),ex[i],y+14.5,'right')); y+=al;
+    });
+  });
+  pags.forEach((cv,i)=>{ g=cv.getContext('2d'); fu(8.5,400,'#627166'); tx('Mente Consciente',M,H-34); tx(`${i+1} de ${pags.length}`,R,H-34,'right'); });
+  return pags;
+}
+
 // ── Acciones ──
 function _nvComidaDe(clave){
   const e=nutriCache[nutriVista.alumnoId]; if(!e||e.estado!=='ok') return null;
@@ -10600,27 +10884,28 @@ function _nvComidaDe(clave){
   const c=dia&&dia.comidas.find(x=>x.etapa===etapa);
   return c?{e,fecha,c}:null;
 }
-async function _nvGuardarComida(clave){
+async function _nvGuardarComida(clave,noComi){
   if(_vistaSoloMirar()) return;   // vista de alumno (1.39)
   const x=_nvComidaDe(clave); if(!x||nutriVista.guardando) return;
   const cont=document.getElementById('nutri-vista');
   const texto=(cont.querySelector('[data-nv-campo="txt"]')||{}).value||'', alc=!!(cont.querySelector('[data-nv-campo="alc"]')||{}).checked;
   const limpio=texto.replace(/\s+/g,' ').trim().slice(0,300);
-  const sel=_nvFavSoportado()?(nutriVista.sel||[]).slice():[], teniaEstrella=_nvEstrella(x.c);
-  if(!limpio && !sel.length && !x.c.comida){ toast('Escribí qué comiste o elegí una favorita'); return; }
+  const sel=_nvFavSoportado()?(nutriVista.sel||[]).slice():[], teniaEstrella=_nvEstrella(x.c)||_nvNoComio(x.c);
+  if(!noComi && !limpio && !sel.length && !x.c.comida){ toast('Escribí qué comiste o elegí una favorita'); return; }
   nutriVista.guardando=true; nutriRender();
   try{
     const cuerpo={accion:'comida',token:_portalToken,fecha:x.fecha,etapa:x.c.etapa,texto:limpio,alcohol:alc};
-    if(sel.length) cuerpo.favoritas=sel;
+    if(noComi){ cuerpo.noComi=true; cuerpo.texto=''; cuerpo.alcohol=false; }
+    else if(sel.length) cuerpo.favoritas=sel;
     const r=await fetch(PORTAL_API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(cuerpo)});
     const j=await r.json();
     if(!j||!j.ok) throw new Error((j&&j.error)||'sin_ok');
     // Lo que quedó escrito lo dice el proxy (con favoritas arma "⭐ …" y suma los macros él)
-    x.c.comida=j.comida!=null?j.comida:limpio; x.c.alcohol=alc;
+    x.c.comida=j.comida!=null?j.comida:limpio; x.c.alcohol=noComi?false:alc;
     if(j.macros) NUTRI_MACROS.forEach(([k])=>{ x.c[k]=j.macros[k]!=null?j.macros[k]:null; });
     else if(teniaEstrella) NUTRI_MACROS.forEach(([k])=>{ x.c[k]=null; });
     nutriVista.abierta=null; nutriVista.sel=[]; nutriVista.extra='';
-    toast(j.macros?'⭐ ¡Listo! Quedó completa':x.c.comida?'¡Listo! Le llegó a Luca':'Comida borrada');
+    toast(noComi?'¡Listo! Queda en cero':j.macros?'⭐ ¡Listo! Quedó completa':x.c.comida?'¡Listo! Le llegó a Luca':'Comida borrada');
   }catch(err){
     const m={favoritas:'Una de tus favoritas ya no está: elegila de nuevo',revisada:'Luca ya la revisó: no se puede cambiar',futuro:'Ese día todavía no llegó',sin_fila:'Luca cambió la planilla: cerrá y volvé a abrir',pestana:'Tu planilla de Nutri tiene un problema: avisale a Luca',formato:'Tu planilla de Nutri tiene un problema: avisale a Luca'}[err&&err.message];
     toast(m||(navigator.onLine===false?'Sin conexión: probá de nuevo cuando tengas señal':'No se pudo guardar. Probá de nuevo en un momento'));
@@ -10805,7 +11090,7 @@ async function _nvGuardarMacros(fila){
     if(k==='abrir'){
       nutriVista.abierta=nutriVista.abierta===b.dataset.k?null:b.dataset.k; nutriVista.limpio=true; nutriVista.otras=false;
       const x=nutriVista.abierta&&_nvComidaDe(nutriVista.abierta);
-      const p=x?_nvLeerEstrella(x.c,x.e.datos.favs):{sel:[],extra:''};
+      const p=x&&!_nvNoComio(x.c)?_nvLeerEstrella(x.c,x.e.datos.favs):{sel:[],extra:''};
       nutriVista.sel=p.sel; nutriVista.extra=p.extra;
       nutriRender(); const t=cont().querySelector('[data-nv-campo="txt"]'); if(t&&!p.sel.length) t.focus(); return;
     }
@@ -10823,6 +11108,14 @@ async function _nvGuardarMacros(fila){
       nutriRender(); return;
     }
     if(k==='guardar-comida') return _nvGuardarComida(b.dataset.k);
+    if(k==='no-comi') return _nvGuardarComida(b.dataset.k,true);
+    if(k==='ir-comida'){ nutriVista.dia=b.dataset.k.split('|')[0]; nutriVista.abierta=b.dataset.k; nutriVista.sel=[]; nutriVista.extra=''; nutriVista.limpio=true; nutriRender(); cont().querySelector('.nv-com.abierta')?.scrollIntoView({block:'center'}); return; }
+    if(k==='pdf') return _nvBajarPdf(b.dataset.d||'');
+    if(k==='cierre-abrir'){ nutriVista.hojaCierre='comenzar'; nutriRender(); return; }
+    if(k==='num-abrir'){ nutriVista.hojaCierre='numero'; nutriRender(); return; }
+    if(k==='cierre-cancelar'){ if(!nutriVista.guardando){ nutriVista.hojaCierre=null; nutriRender(); } return; }
+    if(k==='cierre-ok') return _nvCerrarSemana();
+    if(k==='num-ok') return _nvGuardarNumero();
     if(k==='foto'){ nutriVista.fotoElegir=b.dataset.k; nutriRender(); return; }
     // El input se abre en este mismo toque (si no, el celular lo bloquea); el texto escrito sigue en el campo
     if(k==='foto-camara'||k==='foto-galeria') return _nvFoto(nutriVista.fotoElegir,k==='foto-galeria');

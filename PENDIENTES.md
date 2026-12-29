@@ -69,14 +69,13 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 - [ ] **Resistencia** (cronómetro con récord personal y últimos 3 registros) — mockup: `mockup_resistencia_real.html` (**no está en el repo**: pedírselo a Luca si se retoma) — estado: mockup construido, todavía no integrado al `index.html`
 - [ ] **Bienestar** (Movimiento, Alimentación, Descanso, Estrés) — mockup: `mockup_bienestar.html` (**no está en el repo**) — estado: mockup construido, todavía no integrado al `index.html`
-- [ ] **Nutrición: cerrar la semana desde el portal** (pedido de Luca, 29/12; reemplaza a "Terminé el mes" y a "Empezar semana nueva"). Con la semana completa el alumno descarga el resumen en PDF y comienza la siguiente. Maqueta lista, **esperando el OK de Luca**; decisiones y puntos a confirmar en `herramientas/maquetas/nutri-cerrar-semana/README.md`. Necesita proxy nuevo.
-- [ ] **Nutrición: "Terminé el mes" → resumen en PDF** (pedido de Luca, 16/12). Hoy Luca arma a mano en Drive un PDF con las pestañas Track y Datos y se lo manda al alumno de Nutrición por WhatsApp. Idea: un botón al terminar el mes que **solo se habilita cuando el mes terminó y está todo cargado** (todas las comidas con sus macros revisados por Luca). Arma un resumen para imprimir o guardar como PDF: el mes, cada semana y las comidas de cada día, con los objetivos de Datos. Pensado para que **el alumno lo baje él mismo desde el portal** y Luca se ahorre ese paso (¿también desde la app de Luca?). A definir con maqueta: qué cuenta como "todo cargado" (días sin comidas, alcohol), el formato del resumen y si sale con "Imprimir → Guardar como PDF" del celu o como archivo. Relacionado con el botón "Empezar semana nueva" de Decisiones pendientes (bajar el PDF antes de borrar).
+- [ ] **Nutrición: cerrar la semana** (App 1.43 + Proxy 1.9, 29/12): **falta que Luca publique el proxy 1.9** y le ponga el número a la semana en curso (Mes 8 · Semana 4) desde la app. Primera prueba real: el cierre de la semana del 22 al 28/12 (no borrarla a mano). Confirmar: PDF en el celu del alumno, fechas nuevas en el Track y copia en Historial. Más adelante: resumen mensual con las 4 semanas guardadas; empezar la nueva antes de terminar de revisar la anterior (Luca: "por ahora no").
 
 ---
 
 ## Decisiones pendientes
 
-- **Nutrición: probar con el alumno de Nutrición** (proxy 1.5 publicado): cargar comidas, camarita (✓ confirmada por Luca 08/12 con la v1.15), ⭐ favoritas, Mi semana. Después decidir si suma un botón "Empezar semana nueva" (bajar el PDF antes; correr fechas y borrar comidas/macros con confirmación). Nota: las comidas ⭐ completas que Luca no abre quedan editables por el alumno hasta que se borra la semana.
+- **Nutrición: probar con el alumno de Nutrición** (proxy 1.5 publicado): cargar comidas, camarita (✓ confirmada por Luca 08/12 con la v1.15), ⭐ favoritas, Mi semana. Nota: las comidas ⭐ completas que Luca no abre quedan editables por el alumno hasta que se borra la semana.
 
 - **"Terminé el día" en el portal: probar con los online** (desde 26/11) y después decidir si se suma a los presenciales.
 - **Descansos personalizados** (hoy 1:30 fijo en la Fuerza): Luca quiere ir pensando una forma; nada definido.

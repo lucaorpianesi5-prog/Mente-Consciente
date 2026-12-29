@@ -1,6 +1,6 @@
 # Maqueta: Nutrición, cerrar la semana (29/12)
 
-**No implementado**: espera el OK de Luca. Datos inventados. `node maqueta.js` (pantallas y láminas) · `node pdf.js` (resumen A4).
+**Aplicada en la App 1.43 + Proxy 1.9** (Luca la aprobó el 29/12). Datos inventados. `node maqueta.js` (pantallas y láminas) · `node pdf.js` (resumen A4).
 
 Decisiones de Luca (29/12):
 - Con toda la semana cargada y revisada, el alumno descarga el resumen (PDF) y ahí aparece "Comenzar Mes N · Semana N" con las fechas; al confirmar se limpia el Track y se corren las fechas.
