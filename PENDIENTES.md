@@ -5,7 +5,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 ---
 
 ## Estado al 18/12 (fin de la sesión de la Agenda, 16–18/12) — empezar por acá
-- Publicado: **App 1.42**. **Proxy 1.8** pasado a Luca el 18/12: confirmar en Mi perfil (pie) que diga Proxy 1.8; si dice 1.7 o 1.6, falta que lo publique (desde la compu). Sin 1.8 el alumno ve solo esta semana y la regla de 24 h; sin 1.7, la Agenda del portal no permite pedir cambios.
+- Publicado: **App 1.42 · Proxy 1.8** (Luca confirmó que publicó el proxy 1.8).
 - Hecho en esta sesión (detalle en HISTORIAL): 1.40 historial de Seguimiento · 1.41 portal con 4 pestañas (Inicio · Agenda · Registro "Pronto" · Perfil) y cambio de turno de una semana (pedido del alumno, Para atender con plazo, Avisarle por WhatsApp, Seguimiento, Mover solo esta semana / Deshacer, Horarios de trabajo) · 1.42 tres semanas deslizando, 12 h, hoja de cambio por día y hora.
 - Para que Luca pruebe con sus alumnos reales: un pedido de cambio de punta a punta (portal → Para atender → Calendar) y cargar sus franjas reales y su teléfono en Mi perfil (Gestión → Horarios de trabajo; el teléfono lo usa el botón "Escribirle" del portal).
 - Próximos pasos charlados: pestaña **Registro** del portal (molestias, cómo se siente, estrés: a diseñar con maqueta) y seguir puliendo **Perfil** del portal; flechas de semana en la Agenda de Luca; feriados/días cerrados (ver ítem Agenda más abajo).
@@ -85,7 +85,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 - **Reinicio de los tildes de Fuerza entre ciclos** — hoy el ciclo se reconoce por el "Mes N" de la planilla + qué planilla es: si Luca renueva el plan duplicando la planilla y cambiando "Mes N", o usando una planilla nueva, los tildes arrancan de cero solos. Caso que NO cubre: reutilizar la MISMA planilla sin cambiar el "Mes N" (los tildes del ciclo anterior seguirían visibles). Si eso pasa en la práctica, sumar un botón "Empezar ciclo nuevo" en la Fuerza o reconocer el ciclo por la fecha.
 
-- **Agenda (hecho en la 1.41 y 1.42, ver HISTORIAL; proxy 1.8 pasado a Luca el 18/12 para publicar)** — lo que quedó abierto:
+- **Agenda (hecho en la 1.41 y 1.42, ver HISTORIAL; proxy 1.8 publicado)** — lo que quedó abierto:
   - Desde la 1.42 el alumno pide cambios hasta dos semanas adelante, pero la Agenda de Luca muestra solo la semana actual: un cambio aceptado de las próximas lo ve en Para atender, Seguimiento y Calendar, y en su Agenda recién cuando llega esa semana. Si molesta, sumar flechas de semana en su Agenda.
   - La Agenda de Luca muestra solo **lunes a viernes**: si carga franjas el sábado, el alumno las ve pero Luca no. El domingo muestra la semana que terminó (la del portal ya es la nueva).
   - Cupos distintos para franjas puntuales (hoy un solo cupo, `cupoTurno`, 4).
