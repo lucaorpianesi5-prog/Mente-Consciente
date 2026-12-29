@@ -12,7 +12,7 @@ const LINK = `https://docs.google.com/spreadsheets/d/${ID}/edit#gid=1`;
 const serie = f => { const p = f.split('/'); return Date.UTC(p[2], p[1] - 1, p[0]) / 864e5 + 25569; };
 const deSerie = n => { const d = new Date((n - 25569) * 864e5); return `${d.getUTCDate()}/${d.getUTCMonth() + 1}/${d.getUTCFullYear()}`; };
 // Libros en memoria. Celda: valor, { n: serie } (fecha) o { mas: fila } (fórmula: fecha de esa fila + 7 comidas… +1 día)
-let LIBROS, escrituras = 0, fallarEn = 0;
+let LIBROS, escrituras = 0, fallarEn = 0, rechazaNumero = false;
 function armar({ formula = true, track, historial } = {}) {
   const T = (track || D.track()).map(f => f.slice());
   T.forEach((f, i) => { if (i && f[0]) f[0] = formula && i > 1 ? { mas: i - 4 } : { n: serie(f[0]) }; });
@@ -35,10 +35,12 @@ function hoja(lib, nombre) {
     getFormula() { const v = this.getValues()[0][0]; return v && v.mas != null ? '=A+1' : ''; },
     setValues(v) {
       assert.equal(v.length, nr); v.forEach(f => assert.equal(f.length, nc));
+      if (rechazaNumero && nombre === 'Track' && c === 1 && typeof v[0][0] === 'number') throw new Error('columna con tipo');
       if (fallarEn && ++escrituras === fallarEn) throw new Error('corte simulado');
-      v.forEach((f, i) => { const R = H()[r - 1 + i] = H()[r - 1 + i] || []; f.forEach((x, j) => R[c - 1 + j] = nombre === 'Track' && c === 1 && typeof x === 'number' ? { n: x } : x); }); return this;
+      v.forEach((f, i) => { const R = H()[r - 1 + i] = H()[r - 1 + i] || []; f.forEach((x, j) => R[c - 1 + j] = nombre === 'Track' && c === 1 && typeof x === 'number' ? { n: x } : x && x.getTime ? { n: Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5 + 25569 } : x); }); return this;
     },
-    setValue(x) { return this.setValues([[x]]); }, setNumberFormat() { return this; }, setFontWeight() { return this; },
+    setValue(x) { return this.setValues([[x]]); }, // Track es una "tabla" de Sheets con la columna Fecha de tipo fecha: Google no deja cambiarle el formato (falla del 29/12)
+    setNumberFormat() { if (nombre === 'Track' && c === 1) throw new Error('No se puede cambiar el formato de una columna con tipo'); return this; }, setFontWeight() { return this; },
     clearContent() { return this.setValues([...Array(nr)].map(() => Array(nc).fill(''))); },
   });
   const h = { getName: () => nombre, isSheetHidden: () => false, getSheetId: () => nombre === 'Track' ? 1 : 2, getRange: rng, getMaxRows: () => 1000, insertRowsAfter() {},
@@ -58,6 +60,11 @@ const cerrar = () => post({ accion: 'cerrarSemana', desde: '22/12/2026' });
 const NUM = s => [Array(12).fill('').concat(['Semana en curso', s])];
 const comidas = () => filas(ID, 'Track').slice(1), fechas = () => comidas().filter(f => f[0]).map(f => f[0]);
 let n = 0; const ok = t => { n++; console.log('✓', t); };
+
+// Como quedó la planilla real el 29/12: copiada, vaciada, con número nuevo y las fechas viejas
+function aMedias() {
+  armar({ historial: NUM('Mes 8 · Semana 4') }); cerrar(); LIBROS[ID].Track[1][0] = { n: serie('22/12/2026') }; Object.keys(cache).forEach(k => delete cache[k]);
+}
 
 function reglas() {
   for (const formula of [true, false]) {
@@ -83,8 +90,13 @@ function reglas() {
   ok('no cierra sin número, incompleta, antes de terminar o con otro token; saltea semanas enteras');
   // Corte en cualquier escritura: al repetir queda igual que sin corte, sin duplicar ni perder
   armar({ historial: NUM('Mes 8 · Semana 4') }); fallarEn = 999; cerrar(); const total = escrituras, bien = [filas(ID, 'Track'), filas(ID, 'Historial')];
-  for (let k = 1; k <= total; k++) { armar({ historial: NUM('Mes 8 · Semana 4') }); fallarEn = k; assert.equal(cerrar().ok, false); fallarEn = 0; assert.equal(cerrar().ok, true, 'corte ' + k); assert.deepEqual([filas(ID, 'Track'), filas(ID, 'Historial')], bien, 'corte ' + k); }
+  for (let k = 1; k <= total; k++) { armar({ historial: NUM('Mes 8 · Semana 4') }); fallarEn = k; const r1 = cerrar(); assert(!r1.ok || k > total - 1, 'corte ' + k); fallarEn = 0; assert.equal(cerrar().ok, true, 'corte ' + k); assert.deepEqual([filas(ID, 'Track'), filas(ID, 'Historial')], bien, 'corte ' + k); }
   ok(`corte simulado en cada una de las ${total} escrituras: al repetir queda bien`);
+  armar({ historial: NUM('Mes 8 · Semana 4') }); rechazaNumero = true; assert.equal(cerrar().ok, true); assert.equal(fechas()[0], '29/12/2026'); rechazaNumero = false;
+  aMedias(); LIBROS[ID].Track[1][2] = 'Café con tostadas';
+  const g = get({ plan: 'nutri' }); assert.deepEqual([g.proxima.mes, g.proxima.sem, g.proxima.desde], [9, 1, '29/12/2026']);
+  assert.equal(cerrar().ok, true); assert.equal(fechas()[0], '29/12/2026'); assert.equal(comidas()[0][2], 'Café con tostadas'); assert.equal(filas(ID, 'Historial').length, 29);
+  ok('semana a medio cerrar (falla del 29/12): se termina, sin borrar lo que se cargó después');
   armar({ historial: NUM('Mes 8 · Semana 4'), track: D.track((d, e, m) => d === 5 && e === 3 ? null : m) });
   const c = { accion: 'comida', fecha: '27/12/2026', etapa: 'Cena' };
   assert.equal(post({ ...c, noComi: true, alcohol: true }).comida, 'No comí'); assert.deepEqual(comidas()[23].slice(2), ['No comí', '0', '0', '0', '0', '0', 'FALSE']);
@@ -122,6 +134,12 @@ function reglas() {
   await t(p, '[data-k="semana"]'); await p.evaluate(() => { document.querySelector('#nutri-vista .nv-body').scrollTop = 1e5; }); await foto(p, '7-anteriores');
   [dl] = await Promise.all([p.waitForEvent('download'), t(p, '[data-d="22/12/2026"]')]); await dl.saveAs(OUT + 'resumen-historial.pdf'); assert.equal(dl.suggestedFilename(), 'Nutricion - Mes 8 Semana 4.pdf');
   ok('portal: falta → No comí → PDF → comenzar → semana nueva → bajar una anterior');
+  // A medio cerrar: el alumno la termina desde un botón
+  const hechas = [filas(ID, 'Track'), filas(ID, 'Historial')].map(f => f.map(r => r.slice())); aMedias();
+  await p.evaluate(() => { cerrarNutri(); delete nutriCache[PORTAL_ID]; }); await p.waitForTimeout(300); await p.evaluate(() => abrirNutri(PORTAL_ID));
+  await p.waitForSelector('.nv-cs [data-nv="cierre-ok"]'); await foto(p, '12-a-medias'); await t(p, '[data-nv="cierre-ok"]');
+  await p.waitForFunction(() => /Mes 9 · Semana 1 · 29\/12 al 04\/01/.test(document.querySelector('#nutri-vista .pv-meta').textContent)); assert(hechas[0].length);
+  ok('portal: botón para terminar de abrir la semana');
   await p.close();
   // Luca: pone el número (la pestaña Historial no existe todavía)
   const luca = async (tabs, ancho = 390) => { const q = await nueva(); await q.setViewportSize({ width: ancho, height: 844 }); const esc = await A.simularSheets(q, { planillas: { [ID]: tabs } });

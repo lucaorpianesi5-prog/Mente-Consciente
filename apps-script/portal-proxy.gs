@@ -56,11 +56,14 @@
 //      verifica la copia y recién ahí vacía el Track y corre las fechas. plan=nutri devuelve también semana,
 //      proxima, historial y cierre:true; plan=nutriSemana&desde=dd/mm/aaaa, una semana guardada. La acción
 //      "comida" acepta noComi:true ("No comí", todo en 0; el alumno la puede corregir).
+//  15. [29/12, v1.10] Cerrar la semana: las fechas se escriben sin tocar el formato (si Track es una "tabla" de
+//      Sheets, la columna Fecha tiene tipo y Google rechaza el cambio: quedaban las fechas viejas). Una semana que
+//      quedó a medio cerrar se termina repitiendo la acción, sin borrar lo que el alumno cargó después.
 // ═══════════════════════════════════════════════════════════════════════
 
 // Versión del proxy: el portal la muestra al pie ("Proxy 1.0 · 25/11/2026") para saber si ya se publicó.
 // SUBIRLA CADA VEZ QUE SE CAMBIA ESTE ARCHIVO.
-const VERSION_PROXY = '1.9 · 29/12/2026';
+const VERSION_PROXY = '1.10 · 29/12/2026';
 
 const SHEET_ID_PORTAL = '1mHE-llV4vVZqwS-_mKjOmse_sOGJJaeO81jT6wOsUSY';
 
@@ -686,8 +689,9 @@ function nutriPortal_(token) {
     const n = _nutriHojas_(fila);
     if (n.error) return _jsonOut({ error: n.error });
     const semanas = _histSemanas_(n.hist), dias = _nutriDias_(n.track), sem = _histActual_(n.hist);
+    const aMedias = dias.length ? semanas.find(s => s.desde === dias[0].fecha) : null;   // ya copiada, con las fechas sin correr
     const extra = {
-      cierre: true, semana: sem, proxima: dias.length ? _semProxima_(dias, sem) : null,
+      cierre: true, semana: sem, proxima: dias.length ? _semProxima_(dias, aMedias || sem) : null,
       historial: semanas.map(s => ({ mes: s.mes, sem: s.sem, desde: s.desde, hasta: s.hasta, kcal: s.kcal })).reverse()
     };
     const res = { ...extra, track: { hoja: n.track.hoja.getName(), filas: n.track.filas }, datos: n.datos, favoritas: _favFilas_(n.favs), hoy: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy') };
@@ -932,23 +936,34 @@ function cerrarSemana_(cuerpo) {
     const prox = _semProxima_(dias, sem);
     h.getRange(1, 13, 1, 2).setNumberFormat('@').setValues([['Semana en curso', _semTxt_(prox)]]);
     // Vaciar (sin borrar filas: las fórmulas de Datos apuntan a estas celdas)
+    // Si se está terminando una que quedó a medias, no se tocan las comidas que ya no son las guardadas
+    const vaciar = !guardada ? filas : filas.filter((i, j) => {
+      const txt = String(t.filas[i][c.comida] || '').trim();
+      return !txt || txt === String((guardada.filas[j] || [])[3] || '').trim();
+    });
     const poner = (col, v) => {
-      if (col == null) return;
-      const seguidas = filas[filas.length - 1] - filas[0] === filas.length - 1;
-      if (seguidas) t.hoja.getRange(filas[0] + 1, col + 1, filas.length, 1).setValues(filas.map(() => [v]));
-      else filas.forEach(i => t.hoja.getRange(i + 1, col + 1).setValue(v));
+      if (col == null || !vaciar.length) return;
+      const seguidas = vaciar[vaciar.length - 1] - vaciar[0] === vaciar.length - 1;
+      if (seguidas) t.hoja.getRange(vaciar[0] + 1, col + 1, vaciar.length, 1).setValues(vaciar.map(() => [v]));
+      else vaciar.forEach(i => t.hoja.getRange(i + 1, col + 1).setValue(v));
     };
     poner(c.comida, '');
     NUTRI_MAC_.forEach(k => poner(c[k], ''));
     poner(c.alcohol, false);
     // Fechas: la primera se escribe; las que son fórmula (anterior + 1) se corren solas; después se verifica cada una
     const corr = _fSerie_(prox.desde) - _fSerie_(desde);
-    const escribir = (i, f) => t.hoja.getRange(i + 1, c.fecha + 1).setNumberFormat('dd/mm/yyyy').setValue(_fSerie_(f));
+    const quedo = (i, f) => { SpreadsheetApp.flush(); return _nutriFecha_(t.hoja.getRange(i + 1, c.fecha + 1).getDisplayValues()[0][0]) === f; };
+    // Sin cambiar el formato de la celda (ver nota 15). Si no queda bien como número, se prueba como fecha y como texto
+    const escribir = (i, f) => {
+      const p = f.split('/');
+      return [_fSerie_(f), new Date(+p[2], +p[1] - 1, +p[0], 12), f].some(v => {
+        try { t.hoja.getRange(i + 1, c.fecha + 1).setValue(v); return quedo(i, f); } catch (err) { Logger.log('Fecha: ' + err); return false; }
+      });
+    };
     const fechas = [];
     dias.forEach(d => d.conFecha.forEach(i => fechas.push([i, _fDeSerie_(_fSerie_(d.fecha) + corr)])));
     fechas.forEach((x, j) => { if (!j || !t.hoja.getRange(x[0] + 1, c.fecha + 1).getFormula()) escribir(x[0], x[1]); });
-    SpreadsheetApp.flush();
-    fechas.forEach(x => { if (_nutriFecha_(t.hoja.getRange(x[0] + 1, c.fecha + 1).getDisplayValues()[0][0]) !== x[1]) escribir(x[0], x[1]); });
+    if (!fechas.every(x => quedo(x[0], x[1]) || escribir(x[0], x[1]))) return { ok: false, error: 'fechas_nuevas' };
     return { ok: true, proxima: prox };
   });
 }

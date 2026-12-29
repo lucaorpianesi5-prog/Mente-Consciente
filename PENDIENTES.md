@@ -69,7 +69,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 - [ ] **Resistencia** (cronómetro con récord personal y últimos 3 registros) — mockup: `mockup_resistencia_real.html` (**no está en el repo**: pedírselo a Luca si se retoma) — estado: mockup construido, todavía no integrado al `index.html`
 - [ ] **Bienestar** (Movimiento, Alimentación, Descanso, Estrés) — mockup: `mockup_bienestar.html` (**no está en el repo**) — estado: mockup construido, todavía no integrado al `index.html`
-- [ ] **Nutrición: cerrar la semana** (App 1.43 + Proxy 1.9, 29/12): **falta que Luca publique el proxy 1.9** y le ponga el número a la semana en curso (Mes 8 · Semana 4) desde la app. Primera prueba real: el cierre de la semana del 22 al 28/12 (no borrarla a mano). Confirmar: PDF en el celu del alumno, fechas nuevas en el Track y copia en Historial. Más adelante: resumen mensual con las 4 semanas guardadas; empezar la nueva antes de terminar de revisar la anterior (Luca: "por ahora no").
+- [ ] **Nutrición: cerrar la semana** (App 1.44 + Proxy 1.10): **falta que Luca publique el proxy 1.10 antes del cierre del lunes 04/01**. Primer cierre real (29/12, proxy 1.9): PDF y copia en Historial bien, pero las fechas no se corrieron (se arregla a mano por esa vez: Track A2 = 29/12/2026). Revisar la planilla después del próximo cierre: tiene que quedar 05/01 al 11/01, Mes 9 · Semana 2. Más adelante: resumen mensual con las 4 semanas guardadas; empezar la nueva antes de terminar de revisar la anterior (Luca: "por ahora no").
 
 ---
 

@@ -3019,7 +3019,7 @@ const SCOPES      = 'https://www.googleapis.com/auth/spreadsheets https://www.go
 const ALLOWED_EMAILS = ['lucaorpianesi5@gmail.com'];
 // Versión de la app: se ve al final de Mi perfil, en la barra lateral (compu) y al pie del portal,
 // para saber si el celu ya cargó lo último. SUBIRLA EN CADA CAMBIO QUE SE PUBLICA (como en Profe Virtual).
-const VERSION_APP = '1.43 · 29/12/2026';
+const VERSION_APP = '1.44 · 29/12/2026';
 // 08/12: la app del entrenador también muestra la versión del proxy publicado. La consulta con el
 // acceso de un alumno activo (solo lee lo que ese alumno ya ve en su portal) y la recuerda en el celu.
 let _proxyVersion=null, _proxyVersionPedida=false;
@@ -10594,7 +10594,8 @@ function _nvComidasLuca(a,d,r){
   if(!d.dias.length) return '<div class="pv-aviso"><div>La planilla no tiene días cargados todavía (Fecha en la primera fila de cada día).</div></div>';
   const hoy=_nvHoy();
   const ce=_nvEstadoCierre(d,hoy), en=nutriCache[a.id]||{};
-  const alerta=ce.lista?`<div class="nv-alerta ok"><span class="n">✓</span><div><b>Semana completa</b><small>${en.sem?`${escaparHTML(a.nombre.split(' ')[0])} ya puede descargar el resumen y comenzar ${_nvSemTxt(_nvSemSig(en.sem))}`:'Ponele el número para que pueda comenzar la próxima'}</small></div>${en.sem?'':'<button type="button" class="nv-hb" data-nv="num-abrir">Poner n.º</button>'}</div>`
+  const alerta=en.datos&&_nvAMedias(en)?`<div class="nv-alerta"><span class="n">!</span><div><b>Semana a medio cerrar</b><small>Ya está guardada, pero siguen las fechas viejas. ${escaparHTML(a.nombre.split(' ')[0])} la termina con el botón Comenzar de su app</small></div></div>`
+    :ce.lista?`<div class="nv-alerta ok"><span class="n">✓</span><div><b>Semana completa</b><small>${en.sem?`${escaparHTML(a.nombre.split(' ')[0])} ya puede descargar el resumen y comenzar ${_nvSemTxt(_nvSemSig(en.sem))}`:'Ponele el número para que pueda comenzar la próxima'}</small></div>${en.sem?'':'<button type="button" class="nv-hb" data-nv="num-abrir">Poner n.º</button>'}</div>`
     :r.pendientes?`<div class="nv-alerta"><span class="n">${r.pendientes}</span><div><b>Comida${r.pendientes===1?'':'s'} para pasar a PULSO</b><small>Cargada${r.pendientes===1?'':'s'} por ${escaparHTML(a.nombre.split(' ')[0])}, todavía sin macros</small></div></div>`
     :`<div class="nv-alerta ok"><span class="n">✓</span><div><b>Nada pendiente</b><small>Todas las comidas cargadas tienen sus macros</small></div></div>`;
   const dias=d.dias.filter(x=>x.comidas.some(_nvTiene)||x.fecha===hoy);
@@ -10652,11 +10653,14 @@ function _nvEstadoCierre(d,hoy){
   const faltan=d.dias.flatMap(x=>x.comidas.filter(c=>c.kcal==null).map(c=>({fecha:x.fecha, etapa:c.etapa, luca:!!c.comida})));
   return {fuera:h>ult, lista:h>=ult&&!faltan.length, faltan};
 }
+const _nvAMedias=e=>e.datos.dias.length?(e.hist||[]).find(s=>s.mes&&s.desde===e.datos.dias[0].fecha)||null:null;
 const _nvClavePdf=d=>'mc_nutri_pdf_'+d.dias[0].fecha;
 function _nvPdfBajado(d){ if(nutriVista.pdfBajado===d.dias[0].fecha) return true; try{ return localStorage.getItem(_nvClavePdf(d))==='1'; }catch(e){ return false; } }
 const _nvLargo=f=>{ const d=_dmyFecha(f); return d?`${_NV_DIAS[d.getDay()].toLowerCase()} ${f.slice(0,5)}`:f; };
 function _nvTarjetaCierre(d){
   const e=nutriCache[nutriVista.alumnoId], c=_nvEstadoCierre(d,_nvHoy()), g=nutriVista.guardando;
+  const med=_nvAMedias(e);   // se cortó al cerrarla: ya está copiada, faltan las fechas nuevas
+  if(med && e.proxima) return `<div class="nv-card nv-cs ok"><b>Falta un paso para la semana nueva</b><p>La semana anterior ya quedó guardada. Tocá para poner las fechas nuevas.</p><button type="button" class="nv-bt pri" data-nv="cierre-ok"${g?' disabled':''}>${g?'Un momento…':`Comenzar ${_nvSemTxt(_nvSemSig(med))}<small>${_nvLargo(e.proxima.desde)} al ${_nvLargo(e.proxima.hasta)}</small>`}</button></div>`;
   if(!c.lista){
     if(!c.fuera) return '';
     const n=c.faltan.length, orden=c.faltan.filter(x=>!x.luca).concat(c.faltan.filter(x=>x.luca));
@@ -10703,7 +10707,7 @@ async function _nvCerrarSemana(){
     toast('¡Listo! Semana nueva para cargar');
     v.dia=''; v.abierta=null; v.tab='hoy';
   }catch(err){
-    toast({incompleta:'Falta alguna comida: te muestro cómo quedó',cambio:'La semana cambió: te la muestro como quedó',sin_numero:'Falta que Luca le ponga el número a la semana',no_termino:'La semana todavía no terminó'}[err&&err.message]
+    toast({incompleta:'Falta alguna comida: te muestro cómo quedó',cambio:'La semana cambió: te la muestro como quedó',sin_numero:'Falta que Luca le ponga el número a la semana',no_termino:'La semana todavía no terminó',fechas_nuevas:'Tu semana quedó guardada, pero no se cambiaron las fechas: avisale a Luca'}[err&&err.message]
       ||(navigator.onLine===false?'Sin conexión: probá de nuevo cuando tengas señal':/^(copia|fechas|formato|pestana)$/.test((err&&err.message)||'')?'No se pudo cerrar la semana: no se borró nada. Avisale a Luca':'No se pudo confirmar. Fijate cómo quedó y probá de nuevo'));
   }
   // Siempre se relee: si se cortó la conexión, puede haberse cerrado igual
