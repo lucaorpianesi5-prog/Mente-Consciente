@@ -4,6 +4,13 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 
 ---
 
+## Estado al 18/12 (fin de la sesión de la Agenda, 16–18/12) — empezar por acá
+- Publicado: **App 1.42**. **Proxy 1.8** pasado a Luca el 18/12: confirmar en Mi perfil (pie) que diga Proxy 1.8; si dice 1.7 o 1.6, falta que lo publique (desde la compu). Sin 1.8 el alumno ve solo esta semana y la regla de 24 h; sin 1.7, la Agenda del portal no permite pedir cambios.
+- Hecho en esta sesión (detalle en HISTORIAL): 1.40 historial de Seguimiento · 1.41 portal con 4 pestañas (Inicio · Agenda · Registro "Pronto" · Perfil) y cambio de turno de una semana (pedido del alumno, Para atender con plazo, Avisarle por WhatsApp, Seguimiento, Mover solo esta semana / Deshacer, Horarios de trabajo) · 1.42 tres semanas deslizando, 12 h, hoja de cambio por día y hora.
+- Para que Luca pruebe con sus alumnos reales: un pedido de cambio de punta a punta (portal → Para atender → Calendar) y cargar sus franjas reales y su teléfono en Mi perfil (Gestión → Horarios de trabajo; el teléfono lo usa el botón "Escribirle" del portal).
+- Próximos pasos charlados: pestaña **Registro** del portal (molestias, cómo se siente, estrés: a diseñar con maqueta) y seguir puliendo **Perfil** del portal; flechas de semana en la Agenda de Luca; feriados/días cerrados (ver ítem Agenda más abajo).
+- Prueba automática de la Agenda con datos inventados: `node herramientas/prueba-agenda.js <carpeta> [nocturno|calma]` (proxy real en una imitación de Apps Script + portal + app de Luca).
+
 ## Estado al 15/12 (fin de la sesión de auditoría del 14–15/12)
 - Publicado: **App 1.28 · Proxy 1.6** (Luca ya publicó el proxy 1.6).
 - En esa sesión (detalle en HISTORIAL, 14/12 y 15/12): auditoría completa y sus arreglos (fechas de pago, alumno nuevo, Calendar, macros de Nutrición, eliminar alumno completo), **Correr vencimiento** (1.25), bonos fuera (1.26, los viejos solo lectura), **la app se actualiza sola** (1.27), **Nutrición sin página** (manzana en Alumnos y cobro en Cobros → Por mes, 1.28), limpieza de código sin uso y de nombres de alumnos en el repo.
