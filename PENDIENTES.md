@@ -44,7 +44,10 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 ## Abierto tras la 1.19 (14/12)
 - Que Luca pruebe en el celu: Plan del día (suyo y de un alumno), la ficha nueva y el Seguimiento. Mirar que los títulos fijos del Mapeo se vean bien en iPhone.
 - **Plan del día: "Guardado ✓" arriba** — pregunta que quedó sin responder en la sesión del 14/12 (ejercicios de landmine en el Mapeo): ¿mostrar un "Guardado ✓" arriba del Plan del día al guardar? Preguntarle a Luca.
-- **Plan del día, etapa 2**: para los alumnos online desde el portal; y planes con nombre (guardar varios, p. ej. "Tren superior"). **Maqueta navegable hecha (01/01), sin aplicar: falta el OK de Luca** → `herramientas/maquetas/mapeo-plan-del-dia/` (ahí están las decisiones abiertas).
+- **Plan del día, etapa 2**: para los alumnos online desde el portal; y planes con nombre (guardar varios, p. ej. "Tren superior"). **Maqueta navegable hecha (01/01), sin aplicar: a Luca le gustó; falta cerrar el paso a paso y el OK final** → `herramientas/maquetas/mapeo-plan-del-dia/` (ahí están las decisiones abiertas).
+  - Ideas de Luca (01/01) para sumarle: **ventana propia en el brote** del portal (como "Yo" en la app de él: su árbol y, debajo, la "biblioteca de habilidades" = Mapeo); **semana de descarga** sugerida en un ejercicio repetido 4-5 semanas seguidas, para después volver al peso máximo; más adelante, en cada ejercicio, **cómo se hace, errores comunes, detalles y link a YouTube**.
+  - Orden propuesto (sin confirmar): 1) brote + biblioteca + plan de hoy + registro de marcas; 2) prueba con uno o dos alumnos; 3) descarga (necesita 4 semanas de registro); 4) técnica y video, desde una sola planilla para todos.
+  - A definir con Luca: si el plan de hoy repite los mismos ejercicios 4 semanas (sin eso nadie llega a la descarga, porque la maqueta rota) y cuánto se baja en la descarga.
 - Armonizar **Mi perfil** con la ficha nueva (cabecera y bloque Hoy).
 
 ## Bugs activos
