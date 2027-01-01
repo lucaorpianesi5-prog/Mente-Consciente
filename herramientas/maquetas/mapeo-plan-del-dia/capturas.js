@@ -12,18 +12,24 @@ if (process.argv[2]) fs.writeFileSync(path.join(process.argv[2], 'index.html'), 
     const f = async (n, ms = 650) => { await p.waitForTimeout(ms);
       const o = await p.evaluate(() => [...document.querySelectorAll('#app *')].filter(x => x.scrollWidth > x.clientWidth + 2 && x.clientWidth && !x.matches('.tabs,.tabs *,.slots,.slot,svg *')).map(x => x.className + ':' + x.textContent.slice(0, 20))); if (o.length) console.log(n, 'desborda', o.slice(0, 4));
       await p.screenshot({ path: `${__dirname}/capturas/${n}-${colorScheme === 'dark' ? 'nocturno' : 'calma'}.png` }); };
-    await f('1-principal'); await t('filtros'); await t('el', 'KB'); await t('el', 'TRX'); await f('2-filtros'); await t('el', ''); await p.click('.hoja [data-a="cerrar"]');
-    await t('plan', 'sup'); await f('3-plan-listo'); await t('cambiar', 0); await p.keyboard.press('Escape'); await t('atras');
-    // armar: avanza solo de patrón y, con el cuarto, pasa a core
-    await t('armar'); await p.click('.ej >> nth=0'); await p.waitForTimeout(190); await p.screenshot({ path: `${__dirname}/capturas/4-viaja-${colorScheme === 'dark' ? 'nocturno' : 'calma'}.png` });
-    await p.waitForTimeout(450); assert.match(await txt('.tabs .on'), /Tracción/); await p.click('.ej >> nth=0'); await p.waitForTimeout(450); await f('5-elegir');
-    await p.click('.ej >> nth=0'); await p.waitForTimeout(450); assert.match(await txt('.tabs .on'), /Cadera/); await p.click('.ej >> nth=0'); await p.waitForTimeout(450); assert.match(await txt('h1'), /core/);
-    await p.click('.ej >> nth=1'); await f('6-core');
-    // un ejercicio por vez: subir, igual, corregir, saltar
-    await t('listo'); await f('7-ejercicio'); await p.click('[data-f="kg"][data-v="1"]'); await p.click('[data-f="kg"][data-v="1"]'); assert.match(await txt('.bt.gr'), /Guardar 14 kg/); await t('guardar'); await f('8-subio', 500); await p.waitForTimeout(1000);
-    assert.match(await txt('.gt'), /Tracción/); await t('ir', 0); await t('corregir'); await p.click('[data-f="kg"][data-v="1"]'); await t('guardar'); await p.waitForTimeout(1500); await t('guardar'); await f('9-otro-patron');
-    await t('saltar'); await t('guardar'); await p.waitForTimeout(100); await t('guardar'); await t('guardar'); await f('10-terminado'); assert.equal(await p.locator('.it').count(), 5); assert(!/Sin hacer/.test(await txt('main')));
-    await t('amapeo'); await f('11-mapeo'); await p.click('.ej >> nth=0'); await f('12-progreso'); await p.keyboard.press('Escape'); await t('tab', 'entrenar'); await f('13-despues');
+    const nc = colorScheme === 'dark' ? 'nocturno' : 'calma', sigue = () => p.waitForTimeout(450);
+    await f('1-brote'); assert.match(await txt('.hero'), /Armado por Luca · Día 1 de 2.*Press banca.*descarga/s);
+    await p.evaluate(() => document.querySelector('main').scrollTop = 420); await f('2-brote-abajo');
+    // el plan de Luca, un ejercicio por vez: el favorito con 4 semanas seguidas pide descarga
+    await t('ya'); await f('3-descarga'); assert.match(await txt('.paso.gr'), /30/); await t('nodesc'); assert.match(await txt('.paso.gr'), /40/); await t('atras'); await t('seguir');
+    await p.click('[data-a="guardar"]'); assert.match(await txt('.gt'), /Rodilla/); await t('ir', 0); await t('corregir'); assert.match(await txt('.paso.gr'), /40/);
+    await p.setContent(html); await t('ya'); await t('guardar'); assert.match(await txt('.gt'), /Rodilla/);   // ahora sí, con la descarga
+    for (const k of [1, 2]) await p.click('[data-f="kg"][data-v="1"]'); await f('4-ejercicio'); await t('guardar'); await f('5-subio', 500); await p.waitForTimeout(1000);
+    await t('guardar'); await t('guardar'); await t('guardar'); await f('6-terminado'); assert.match(await txt('main'), /30 kg.*Descarga ✓/s); await t('guardarP'); assert.match(await txt('main'), /Está en tus planes/);
+    await t('amapeo'); await p.waitForTimeout(2300); await f('7-biblioteca'); assert.match(await txt('.ej >> nth=0'), /Press banca.*40.*kg/s);
+    await p.click('.ej >> nth=0'); await f('8-progreso'); await p.keyboard.press('Escape'); await p.click('.cj .fv[data-v="0"]'); await t('solo'); assert.equal(await p.locator('.ej').count(), 4); await t('solo');
+    await t('tab', 'entrenar'); assert.equal(await p.locator('[data-a="mio"]').count(), 2);
+    // armar uno propio: avanza solo de patrón y, con el cuarto, pasa a core
+    await t('armar'); await p.click('.ej >> nth=1'); await sigue(); assert.match(await txt('.tabs .on'), /Tracción/); await p.click('.ej >> nth=0'); await p.waitForTimeout(2300); await f('9-armar');
+    await p.click('.ej >> nth=0'); await sigue(); assert.match(await txt('.tabs .on'), /Cadera/); await p.click('.ej >> nth=0'); await sigue(); assert.match(await txt('h1'), /core/); await p.click('.ej >> nth=1'); await f('10-core');
+    // el lado de Luca
+    await p.setContent(html); await t('nav', 'perfil'); await t('aluca'); await f('11-luca'); await t('cambiarL', 3); await f('12-luca-cambiar'); await p.click('[data-a="poner"] >> nth=0'); await t('dia2', 1); await t('cero');
+    for (let k = 0; k < 4; k++) { await p.click('.ej >> nth=0'); await sigue(); } await p.click('.ej >> nth=0'); await t('listo'); assert.match(await txt('.seg .on'), /Día 2/); await t('mandar'); assert.match(await txt('.hero'), /Día 2/);
   }));
   console.log('errores:', errs); await b.close();
 })();
