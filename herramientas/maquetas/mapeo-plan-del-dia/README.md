@@ -4,7 +4,14 @@
 
 **Idea de Luca:** el alumno elige tarjetas por patrón (hasta 4) y cierra con una de core; filtro por elemento; registro de progresiones; y una ventana principal con planes ya armados.
 
-**Cómo quedó:** Entrenar hoy (Armar mi plan + Planes listos) · Mi mapeo (tarjetas; al tocar, el progreso). Planes listos = receta fija de patrones, completada con ejercicios del Mapeo del alumno: primero los que hace más que no se hacen, sin repetir; cada uno se puede cambiar por otro del mismo patrón.
+**Cómo quedó (3ª versión, con las mejoras de uso y estética que pidió Luca):**
+- **Entrenar hoy**: "Tu plan de hoy" ya armado → Empezar. Debajo, Armar el mío, Repetir el último y Otros planes.
+- **Armar el mío**: al elegir una tarjeta, viaja a la barra y pasa sola al próximo patrón; con la cuarta pasa a Core.
+- **Un ejercicio por vez**: fondo con el tono del patrón, tramos de color arriba, marca grande con + y −, "Igual que la última" con un toque; si sube, festejo corto. Saltar, Terminar acá, Lista y Corregir.
+- **Filtro** de elementos y enfoque en un botón; los elementos quedan recordados.
+- **Mi mapeo**: tarjetas por patrón; al tocar, el progreso. La flecha verde sale solo si subió la última vez.
+- Planes listos = receta fija de patrones, completada con ejercicios del Mapeo del alumno: primero los que hace más que no se hacen, sin repetir; lo que no lleva elementos siempre sirve.
+- No incluida: sugerencia de peso ("¿probás con 14?"), necesita una regla de Luca.
 
 **Lo que mostraron tres Mapeos reales:** patrones Empuje, Tracción, Rodilla, Cadera, Compuesto (TI/TS/FB, juntos acá) y Core. Ninguno tenía columna Elemento: se deduce del nombre ("c/ KB", "landmine", "TRX", "banda", "barra") y, si la columna existe, manda ella. Las pestañas sin esos títulos no entran.
 
