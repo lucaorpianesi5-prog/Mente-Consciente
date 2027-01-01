@@ -44,7 +44,7 @@ Este archivo vive en la raíz del repo (junto al `index.html`) y es la única fu
 ## Abierto tras la 1.19 (14/12)
 - Que Luca pruebe en el celu: Plan del día (suyo y de un alumno), la ficha nueva y el Seguimiento. Mirar que los títulos fijos del Mapeo se vean bien en iPhone.
 - **Plan del día: "Guardado ✓" arriba** — pregunta que quedó sin responder en la sesión del 14/12 (ejercicios de landmine en el Mapeo): ¿mostrar un "Guardado ✓" arriba del Plan del día al guardar? Preguntarle a Luca.
-- **Plan del día, etapa 2**: para los alumnos online desde el portal; y planes con nombre (guardar varios, p. ej. "Tren superior").
+- **Plan del día, etapa 2**: para los alumnos online desde el portal; y planes con nombre (guardar varios, p. ej. "Tren superior"). **Maqueta navegable hecha (01/01), sin aplicar: falta el OK de Luca** → `herramientas/maquetas/mapeo-plan-del-dia/` (ahí están las decisiones abiertas).
 - Armonizar **Mi perfil** con la ficha nueva (cabecera y bloque Hoy).
 
 ## Bugs activos
