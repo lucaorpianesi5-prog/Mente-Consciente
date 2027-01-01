@@ -11,3 +11,5 @@
 **Falta para aplicarla:** pestaña nueva de registro (alumno, fecha, ejercicio, reps, kg): hoy el Mapeo guarda solo la última marca, así que el progreso y el "hace X días" arrancan vacíos. Proxy nuevo para que el alumno guarde plan y marcas.
 
 **Decisiones abiertas:** si la marca del alumno actualiza el Mapeo directo; 4 en total o 4 por patrón (hecha con 4 en total); quiénes lo usan.
+
+**Color y profundidad (pedido de Luca):** cada patrón tiene su color y manda en el título, el ícono y la marca (kg/reps); el nombre del ejercicio va en el color de texto más fuerte y lo secundario en gris. El verde queda solo para acciones, lo elegido y lo que subió (por eso Core pasó a turquesa). Tarjetas con relieve leve: luz arriba, sombra abajo, tinte del patrón en la esquina; se hunden al tocarlas.

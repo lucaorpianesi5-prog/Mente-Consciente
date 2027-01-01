@@ -15,7 +15,7 @@ if (process.argv[2]) fs.writeFileSync(path.join(process.argv[2], 'index.html'), 
     await t('acore'); await t('tog', 31); await f('5-core'); await t('listo'); await t('cargar', 0); await p.click('[data-f="kg"][data-v="1"]'); await p.click('[data-f="kg"][data-v="1"]'); await f('6-anotar');
     await t('guardar'); await t('cargar', 1); await t('guardar'); await p.waitForTimeout(2600); await f('7-plan-del-dia');
     for (const k of [2, 3, 4]) { await t('cargar', k); if (k === 2) await p.click('[data-f="r"][data-v="1"]'); await t('guardar'); } await t('terminar'); await p.waitForTimeout(2400); await f('8-terminado');
-    await t('amapeo'); await t('el', 'KB'); await f('9-mapeo'); await t('ver', 0); await f('10-progreso'); await p.keyboard.press('Escape');
+    await t('amapeo'); await f('9-mapeo'); await t('el', 'KB'); await t('ver', 0); await f('10-progreso'); await p.keyboard.press('Escape');
     await t('tab', 'entrenar'); await t('el', 'KB'); for (const e of ['KB', 'TRX', 'Banda', 'Landmine', 'Barra']) { await t('el', e); console.log(colorScheme, e, await p.$$eval('.plan b', x => x.map(y => y.textContent).join(', '))); if (e === 'TRX') await f('11-planes-por-elemento'); }
   }));
   console.log('errores:', errs); await b.close();
